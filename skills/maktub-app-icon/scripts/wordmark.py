@@ -27,7 +27,7 @@ DEFAULT_FONT = os.path.join(os.path.dirname(HERE), "assets", "fonts", "ubuntu-sa
 def outline(text, font_path, tracking=0.0):
     """Return (list of per-char contour lists in font units, y-down), advance width, ascent, upem."""
     from fontTools.ttLib import TTFont
-    from fontTools.pens.recordingPen import RecordingPen
+    from fontTools.pens.recordingPen import RecordingPen, DecomposingRecordingPen
     f = TTFont(font_path)
     gs = f.getGlyphSet()
     cmap = f.getBestCmap()
@@ -39,7 +39,7 @@ def outline(text, font_path, tracking=0.0):
         gname = cmap.get(ord(ch))
         if gname is None:
             continue
-        pen = RecordingPen()
+        pen = DecomposingRecordingPen(gs)  # composite glyphs (accents, i dot) come as components
         gs[gname].draw(pen)
         chars.append((x, pen.value))
         x += hm[gname][0] + tracking * upem
