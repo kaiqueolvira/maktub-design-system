@@ -25,6 +25,18 @@
         "dev"
       ],
       "port": 4330
+    },
+    {
+      "name": "maktubar-exemplo",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4344",
+        "--directory",
+        "skills/maktubar/assets/web"
+      ],
+      "port": 4344
     }
   ]
 }
