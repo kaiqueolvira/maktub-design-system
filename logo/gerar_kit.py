@@ -64,23 +64,19 @@ def svg(body, vb="0 0 256 256", extra=""):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"{extra}><title>Maktub</title>{body}</svg>\n'
 
 
-# ---- wordmark "maktub": letras próprias em traço redondo (centro do traço) ----
-W = 22  # traço
-WORD = " ".join([
-    "M0 90V25a25 25 0 0 1 50 0v65M50 25a25 25 0 0 1 50 0v65",                 # m
-    "M188 45m-45 0a45 45 0 1 0 90 0a45 45 0 1 0-90 0M233 0v90",                 # a
-    "M280 -52V90M280 58L336 2M302 38L338 90",                                   # k
-    "M384 -34V56a34 34 0 0 0 34 34h6M362 0h52",                                 # t
-    "M464 0v45a45 45 0 0 0 90 0M554 0v90",                                      # u
-    "M600 -52V90M645 45m-45 0a45 45 0 1 0 90 0a45 45 0 1 0-90 0",               # b
-])
-# extensão com o traço: x -11..701, y -63..101
-WX0, WY0, WW, WH = -11, -63, 712, 164
+# ---- wordmark "maktub": Ubuntu Sans 500 em curvas (gerado por ubuntu_wordmark.py) ----
+import json
+_U = json.load(open(os.path.join(AQUI, "ubuntu-wordmark.json"), encoding="utf-8"))
+WORD = _U["d"]
+WX0, WY0, _x1, _y1 = _U["bbox"]          # caixa da tinta, em unidades da fonte
+WW, WH = _x1 - WX0, _y1 - WY0
+XH = _U["xh"]                             # altura de x
+XH_MEIO = _U["asc"] - XH / 2 - WY0        # meio da altura de x, a partir do topo da caixa
 
 
 def wordmark(cor, x=0.0, y=0.0, s=1.0):
-    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({s:.4f}) translate({-WX0} {-WY0})">'
-            f'<path d="{WORD}" fill="none" stroke="{cor}" stroke-width="{W}" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({s:.5f}) translate({-WX0} {-WY0})">'
+            f'<path fill="{cor}" d="{WORD}"/></g>')
 
 
 def simbolo(cor, d=GOTA):
@@ -88,18 +84,18 @@ def simbolo(cor, d=GOTA):
 
 
 def horizontal(cor_s, cor_w):
-    # símbolo 256 de altura; wordmark com x-height ~ 45% do símbolo
-    s = 0.8  # x-height alinhada ao centro do símbolo
-    return svg(simbolo(cor_s) + wordmark(cor_w, 280, 128 - (45 - WY0) * s, s),
-               vb=f"0 0 {280 + WW * s:.0f} 256")
+    # símbolo com 256 de altura; altura de x = 36% do símbolo, centrada nele
+    s = 0.36 * 256 / XH
+    return svg(simbolo(cor_s) + wordmark(cor_w, 284, 128 - XH_MEIO * s, s),
+               vb=f"0 0 {284 + WW * s:.0f} 256")
 
 
 def empilhado(cor_s, cor_w):
-    s = 0.5
+    s = 0.22 * 256 / XH
     ww = WW * s
     wide = max(256, ww)
     return svg(f'<g transform="translate({(wide - 256) / 2:.1f} 0)">{simbolo(cor_s)}</g>'
-               + wordmark(cor_w, (wide - ww) / 2, 268, s), vb=f"0 0 {wide:.0f} {268 + WH * s:.0f}")
+               + wordmark(cor_w, (wide - ww) / 2, 276, s), vb=f"0 0 {wide:.0f} {276 + WH * s:.0f}")
 
 
 ARQS = {}
@@ -112,7 +108,7 @@ VARIANTES = {
 }
 for nome, (cs, cw) in VARIANTES.items():
     ARQS[f"simbolo/maktub-simbolo-{nome}.svg"] = svg(simbolo(cs))
-    ARQS[f"wordmark/maktub-wordmark-{nome}.svg"] = svg(wordmark(cw), vb=f"0 0 {WW} {WH}")
+    ARQS[f"wordmark/maktub-wordmark-{nome}.svg"] = svg(f'<path fill="{cw}" d="{WORD}"/>', vb=f"{WX0} {WY0} {WW} {WH}")
     ARQS[f"horizontal/maktub-horizontal-{nome}.svg"] = horizontal(cs, cw)
     ARQS[f"empilhado/maktub-empilhado-{nome}.svg"] = empilhado(cs, cw)
 

@@ -33,19 +33,17 @@ Uma cor só: a gota e o texto em `#006EAB`, em preto ou em branco. A gota nunca 
 
 - **Área livre:** em volta da logo, deixe pelo menos a largura da gota pequena (≈ 1/3 da altura do símbolo).
 - **Tamanho mínimo:** horizontal com 24 px de altura; símbolo sozinho com 16 px (use o `-pequeno` até 32 px).
-- **Proporção:** o "maktub" tem a altura de x a 45% da altura do símbolo, centrada nele. Não redimensione as partes separadamente.
+- **Proporção:** no horizontal, a altura de x do "maktub" é 36% da altura do símbolo, centrada nele. Não redimensione as partes separadamente.
 - **Não faça:** girar ou espelhar a gota, trocar a cor da gota pela do texto em fundo colorido, esticar, contornar ou pôr a logo direto sobre a lava sem o vidro.
 
 ## O wordmark
 
-Há duas opções, lado a lado em [comparar-wordmark.png](comparar-wordmark.png):
-
-- **A · desenhado à mão** (é o que está no kit): traço redondo (22 de 256), "a" de um andar só e pontas arredondadas, combinando com a gota e com os ícones do Phosphor. O SVG é feito de traço (`stroke`). Pra recorte em vinil ou bordado, expanda o traço em curvas no editor.
-- **B · Ubuntu Sans 500**, em curvas, em `alternativa-ubuntu/`, gerada por `ubuntu_wordmark.py` a partir do arquivo da fonte (a licença Ubuntu Font Licence permite uso em logo). Fica mais fiel à tipografia do sistema.
+"maktub" em **Ubuntu Sans 500** (a fonte do sistema), convertido em curvas: não depende da fonte instalada. As curvas ficam em `ubuntu-wordmark.json`, geradas pelo `ubuntu_wordmark.py` a partir do arquivo da fonte. A licença Ubuntu Font Licence permite uso em logo. Espaçamento de −1%, como nos títulos grandes.
 
 ## Como gerar de novo
 
 ```
+python logo/ubuntu_wordmark.py site/node_modules/@fontsource/ubuntu-sans/files/ubuntu-sans-latin-500-normal.woff
 python logo/gerar_kit.py      # todos os SVG
 python logo/folha_kit.py      # folha-kit.html
 ```
