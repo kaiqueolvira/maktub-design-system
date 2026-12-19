@@ -22,8 +22,8 @@ Os scripts ficam em `scripts/`, em Python 3. No Windows rode com `python`; o PNG
 
 | Script | Pra quê |
 |---|---|
-| `glossy.py` | **Novo (v2).** Glifo ou ilustração em camadas → ícone glossy em SVG de 1024 (e PNG). Estilos `tile`, `orb`, `object` e `badge`; materiais `white`, `gloss`, `jelly`, `chrome`, `sticker`, `emboss`, `flat` e `ink`; texturas (incluindo `scene`); ornamentos `swoosh`, `sparkle` e `reflection`; variantes bleed, escura, tingida e pequena. |
-| `wordmark.py` | **Novo.** Texto → glifo em caminhos com a Ubuntu Sans, com banner (`--arc`), espaçamento e palavra vazada numa caixa (`--box`), já em camadas coloridas. |
+| `glossy.py` | **Novo (v2).** Glifo ou ilustração em camadas → ícone glossy em SVG de 1024 (e PNG). Estilos `tile`, `orb`, `object` e `badge`; materiais `white`, `gloss`, `satin`, `jelly`, `chrome`, `sticker`, `emboss`, `flat` e `ink` (luz de volume, sem contorno preto); texturas (incluindo `scene`); ornamentos `swoosh`, `sparkle` e `reflection`; variantes bleed, escura, tingida e pequena. |
+| `wordmark.py` | **Novo.** Texto → glifo em caminhos com a Ubuntu Sans, com banner (`--arc`) e espaçamento. (O `--box` existe, mas palavra vazada numa caixa é a cara de um logo famoso: não use como arquétipo.) |
 | `recipe_sheet.py` | **Novo.** Uma imagem comparando receitas (ícone grande + 64/32/16 px reais). É o que se mostra no checkpoint. |
 | `app_icon_kit.py` | **Novo.** Uma receita → kit completo: `ios/AppIcon.appiconset`, `macos/AppIcon.iconset`, `android/` adaptativo + mipmaps, `windows/app.ico` + logos MSIX, `web/` favicon, manifest e maskable, mais o `preview.png`. |
 | `svg_audit.py` | Audita o **glifo** (não o ícone glossy, que usa filtros de propósito). |
@@ -56,7 +56,7 @@ cada um. Não vale entregar 5 peles do mesmo glifo.
 | D · ilustração em camadas | glifo com `data-color`/`data-material` por peça, `--style object`, `--ornament swoosh` |
 | E · selo | `--style badge --accent graphite`: aro de metal e o objeto vazando |
 | F · palavra em banner | `wordmark.py --arc 0.4` + `--glyph gloss --glyph-scale 0.84` |
-| G · palavra + caixa | `wordmark.py --box N --colors A B` + `--glyph-scale 0.82` |
+| G · selo estrelado (Web 2.0) | `--shape seal --texture rays`, símbolo branco |
 | H · orbe | `--style orb --bezel metal` |
 | I · cena | `--texture scene --ground lime`, objeto em camadas em cima |
 

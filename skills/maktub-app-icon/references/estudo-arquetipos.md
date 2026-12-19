@@ -58,7 +58,7 @@ Outras falhas:
 | D | **Ilustração em camadas** | comunicação, pessoas, criatividade | 2 a 4 peças com **cores e materiais próprios**, sobrepostas, com sombra entre elas |
 | E | **Selo** | mídia, áudio, ferramenta criativa | aro de metal + disco + **objeto que vaza** pra fora do aro |
 | F | **Logotipo de texto** | streaming, mídia, marca de nome forte | palavra em fonte grossa, **arco/banner**, relevo, numa placa ou sozinha |
-| G | **Palavra + caixa** | portal, mídia antiga | uma palavra solta + outra **vazada numa caixa** colorida |
+| G | **Selo estrelado (Web 2.0)** | lançamento, promo, "novo" | placa com bordas em estrela (`--shape seal`), raios, símbolo branco |
 | H | **Orbe** | botão, player, ação | esfera de vidro, aro opcional |
 | I | **Cena** | foto, clima, natureza | céu + horizonte dentro da placa, objeto em cima |
 
@@ -91,3 +91,19 @@ e `emboss`.
    (arquétipo G), saindo como glifo em camadas.
 7. **`--glyph-scale`**, pra logotipos largos.
 8. Folha de demonstração com um exemplo de cada arquétipo, com temas originais, e uma avaliação honesta de novo.
+
+## 6. Segunda avaliação (depois do retorno do dono)
+
+O que o dono apontou e o que era de verdade:
+
+| Retorno | Causa real | Correção |
+|---|---|---|
+| Orelha do gato e ponta da folha cortadas | o contorno usava `feMorphology` (dilatação **quadrada**), que corta toda ponta aguda; os olhos do gato viraram losangos | contorno e encolhimento por desfoque + limiar, que são **redondos** |
+| "Ilustração péssima", girassol artificial | contorno escuro em toda peça, degradê só vertical e brilho em elipse que não segue a forma, com cara de clip-art; pétalas em elipse e o corte da folha sem sentido | modelo de luz novo: **sombreado radial** (luz do alto à esquerda), **brilho que acompanha o contorno** da própria peça, sem contorno preto, material `satin` pra coisas orgânicas; pétalas pontudas em duas voltas, miolo com sementes em espiral, folha em **duas metades de tons diferentes** (a nervura nasce da emenda); cena com nuvens e dois morros |
+| G quase sem cor e clone do YouTube | palavra vazada numa caixa **é** o logo de 2005 desse site; nenhuma cor salva | G trocado pelo **selo estrelado** da Web 2.0 |
+| A horrível | placa com brilho forte demais (55 %), glifo chapado com sombra e símbolos feios | brilho em 42 %, glifo branco com bisel interno; ainda é o arquétipo mais simples e depende de um símbolo bem desenhado |
+
+Lições:
+- **Testar a silhueta chapada e grande antes da pele.** Os cortes estavam visíveis no PNG da v2 e eu não dei zoom.
+- **Nada de contorno escuro** fora do adesivo. Volume vem de luz e sombra, não de traço.
+- **Não criar arquétipo que é a cara de uma marca.**
