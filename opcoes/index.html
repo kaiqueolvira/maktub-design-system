@@ -332,7 +332,6 @@ button{font:inherit;color:inherit}
 <header class="band top">
   <h1>Monte o Maktub por partes</h1>
   <p class="lead">Cada linha tem opções. Clica na que você gostar e a prévia junta tudo. As amostras de cada linha já usam o que você escolheu nas outras. No fim, copia suas escolhas e me manda.</p>
-  <p class="lead" style="margin-top:10px"><b>Escolhe de novo:</b> <a href="#c-nota">caixa de nota</a>, <a href="#c-icard">ícone no cartão</a> e <a href="#c-pil">etiquetas</a>, logo abaixo do "Já decidido".</p>
   <div class="presets" id="presets"><span>Começar de um estilo:</span></div>
 </header>
 
@@ -425,28 +424,16 @@ const CATS=[
 {id:"hov",fixed:1,t:"Mouse em cima e foco",d:"O que o botão faz com o mouse em cima e com o Tab.",o:[
  {n:"Anel de vidro",s:"Não se mexe: anel de 2 px na cor principal a 2 px, com brilho de 28 px; o mesmo no Tab",hv:"2"}
 ]},
-{id:"nota",t:"Caixa de nota",d:"A caixa de aviso no meio do texto. Hoje o site está com a faixa no topo; escolhe de novo.",o:[
- {n:"Vidro com ícone",s:"Vidro fino, ícone de info na frente, sem barra",k:"1"},
- {n:"Tingida",s:"Fundo e borda inteira na cor principal, bem leve",k:"2"},
- {n:"Etiqueta em cima",s:"Cartão comum com \"NOTA\" em mono, na cor principal, em cima do texto",k:"3"},
- {n:"Terminal",s:"Borda tracejada e o texto começa com › em mono",k:"4"},
- {n:"Faixa no topo",s:"Linha de luz na cor principal no topo do cartão, que some nas pontas",k:"5"}
+{id:"nota",fixed:1,t:"Caixa de nota",d:"Decidido.",o:[
+ {n:"Terminal",s:"Borda tracejada e o texto começa com › em mono",k:"4"}
 ]},
-{id:"icard",t:"Ícone no cartão",d:"Como o ícone fica num cartão. Hoje o site está com a plaquinha de gel; escolhe de novo.",o:[
- {n:"Plaquinha tingida",s:"Quadradinho na cor principal a 18%, ícone na cor do texto",k:"1"},
- {n:"Plaquinha de gel",s:"Quadradinho cheio na cor principal com o brilho do botão",k:"2"},
- {n:"Bolha de vidro",s:"Círculo de vidro com reflexo em cima",k:"3"},
- {n:"Na linha do título",s:"Sem caixa: o ícone fica do lado do título, do mesmo tamanho",k:"4"},
- {n:"Marca d'água",s:"Ícone grande e apagado no canto do cartão",k:"5"}
+{id:"icard",fixed:1,t:"Ícone no cartão",d:"Decidido.",o:[
+ {n:"Na linha do título",s:"Sem caixa: o ícone fica do lado do título, do mesmo tamanho",k:"4"}
 ]},
 {id:"leg",fixed:1,t:"Texto em cima do fundo vivo",d:"Decidido.",o:[
  {n:"Degradê do lado",s:"O fundo escurece aos poucos da esquerda (onde está o texto) pro meio, sem borda",k:"3"}
 ]},
-{id:"pil",t:"Etiquetas",d:"Status e marcas curtas. Hoje o site está com a etiqueta G2; a pílula redonda não entra. Escolhe de novo.",o:[
- {n:"Etiqueta G2",s:"Canto contínuo pequeno em vez de redondo, fundo tingido",k:"1"},
- {n:"Contorno",s:"Só a borda de 1 px na cor, sem fundo",k:"2"},
- {n:"Ponto e texto",s:"Sem caixa: bolinha colorida e o texto",k:"3"},
- {n:"Barra lateral",s:"Fundo tingido com uma barrinha de 3 px na esquerda",k:"4"},
+{id:"pil",fixed:1,t:"Etiquetas",d:"Decidido.",o:[
  {n:"Mono",s:"Maiúsculas em mono, canto de 4 px, como no terminal",k:"5"}
 ]}
 ];

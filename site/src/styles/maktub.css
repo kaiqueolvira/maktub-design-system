@@ -28,8 +28,7 @@ button { font: inherit; color: inherit }
 :focus-visible { outline: 2px solid var(--ring-c); outline-offset: 2px; box-shadow: var(--sh, 0 0 #0000), var(--ring-glow) }
 
 /* ícone e texto andam juntos: a mesma cor sempre (o ícone herda a cor do texto ao lado, nunca outra),
-   e selecionado é ícone cheio + texto em negrito, os dois ou nenhum. Ícone numa plaquinha própria de fundo cheio
-   (o .ic do card) usa a cor de texto daquela plaquinha */
+   e selecionado é ícone cheio + texto em negrito, os dois ou nenhum */
 :is(.on, [aria-pressed=true], [aria-selected=true], [aria-current]:not([aria-current=false])) { font-weight: 700 !important }
 
 /* ---------- vidro Terminal: pouco blur, borda na cor principal, linhas de CRT ---------- */
@@ -134,13 +133,15 @@ textarea.inp { height: auto; min-height: 96px; padding: 10px 12px; resize: verti
 /* ---------- card ---------- */
 .card { border-radius: var(--r); padding: 16px; background: var(--solid2); --sh: inset 0 0 0 1px var(--line); box-shadow: var(--sh); display: flex; flex-direction: column; gap: 10px; color: var(--ink); text-decoration: none }
 a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inherit; outline: 2px solid transparent; outline-offset: 2px; transition: box-shadow .25s, outline-color .2s }
-/* plaquinha de gel (decidido): o ícone de cartão mora num quadradinho cheio na cor principal, com o brilho do botão.
-   O ícone usa a cor de texto da plaquinha (--on-accent) */
-.card .ic, .gel-ic { flex: none; width: 40px; height: 40px; border-radius: var(--rs); display: grid; place-items: center; font-size: 22px; background: linear-gradient(rgba(255,255,255,.3), transparent 55%), var(--c, var(--accent)); color: var(--on-c, var(--on-accent)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px color-mix(in srgb, var(--c, var(--accent)) 80%, #000), 0 1px 3px rgba(0,0,0,.2) }
+/* ícone no cartão: na linha do título (decidido). Sem caixa: o ícone fica do lado do título, do tamanho dele e na mesma cor */
+.card:has(> .ic) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-content: start }
+.card:has(> .ic) > * { grid-column: 1 / -1 }
+.card > .ic { grid-column: 1; display: grid; place-items: center; font-size: 22px; line-height: 1; color: inherit }
+.card > .ic + * { grid-column: 2; align-self: center }
 .card h3 { font-size: 18px; font-weight: 500; margin: 0 }
 .card p { font-size: 14px; color: var(--mute); margin: 0 }
 .chips { display: flex; gap: 6px; flex-wrap: wrap }
-.chip { font-size: 13px; padding: 2px 8px; border-radius: var(--rs); background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--mute) }
+.chip { font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 7px; border-radius: calc(4px * var(--g2)); background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--mute) }
 .pbar { height: 6px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden }
 .pbar b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 75%, #000)); box-shadow: inset 0 1px 0 #fff8 }
 .meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--mute) }
@@ -233,13 +234,14 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .tbl .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums }
 .tbl tr[aria-selected=true] td { background: color-mix(in srgb, var(--accent) 12%, transparent) }
 /* etiqueta */
-.tag { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--rs); font-size: 13px; font-weight: 500; background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); white-space: nowrap }
-.tag i { font-size: 14px }
-.tag.sq { border-radius: var(--rs); font-family: var(--mono); font-weight: 400 }
-.tag.acc { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent-ink) }
-.tag.ok { background: color-mix(in srgb, var(--ok) 18%, transparent) }
-.tag.err { background: color-mix(in srgb, var(--err) 18%, transparent) }
-.tag.warn { background: color-mix(in srgb, var(--warn) 20%, transparent) }
+.tag { --c: var(--ink); display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 7px; border-radius: calc(4px * var(--g2)); font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: color-mix(in srgb, var(--c) 12%, transparent); color: color-mix(in srgb, var(--c) 72%, var(--ink)); white-space: nowrap }
+/* etiqueta: Mono (decidido). Maiúsculas em mono, canto de 4 px, texto e ícone na cor do estado puxada pro texto */
+.tag i { font-size: 13px }
+.tag.sq { }
+.tag.acc { --c: var(--accent) }
+.tag.ok { --c: var(--ok) }
+.tag.err { --c: var(--err) }
+.tag.warn { --c: var(--warn) }
 .tag .x { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: -4px; border: 0; padding: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer } .tag .x:hover { background: color-mix(in srgb, var(--ink) 14%, transparent) }
 .tag .x { outline: 2px solid transparent; outline-offset: 2px }
 /* avatar */
@@ -257,12 +259,10 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .codeb .ln { display: inline-block; width: 2ch; margin-right: 14px; text-align: right; color: color-mix(in srgb, var(--mute) 70%, transparent); user-select: none }
 .codeb .k { color: var(--accent) } .codeb .s { color: var(--ok) } .codeb .c { color: var(--mute); font-style: italic }
 /* alerta */
-/* faixa no topo (decidido): cartão comum com uma linha de luz na cor no topo, que some nas pontas. Nada de barra na esquerda */
-.alert { position: relative; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 14px; border-radius: var(--r); background: var(--solid2); box-shadow: inset 0 0 0 1px var(--line) }
-.alert::after, .faixa::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--c, var(--accent)) 20%, var(--c, var(--accent)) 80%, transparent) }
-.faixa { position: relative; overflow: hidden }
-.alert > i { font-size: 22px; margin-top: 1px }
-.alert b { display: block; font-weight: 500 } .alert p { margin: 2px 0 0; font-size: 14px; color: var(--mute) }
+/* caixa de nota e alerta: Terminal (decidido). Borda tracejada na cor, fundo quase nada, texto em mono */
+.alert { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 14px; border-radius: calc(4px * var(--g2)); background: color-mix(in srgb, var(--ink) 4%, var(--solid2)); outline: 1px dashed color-mix(in srgb, var(--c, var(--accent)) 60%, transparent); outline-offset: -1px }
+.alert > i { font-size: 20px; margin-top: 1px }
+.alert b { display: block; font: 500 14px var(--mono) } .alert p { margin: 2px 0 0; font-size: 14px; color: var(--mute) }
 .alert .acts { display: flex; gap: 6px; margin-top: 8px }
 .alert.ok { --c: var(--ok) } .alert.err { --c: var(--err) } .alert.warn { --c: var(--warn) }
 /* diálogo */
