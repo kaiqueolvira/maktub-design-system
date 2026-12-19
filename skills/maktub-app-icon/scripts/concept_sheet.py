@@ -28,7 +28,7 @@ import svglib  # noqa: E402
 
 def embed(path, key, x, y, w, h):
     """Nested <svg> that fits the file into the box; ids are prefixed so several files can coexist."""
-    raw = open(path, encoding="utf-8", errors="ignore").read()
+    raw = svglib.sanitize_svg(open(path, encoding="utf-8", errors="ignore").read())
     raw = re.sub(r"<\?xml[^>]*\?>|<!DOCTYPE[^>]*>", "", raw, flags=re.I)
     raw = re.sub(r'\bid="([^"]+)"', lambda m: f'id="{key}-{m.group(1)}"', raw)
     raw = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{key}-{m.group(1)})", raw)

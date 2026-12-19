@@ -37,6 +37,7 @@ Usage:
 """
 import argparse
 import colorsys
+import html
 import math
 import os
 import re
@@ -676,7 +677,7 @@ def build(glyph_path, style="tile", glyph_mode=None, accent="sky", top=None, bot
     if grey:
         d.append('<filter id="grey"><feColorMatrix type="saturate" values="0"/></filter>')
         content = f'<g filter="url(#grey)">{content}</g>'
-    t = f"<title>{title}</title>" if title else ""
+    t = f"<title>{html.escape(title)}</title>" if title else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {C:g} {C:g}" width="{C:g}" height="{C:g}">{t}'
             f'<defs>{"".join(d)}</defs>{content}</svg>')
 
@@ -685,7 +686,7 @@ def flat(glyph_path, color="#FFFFFF", frac=0.48, title=None):
     """Flat one-colour artwork centred on the canvas (Android monochrome layer, template uses)."""
     size = C * frac
     g = Glyph(glyph_path, (C - size) / 2, (C - size) / 2, size)
-    t = f"<title>{title}</title>" if title else ""
+    t = f"<title>{html.escape(title)}</title>" if title else ""
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {C:g} {C:g}" width="{C:g}" height="{C:g}">{t}{g.whole.paint(color)}</svg>'
 
 

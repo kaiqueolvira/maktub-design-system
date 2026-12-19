@@ -55,9 +55,29 @@ def local(tag):
     return tag.split("}")[-1] if isinstance(tag, str) else ""
 
 
+_ACTIVE_TAGS = ("script", "foreignObject", "iframe", "embed", "object", "audio", "video", "handler", "listener")
+
+
+def sanitize_svg(raw):
+    """Strip active content from an input SVG: its markup is copied into every icon we write (favicon.svg is
+    served on websites), so a hostile glyph must not carry scripts, event handlers or external references.
+    Internal DTDs and ENTITY declarations are refused outright (entity-expansion and external-entity tricks)."""
+    raw = re.sub(r"<!DOCTYPE[^>\[]*>", "", raw, flags=re.I)  # a plain DOCTYPE (Illustrator, Inkscape) is harmless
+    if re.search(r"<!(DOCTYPE|ENTITY)", raw, re.I):
+        raise ValueError("SVG with an internal DTD / ENTITY declarations is not accepted")
+    for t in _ACTIVE_TAGS:
+        raw = re.sub(rf"<{t}\b.*?</{t}\s*>|<{t}\b[^>]*/>", "", raw, flags=re.S | re.I)
+    raw = re.sub(r"\s+on[a-z]+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)", "", raw, flags=re.I)
+    # only in-document references (#id) survive: no http:, javascript:, data:, file: links or images
+    raw = re.sub(r"\s+(xlink:)?href\s*=\s*(\"(?!#)[^\"]*\"|'(?!#)[^']*')", "", raw, flags=re.I)
+    raw = re.sub(r"url\(\s*['\"]?(?!#)[^)]*\)", "none", raw, flags=re.I)
+    raw = re.sub(r"@import[^;]*;?", "", raw, flags=re.I)
+    return raw
+
+
 def load_svg(path):
     with open(path, encoding="utf-8", errors="ignore") as fh:
-        raw = fh.read()
+        raw = sanitize_svg(fh.read())
     root = ET.fromstring(raw)
     return raw, root
 
