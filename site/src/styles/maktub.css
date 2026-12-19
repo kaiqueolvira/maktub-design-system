@@ -1,8 +1,8 @@
 /* Maktub: o CSS do sistema (o mesmo que vai no pacote @maktub/web).
    As cores e medidas vêm de tokens.css; aqui ficam o vidro, o fundo vivo e os componentes. */
 :root {
-  --bg2: color-mix(in srgb, var(--bg) 94%, var(--ink));
-  --accent-ink: color-mix(in srgb, var(--accent) 82%, var(--ink));
+  --bg2: color-mix(in oklch, var(--bg) 94%, var(--ink));
+  --accent-ink: color-mix(in oklch, var(--accent) 82%, var(--ink));
   --solid: var(--surf);
   --solid2: var(--surf2);
   --edge-t: rgba(255, 255, 255, .12);
@@ -14,7 +14,7 @@
 /* canto contínuo (G2) em tudo: onde o navegador tem corner-shape, todo canto vira superelipse (tokens.css aumenta os
    raios na mesma conta). Círculos e pílulas continuam redondos. Sem corner-shape, fica o canto de círculo de sempre */
 :where(*, *::before, *::after) { corner-shape: var(--corner) }
-:where(.mdots i, .bub i, .bub i::after, .sw2, .sw2::after, .ck.rd, .ck.rd::after, .pbar, .pbar b, .tag .x, .av, .av img, .av .on, .term .hd i.d, .dot, .evbar button::before, .rng, .round) { corner-shape: round }
+:where(.mdots i, .bub i, .bub i::after, .sw2::after, .ck.rd, .ck.rd::after, .tag .x, .av, .av img, .av .on, .term .hd i.d, .dot, .evbar button::before, .round) { corner-shape: round }
 :where(.tag.sq, .av.sq, .av.sq img) { corner-shape: var(--corner) }
 [hidden] { display: none !important }
 button { font: inherit; color: inherit }
@@ -24,7 +24,7 @@ button { font: inherit; color: inherit }
 @property --sh { syntax: "*"; inherits: false }
 /* o anel segue a cor do controle: --ring (principal por padrão; perigo em vermelho, secundário na cor do texto...) */
 @property --ring { syntax: "*"; inherits: false }
-:where(*) { --ring-c: var(--ring, var(--accent)); --ring-glow: 0 0 28px color-mix(in srgb, var(--ring-c) 30%, transparent) }
+:where(*) { --ring-c: var(--ring, var(--accent)); --ring-glow: 0 0 28px color-mix(in oklch, var(--ring-c) 30%, transparent) }
 :focus-visible { outline: 2px solid var(--ring-c); outline-offset: 2px; box-shadow: var(--sh, 0 0 #0000), var(--ring-glow) }
 
 /* ícone e texto andam juntos: a mesma cor sempre (o ícone herda a cor do texto ao lado, nunca outra),
@@ -35,11 +35,11 @@ button { font: inherit; color: inherit }
 .g {
   --b: 4px; --op: 88%;
   position: relative; isolation: isolate; border-radius: var(--rb);
-  background: color-mix(in srgb, var(--surf) var(--op), transparent);
+  background: color-mix(in oklch, var(--surf) var(--op), transparent);
   -webkit-backdrop-filter: blur(var(--b)); backdrop-filter: blur(var(--b));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent), 0 0 28px color-mix(in srgb, var(--accent) 14%, transparent), var(--shadow);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent) 50%, transparent), 0 0 28px color-mix(in oklch, var(--accent) 14%, transparent), var(--shadow);
 }
-.g::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; background: repeating-linear-gradient(rgba(255,255,255,.04) 0 1px, transparent 1px 3px) }
+.g::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; background: repeating-linear-gradient(in oklch, rgba(255,255,255,.04) 0 1px, transparent 1px 3px) }
 .g::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; background: var(--noise); opacity: .6 }
 .g.fino { --b: 2px; --op: 80% } .g.grosso { --b: 8px; --op: 94% }
 .solido { background: var(--solid); box-shadow: inset 0 0 0 1px var(--line), var(--shadow) }
@@ -48,34 +48,34 @@ button { font: inherit; color: inherit }
 /* ---------- fundo vivo: lava (padrão), bolhas e LCD (opção e modo economia) ---------- */
 @property --wacc { syntax: "<color>"; inherits: true; initial-value: #89DCEB }
 :root { --wacc: var(--wcol, var(--accent)); transition: --wacc .8s ease }
-:root, :root.w-lava { --wall: radial-gradient(90% 45% at 50% 108%, color-mix(in srgb, var(--wacc) 60%, transparent), transparent 70%), radial-gradient(60% 30% at 50% -5%, color-mix(in srgb, var(--acc2) 30%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--base) 50%, #000), var(--base)) }
-:root.w-bolhas { --wall: linear-gradient(180deg, color-mix(in srgb, var(--wacc) 30%, transparent), transparent 14%), linear-gradient(180deg, var(--base), color-mix(in srgb, var(--base) 40%, #000)) }
-:root.w-crt { --wall: repeating-linear-gradient(180deg, rgba(0,0,0,.3) 0 1px, transparent 1px 3px), radial-gradient(120% 90% at 50% 42%, transparent 52%, rgba(0,0,0,.5)), linear-gradient(180deg, color-mix(in srgb, var(--wacc) 36%, color-mix(in srgb, var(--base) 40%, #000)), color-mix(in srgb, var(--wacc) 12%, color-mix(in srgb, var(--base) 40%, #000))) }
+:root, :root.w-lava { --wall: radial-gradient(90% 45% at 50% 108% in oklch, color-mix(in oklch, var(--wacc) 60%, transparent), transparent 70%), radial-gradient(60% 30% at 50% -5% in oklch, color-mix(in oklch, var(--acc2) 30%, transparent), transparent 70%), linear-gradient(180deg in oklch, color-mix(in oklch, var(--base) 50%, #000), var(--base)) }
+:root.w-bolhas { --wall: linear-gradient(180deg in oklch, color-mix(in oklch, var(--wacc) 30%, transparent), transparent 14%), linear-gradient(180deg in oklch, var(--base), color-mix(in oklch, var(--base) 40%, #000)) }
+:root.w-crt { --wall: repeating-linear-gradient(180deg in oklch, rgba(0,0,0,.3) 0 1px, transparent 1px 3px), radial-gradient(120% 90% at 50% 42% in oklch, transparent 52%, rgba(0,0,0,.5)), linear-gradient(180deg in oklch, color-mix(in oklch, var(--wacc) 36%, color-mix(in oklch, var(--base) 40%, #000)), color-mix(in oklch, var(--wacc) 12%, color-mix(in oklch, var(--base) 40%, #000))) }
 .wall { position: relative; overflow: hidden; background: var(--wall); isolation: isolate }
 .wall::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; background: var(--noise) }
 .wall > :not(.lava):not(.bubl):not(.evf) { position: relative; z-index: 1 }
 .lava, .bubl { position: absolute; inset: 0; overflow: hidden; display: none; pointer-events: none; container-type: size; z-index: 0 }
 .w-lava .lava, .w-bolhas .bubl { display: block }
 .lava canvas { display: block; width: 100%; height: 100% }
-.lava::after { content: ""; position: absolute; inset: 0; -webkit-backdrop-filter: blur(clamp(4px, 3cqh, 22px)) saturate(150%); backdrop-filter: blur(clamp(4px, 3cqh, 22px)) saturate(150%); background: linear-gradient(100deg, transparent 22%, rgba(255,255,255,.07) 34%, transparent 48%), linear-gradient(rgba(255,255,255,.08), rgba(255,255,255,.02)) }
-.bubl::after { content: ""; position: absolute; inset: 0; z-index: 2; -webkit-backdrop-filter: blur(clamp(2px, 1.6cqh, 11px)) saturate(150%); backdrop-filter: blur(clamp(2px, 1.6cqh, 11px)) saturate(150%); background: linear-gradient(100deg, transparent 22%, rgba(255,255,255,.06) 34%, transparent 48%) }
+.lava::after { content: ""; position: absolute; inset: 0; -webkit-backdrop-filter: blur(clamp(4px, 3cqh, 22px)) saturate(150%); backdrop-filter: blur(clamp(4px, 3cqh, 22px)) saturate(150%); background: linear-gradient(100deg in oklch, transparent 22%, rgba(255,255,255,.07) 34%, transparent 48%), linear-gradient(in oklch, rgba(255,255,255,.08), rgba(255,255,255,.02)) }
+.bubl::after { content: ""; position: absolute; inset: 0; z-index: 2; -webkit-backdrop-filter: blur(clamp(2px, 1.6cqh, 11px)) saturate(150%); backdrop-filter: blur(clamp(2px, 1.6cqh, 11px)) saturate(150%); background: linear-gradient(100deg in oklch, transparent 22%, rgba(255,255,255,.06) 34%, transparent 48%) }
 .bubl > .raycv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0 }
 .bub { position: absolute; left: var(--x); top: 100%; width: calc(var(--s) * 1cqh); max-width: 150px; aspect-ratio: 1; animation: mk-rise var(--d) linear var(--dl) infinite; z-index: 1 }
 .bub i { display: block; width: 100%; height: 100%; border-radius: 50%; position: relative; animation: mk-sway calc(var(--d) / 3) ease-in-out var(--dl) infinite alternate;
-  background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.95) 0 4%, rgba(255,255,255,.4) 10%, transparent 24%), radial-gradient(circle at 70% 80%, rgba(255,255,255,.35) 0 3%, transparent 12%), radial-gradient(circle, transparent 60%, rgba(255,255,255,.22) 76%, rgba(255,255,255,.5) 96%, transparent 100%) }
-.bub i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from var(--r), #ff6ad5, #ffd36a, #6affb0, #6ad8ff, #b06aff, #ff6ad5); -webkit-mask: radial-gradient(circle, transparent 66%, #000 84%, transparent 99%); mask: radial-gradient(circle, transparent 66%, #000 84%, transparent 99%); opacity: .55; mix-blend-mode: screen; animation: mk-spin calc(var(--d) / 2) linear infinite }
+  background: radial-gradient(circle at 30% 24% in oklch, rgba(255,255,255,.95) 0 4%, rgba(255,255,255,.4) 10%, transparent 24%), radial-gradient(circle at 70% 80% in oklch, rgba(255,255,255,.35) 0 3%, transparent 12%), radial-gradient(circle in oklch, transparent 60%, rgba(255,255,255,.22) 76%, rgba(255,255,255,.5) 96%, transparent 100%) }
+.bub i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from var(--r) in oklch, #ff6ad5, #ffd36a, #6affb0, #6ad8ff, #b06aff, #ff6ad5); -webkit-mask: radial-gradient(circle in oklch, transparent 66%, #000 84%, transparent 99%); mask: radial-gradient(circle in oklch, transparent 66%, #000 84%, transparent 99%); opacity: .55; mix-blend-mode: screen; animation: mk-spin calc(var(--d) / 2) linear infinite }
 @keyframes mk-rise { to { transform: translateY(calc(-100cqh - 110%)) } }
 @keyframes mk-sway { from { transform: translateX(calc(var(--sw) * -1)) scale(1, .96) } to { transform: translateX(var(--sw)) scale(.96, 1) } }
 @keyframes mk-spin { to { transform: rotate(360deg) } }
 /* eventos: o fundo puxa pra cor do evento e volta sozinho */
-.evf { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0; background: radial-gradient(60% 60% at 50% 50%, var(--evc, transparent), transparent 70%) }
+.evf { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0; background: radial-gradient(60% 60% at 50% 50% in oklch, var(--evc, transparent), transparent 70%) }
 /* texto direto sobre o fundo vivo: sombra escura borrada atrás, pra passar de 4,5:1 em qualquer paleta */
 /* texto direto no fundo vivo: degradê do lado (decidido). O fundo escurece aos poucos da esquerda, onde está o texto,
    até sumir passando do meio. Sem mancha borrada atrás do texto. O degradê entra junto com o granulado (::after do .wall) */
 .onwall { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.25); position: relative }
-.wall:has(.onwall) { --scrim: color-mix(in srgb, var(--base, #000) 22%, #06060B) }
-.wall:has(.onwall)::after { background: var(--noise), linear-gradient(90deg, color-mix(in srgb, var(--scrim) 84%, transparent) 0, color-mix(in srgb, var(--scrim) 62%, transparent) 38%, color-mix(in srgb, var(--scrim) 20%, transparent) 62%, transparent 80%) }
-@media (max-width: 700px) { .wall:has(.onwall)::after { background: var(--noise), linear-gradient(90deg, color-mix(in srgb, var(--scrim) 78%, transparent), color-mix(in srgb, var(--scrim) 45%, transparent)) } }
+.wall:has(.onwall) { --scrim: color-mix(in oklch, var(--base, #000) 22%, #06060B) }
+.wall:has(.onwall)::after { background: var(--noise), linear-gradient(90deg in oklch, color-mix(in oklch, var(--scrim) 84%, transparent) 0, color-mix(in oklch, var(--scrim) 62%, transparent) 38%, color-mix(in oklch, var(--scrim) 20%, transparent) 62%, transparent 80%) }
+@media (max-width: 700px) { .wall:has(.onwall)::after { background: var(--noise), linear-gradient(90deg in oklch, color-mix(in oklch, var(--scrim) 78%, transparent), color-mix(in oklch, var(--scrim) 45%, transparent)) } }
 
 /* ---------- botões: gel leve no primário ---------- */
 .btn { --sh: 0 0 #0000; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: var(--r); border: 1px solid transparent; cursor: pointer; font-weight: 500; font-size: 15px; text-decoration: none; white-space: nowrap; box-shadow: var(--sh); outline: 2px solid transparent; outline-offset: 2px; transition: transform var(--dur) var(--spring), filter .2s, background-color .2s, box-shadow .25s, outline-color .2s }
@@ -83,14 +83,14 @@ button { font: inherit; color: inherit }
 .btn:active { transform: scale(.96) }
 .btn i { font-size: 18px }
 .btn:disabled, .btn[aria-disabled=true] { opacity: .45; cursor: not-allowed; transform: none; filter: none }
-.btn.pri { background: linear-gradient(rgba(255,255,255,.15), rgba(255,255,255,.03) 50%, transparent 53%), var(--accent); color: var(--on-accent); border-color: color-mix(in srgb, var(--accent) 92%, #000); --sh: inset 0 1px 0 rgba(255,255,255,.32), 0 1px 3px rgba(0,0,0,.14) }
+.btn.pri { background: linear-gradient(in oklch, rgba(255,255,255,.15), rgba(255,255,255,.03) 50%, transparent 53%), var(--accent); color: var(--on-accent); border-color: color-mix(in oklch, var(--accent) 92%, #000); --sh: inset 0 1px 0 rgba(255,255,255,.32), 0 1px 3px rgba(0,0,0,.14) }
 .btn.pri:active { filter: brightness(.95) }
-.btn.sec { --ring: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); --sh: inset 0 1px 0 var(--edge-b) }
-.btn.sec:hover { background: color-mix(in srgb, var(--ink) 16%, transparent) }
+.btn.sec { --ring: var(--ink); background: color-mix(in oklch, var(--ink) 9%, transparent); color: var(--ink); --sh: inset 0 1px 0 var(--edge-b) }
+.btn.sec:hover { background: color-mix(in oklch, var(--ink) 16%, transparent) }
 .btn.gh { background: none; color: var(--accent-ink) }
-.btn.gh:hover { background: color-mix(in srgb, var(--accent) 12%, transparent) }
-.btn.dng { --ring: var(--err); background: color-mix(in srgb, var(--err) 18%, transparent); color: light-dark(#B23A4D, #F7A1AD) }
-.btn.dng:hover { background: color-mix(in srgb, var(--err) 28%, transparent) }
+.btn.gh:hover { background: color-mix(in oklch, var(--accent) 12%, transparent) }
+.btn.dng { --ring: var(--err); background: color-mix(in oklch, var(--err) 18%, transparent); color: light-dark(#B23A4D, #F7A1AD) }
+.btn.dng:hover { background: color-mix(in oklch, var(--err) 28%, transparent) }
 .btn.glass { border-radius: var(--rb) }
 .btn.p { height: 30px; padding: 0 10px; font-size: 14px; border-radius: var(--rs) }
 .btn.gg { height: 44px; padding: 0 16px; font-size: 16px }
@@ -104,14 +104,14 @@ button { font: inherit; color: inherit }
 .inp { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-radius: var(--r); background: var(--solid2); --sh: inset 0 0 0 1px var(--line), inset 0 1px 2px rgba(0,0,0,.06); box-shadow: var(--sh); outline: 2px solid transparent; outline-offset: 2px; transition: box-shadow .25s, outline-color .2s }
 .inp i { font-size: 18px }
 .inp input { flex: 1; border: 0; background: none; outline: none; font: 16px var(--sans); color: var(--ink); caret-color: var(--accent) }
-.sw2 { appearance: none; flex: none; width: 48px; height: 28px; border-radius: 99px; position: relative; cursor: pointer; margin: 0; background: color-mix(in srgb, var(--ink) 16%, transparent); --sh: inset 0 1px 2px rgba(0,0,0,.18); box-shadow: var(--sh); outline: 2px solid transparent; outline-offset: 2px; transition: background .25s, box-shadow .25s, outline-color .2s }
-.sw2::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(#fff, #f1ecf3); box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: transform var(--dur) var(--spring) }
+.sw2 { appearance: none; flex: none; width: 48px; height: 28px; border-radius: 99px; position: relative; cursor: pointer; margin: 0; background: color-mix(in oklch, var(--ink) 16%, transparent); --sh: inset 0 1px 2px rgba(0,0,0,.18); box-shadow: var(--sh); outline: 2px solid transparent; outline-offset: 2px; transition: background .25s, box-shadow .25s, outline-color .2s }
+.sw2::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(in oklch, #fff, #f1ecf3); box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: transform var(--dur) var(--spring) }
 .sw2:checked { background: var(--accent) } .sw2:checked::after { transform: translateX(20px) }
-kbd { font: 12px/1 var(--mono); padding: 4px 6px; border-radius: var(--rs); background: color-mix(in srgb, var(--ink) 9%, transparent); box-shadow: inset 0 -1px 0 var(--line); color: var(--mute) }
+kbd { font: 12px/1 var(--mono); padding: 4px 6px; border-radius: var(--rs); background: color-mix(in oklch, var(--ink) 9%, transparent); box-shadow: inset 0 -1px 0 var(--line); color: var(--mute) }
 
 /* ---------- checkbox e rádio ---------- */
 .cr { display: flex; align-items: center; gap: 12px; font-size: 15px; cursor: pointer; min-height: 32px }
-.ck { appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border-radius: calc(4px * var(--g2)); cursor: pointer; display: grid; place-items: center; background: var(--solid2); --sh: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 34%, transparent); box-shadow: var(--sh); outline: 2px solid transparent; outline-offset: 2px; transition: background .2s, transform var(--dur) var(--spring), box-shadow .25s, outline-color .2s }
+.ck { appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border-radius: calc(4px * var(--g2)); cursor: pointer; display: grid; place-items: center; background: var(--solid2); --sh: inset 0 0 0 1.5px color-mix(in oklch, var(--ink) 34%, transparent); box-shadow: var(--sh); outline: 2px solid transparent; outline-offset: 2px; transition: background .2s, transform var(--dur) var(--spring), box-shadow .25s, outline-color .2s }
 .ck:checked, .ck:indeterminate { background: var(--accent); --sh: inset 0 1px 0 #fff8 }
 .ck:checked::after { content: ""; width: 6px; height: 11px; border: solid var(--on-accent); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg) }
 .ck:indeterminate::after { content: ""; width: 10px; height: 2.5px; border-radius: 2px; background: var(--on-accent) }
@@ -142,17 +142,17 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .card h3 { font-size: 18px; font-weight: 500; margin: 0 }
 .card p { font-size: 14px; color: var(--mute); margin: 0 }
 .chips { display: flex; gap: 6px; flex-wrap: wrap }
-.chip { font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 7px; border-radius: calc(4px * var(--g2)); background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--mute) }
-.pbar { height: 6px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden }
-.pbar b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 75%, #000)); box-shadow: inset 0 1px 0 #fff8 }
+.chip { font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 7px; border-radius: calc(4px * var(--g2)); background: color-mix(in oklch, var(--ink) 8%, transparent); color: var(--mute) }
+.pbar { height: 6px; border-radius: 9px; background: color-mix(in oklch, var(--ink) 10%, transparent); overflow: hidden }
+.pbar b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(in oklch, var(--accent), color-mix(in oklch, var(--accent) 75%, #000)); box-shadow: inset 0 1px 0 #fff8 }
 .meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--mute) }
 
 /* ---------- lista ---------- */
 .list { list-style: none; margin: 0; padding: 6px; border-radius: var(--rb); background: var(--solid); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 2px }
 .list li { margin: 0 !important }
 .li { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: var(--rs); background: none; color: var(--ink); text-align: left; cursor: pointer; font-size: 15px; text-decoration: none; transition: background-color .2s }
-.li:hover { background: color-mix(in srgb, var(--ink) 7%, transparent) }
-.li[aria-current=true], .li.on { background: color-mix(in srgb, var(--accent) 18%, transparent) }
+.li:hover { background: color-mix(in oklch, var(--ink) 7%, transparent) }
+.li[aria-current=true], .li.on { background: color-mix(in oklch, var(--accent) 18%, transparent) }
 .li > i { font-size: 20px }
 .li .tx { display: flex; flex-direction: column; flex: 1; line-height: 1.3 }
 .li .tx small { font-size: 13px; color: var(--mute) }
@@ -177,7 +177,7 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .mkprompt .pl input { flex: 1; border: 0; outline: none; background: none; font: inherit; color: var(--ink); caret-color: var(--accent) }
 .mkprompt .op { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: var(--rs); font-size: 15px; cursor: pointer }
 .mkprompt .op i { font-size: 18px }
-.mkprompt .op.on { background: color-mix(in srgb, var(--accent) 20%, transparent) }
+.mkprompt .op.on { background: color-mix(in oklch, var(--accent) 20%, transparent) }
 .mkprompt .op kbd { margin-left: auto }
 .mkprompt .grp { font-size: 12px; color: var(--mute); padding: 8px 10px 2px; text-transform: uppercase; letter-spacing: .06em }
 /* cursor do terminal: barra fina (pipe), nunca bloco */
@@ -186,9 +186,9 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 
 /* ---------- componentes da 0.2 ---------- */
 /* grupo de botões */
-.bgroup { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--r); background: color-mix(in srgb, var(--ink) 7%, transparent) }
+.bgroup { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--r); background: color-mix(in oklch, var(--ink) 7%, transparent) }
 .bgroup .btn { height: 30px; border-radius: var(--rs); background: none; color: var(--ink); border: 0 }
-.bgroup .btn:hover { background: color-mix(in srgb, var(--ink) 9%, transparent) }
+.bgroup .btn:hover { background: color-mix(in oklch, var(--ink) 9%, transparent) }
 .bgroup .btn:hover:not(:focus-visible) { outline-color: transparent; box-shadow: var(--sh) }
 .bgroup .btn[aria-pressed=true] { background: var(--solid2); --sh: 0 1px 3px rgba(0,0,0,.18), inset 0 0 0 1px var(--line) }
 .bgroup.join { padding: 0; gap: 0; background: none }
@@ -200,19 +200,22 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .sel select { appearance: none; width: 100%; height: 44px; padding: 0 40px 0 12px; border: 0; border-radius: var(--r); background: var(--solid2); color: var(--ink); font: 16px var(--sans); --sh: inset 0 0 0 1px var(--line); box-shadow: var(--sh); cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; transition: box-shadow .25s, outline-color .2s }
 .sel::after { content: ""; position: absolute; right: 14px; width: 8px; height: 8px; border: solid var(--mute); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); pointer-events: none }
 /* slider */
-.rng { appearance: none; width: 100%; height: 28px; background: none; cursor: pointer; --v: 50% }
-.rng::-webkit-slider-runnable-track { height: 6px; border-radius: calc(3px * var(--g2)); background: linear-gradient(90deg, var(--accent) var(--v), color-mix(in srgb, var(--ink) 14%, transparent) var(--v)) }
-.rng::-moz-range-track { height: 6px; border-radius: calc(3px * var(--g2)); background: linear-gradient(90deg, var(--accent) var(--v), color-mix(in srgb, var(--ink) 14%, transparent) var(--v)) }
-.rng::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); transition: transform var(--dur) var(--spring), box-shadow .25s }
-.rng::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35) }
-.rng:active::-webkit-slider-thumb { transform: scale(1.15) }
-.rng:focus-visible { outline: none; box-shadow: none }
-.rng:is(:hover, :focus-visible)::-webkit-slider-thumb { box-shadow: 0 1px 4px rgba(0,0,0,.35), 0 0 0 2px var(--surf), 0 0 0 4px var(--accent), var(--ring-glow) }
-.rng:is(:hover, :focus-visible)::-moz-range-thumb { box-shadow: 0 1px 4px rgba(0,0,0,.35), 0 0 0 2px var(--surf), 0 0 0 4px var(--accent), var(--ring-glow) }
+/* slider: blocos grossos (decidido). Trilho de 36 px feito de blocos de terminal, cheio na cor principal até o valor,
+   puxador em barra fina (o cursor) de 3 x 44 px; toca ou arrasta em qualquer ponto (44 px de área de toque).
+   Rótulo e valor em Mono em cima, fora dos blocos: "› Nome" à esquerda e o valor na cor principal à direita */
+.rng { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; --v: 50%; --rng-gap: var(--bg); outline: 2px solid transparent; outline-offset: 2px; border-radius: calc(6px * var(--g2)); transition: outline-color .2s, box-shadow .25s }
+.rng::-webkit-slider-runnable-track { height: 36px; border-radius: calc(6px * var(--g2)); background: repeating-linear-gradient(90deg in oklch, transparent 0 10px, var(--rng-gap) 10px 13px), linear-gradient(90deg in oklch, var(--accent) var(--v), color-mix(in oklch, var(--ink) 12%, transparent) var(--v)) }
+.rng::-moz-range-track { height: 36px; border-radius: calc(6px * var(--g2)); background: repeating-linear-gradient(90deg in oklch, transparent 0 10px, var(--rng-gap) 10px 13px), linear-gradient(90deg in oklch, var(--accent) var(--v), color-mix(in oklch, var(--ink) 12%, transparent) var(--v)) }
+.rng::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 3px; height: 44px; margin-top: -4px; border-radius: 1px; background: var(--ink); box-shadow: 0 0 12px color-mix(in oklch, var(--accent) 70%, transparent) }
+.rng::-moz-range-thumb { width: 3px; height: 44px; border: 0; border-radius: 1px; background: var(--ink); box-shadow: 0 0 12px color-mix(in oklch, var(--accent) 70%, transparent) }
+.rng:is(:hover, :focus-visible) { outline-color: var(--ring-c); box-shadow: var(--ring-glow) }
+.rng-h { display: flex; justify-content: space-between; align-items: baseline; font: 500 14px var(--mono); color: var(--ink) }
+.rng-h > span::before { content: "› "; color: var(--accent) }
+.rng-h output, .rng-h b { color: var(--accent); font: inherit }
 /* abas */
 .mtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line) }
 .mtabs button { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 0; background: none; color: var(--mute); font: 500 15px var(--sans); cursor: pointer; border-radius: var(--rs) var(--rs) 0 0 }
-.mtabs button:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent) }
+.mtabs button:hover { color: var(--ink); background: color-mix(in oklch, var(--ink) 6%, transparent) }
 .mtabs button[aria-selected=true] { color: var(--ink) }
 .mtabs button[aria-selected=true]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent) }
 /* barra de abas (celular) */
@@ -224,19 +227,19 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 /* trilha */
 .trail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 14px }
 .trail li { display: inline-flex; align-items: center; gap: 4px; color: var(--mute) }
-.trail li + li::before { content: "/"; font-family: var(--mono); color: color-mix(in srgb, var(--mute) 60%, transparent); margin-right: 4px }
-.trail a { color: var(--mute); text-decoration: none; padding: 2px 4px; border-radius: calc(4px * var(--g2)) } .trail a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent) }
+.trail li + li::before { content: "/"; font-family: var(--mono); color: color-mix(in oklch, var(--mute) 60%, transparent); margin-right: 4px }
+.trail a { color: var(--mute); text-decoration: none; padding: 2px 4px; border-radius: calc(4px * var(--g2)) } .trail a:hover { color: var(--ink); background: color-mix(in oklch, var(--ink) 8%, transparent) }
 .trail [aria-current] { color: var(--ink); font-weight: 500 }
 /* tabela */
 .tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; border-radius: var(--r); background: var(--solid2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden }
-.tbl th { text-align: left; font-weight: 500; font-size: 13px; color: var(--mute); padding: 10px 14px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--ink) 3%, transparent) }
+.tbl th { text-align: left; font-weight: 500; font-size: 13px; color: var(--mute); padding: 10px 14px; border-bottom: 1px solid var(--line); background: color-mix(in oklch, var(--ink) 3%, transparent) }
 .tbl td { padding: 10px 14px; border-bottom: 1px solid var(--line) }
 .tbl tr:last-child td { border-bottom: 0 }
-.tbl tbody tr:hover td { background: color-mix(in srgb, var(--ink) 4%, transparent) }
+.tbl tbody tr:hover td { background: color-mix(in oklch, var(--ink) 4%, transparent) }
 .tbl .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums }
-.tbl tr[aria-selected=true] td { background: color-mix(in srgb, var(--accent) 12%, transparent) }
+.tbl tr[aria-selected=true] td { background: color-mix(in oklch, var(--accent) 12%, transparent) }
 /* etiqueta */
-.tag { --c: var(--ink); display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 7px; border-radius: calc(4px * var(--g2)); font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: color-mix(in srgb, var(--c) 12%, transparent); color: color-mix(in srgb, var(--c) 72%, var(--ink)); white-space: nowrap }
+.tag { --c: var(--ink); display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 7px; border-radius: calc(4px * var(--g2)); font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: color-mix(in oklch, var(--c) 12%, transparent); color: color-mix(in oklch, var(--c) 72%, var(--ink)); white-space: nowrap }
 /* etiqueta: Mono (decidido). Maiúsculas em mono, canto de 4 px, texto e ícone na cor do estado puxada pro texto */
 .tag i { font-size: 13px }
 .tag.sq { }
@@ -244,7 +247,7 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .tag.ok { --c: var(--ok) }
 .tag.err { --c: var(--err) }
 .tag.warn { --c: var(--warn) }
-.tag .x { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: -4px; border: 0; padding: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer } .tag .x:hover { background: color-mix(in srgb, var(--ink) 14%, transparent) }
+.tag .x { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: -4px; border: 0; padding: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer } .tag .x:hover { background: color-mix(in oklch, var(--ink) 14%, transparent) }
 .tag .x { outline: 2px solid transparent; outline-offset: 2px }
 /* avatar */
 .av { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none; font: 500 15px var(--sans); color: #1A1625; background: var(--c, var(--acc2)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); overflow: visible }
@@ -258,11 +261,11 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .codeb .hd { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; font: 12px var(--mono); color: var(--mute); border-bottom: 1px solid var(--line) }
 .codeb .hd .btn { margin-left: auto }
 .codeb pre { margin: 0; padding: 12px 14px; overflow-x: auto; font: 14px/1.6 var(--mono); color: var(--ink) }
-.codeb .ln { display: inline-block; width: 2ch; margin-right: 14px; text-align: right; color: color-mix(in srgb, var(--mute) 70%, transparent); user-select: none }
+.codeb .ln { display: inline-block; width: 2ch; margin-right: 14px; text-align: right; color: color-mix(in oklch, var(--mute) 70%, transparent); user-select: none }
 .codeb .k { color: var(--accent) } .codeb .s { color: var(--ok) } .codeb .c { color: var(--mute); font-style: italic }
 /* alerta */
 /* caixa de nota e alerta: Terminal (decidido). Borda tracejada na cor, fundo quase nada, texto em mono */
-.alert { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 14px; border-radius: calc(4px * var(--g2)); background: color-mix(in srgb, var(--ink) 4%, var(--solid2)); outline: 1px dashed color-mix(in srgb, var(--c, var(--accent)) 60%, transparent); outline-offset: -1px }
+.alert { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 14px; border-radius: calc(4px * var(--g2)); background: color-mix(in oklch, var(--ink) 4%, var(--solid2)); outline: 1px dashed color-mix(in oklch, var(--c, var(--accent)) 60%, transparent); outline-offset: -1px }
 .alert > i { font-size: 20px; margin-top: 1px }
 .alert b { display: block; font: 500 14px var(--mono) } .alert p { margin: 2px 0 0; font-size: 14px; color: var(--mute) }
 .alert .acts { display: flex; gap: 6px; margin-top: 8px }
@@ -284,16 +287,16 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .braille { display: inline-block; font: 18px/1 var(--mono); color: var(--accent); width: 1ch }
 .braille::before { content: "⠋"; animation: mk-braille .8s steps(1) infinite }
 @keyframes mk-braille { 0% { content: "⠋" } 10% { content: "⠙" } 20% { content: "⠹" } 30% { content: "⠸" } 40% { content: "⠼" } 50% { content: "⠴" } 60% { content: "⠦" } 70% { content: "⠧" } 80% { content: "⠇" } 90% { content: "⠏" } }
-.skel { display: block; border-radius: var(--rs); background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 8%, transparent) 30%, color-mix(in srgb, var(--ink) 14%, transparent) 50%, color-mix(in srgb, var(--ink) 8%, transparent) 70%) 0 0 / 300% 100%; animation: mk-shine 1.6s linear infinite }
+.skel { display: block; border-radius: var(--rs); background: linear-gradient(90deg in oklch, color-mix(in oklch, var(--ink) 8%, transparent) 30%, color-mix(in oklch, var(--ink) 14%, transparent) 50%, color-mix(in oklch, var(--ink) 8%, transparent) 70%) 0 0 / 300% 100%; animation: mk-shine 1.6s linear infinite }
 @keyframes mk-shine { from { background-position: 100% 0 } to { background-position: -50% 0 } }
 /* progresso em blocos */
 .blocks { display: flex; gap: 2px; height: 14px; --v: 0; --n: 20 }
-.blocks i { flex: 1; border-radius: 2px; background: color-mix(in srgb, var(--ink) 12%, transparent) }
+.blocks i { flex: 1; border-radius: 2px; background: color-mix(in oklch, var(--ink) 12%, transparent) }
 .blocks i.on { background: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.35) }
 .blocks-txt { font: 13px var(--mono); color: var(--mute) }
 /* barra de status (apps) */
 .sbar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 4px; font: 12px/1 var(--mono); color: var(--mute); background: var(--bg2); border-top: 1px solid var(--line) }
-.sbar span { padding: 4px 7px; border-radius: calc(3px * var(--g2)) } .sbar .m { background: var(--accent); color: var(--on-accent); font-weight: 500 } .sbar .b { background: color-mix(in srgb, var(--ink) 8%, transparent) } .sbar .sp { flex: 1; padding: 0 }
+.sbar span { padding: 4px 7px; border-radius: calc(3px * var(--g2)) } .sbar .m { background: var(--accent); color: var(--on-accent); font-weight: 500 } .sbar .b { background: color-mix(in oklch, var(--ink) 8%, transparent) } .sbar .sp { flex: 1; padding: 0 }
 .sbar .ok { color: var(--ok) } .sbar .err { color: var(--err) }
 /* bloco de terminal */
 .term { border-radius: var(--rb); overflow: hidden; font: 14px/1.6 var(--mono) }
@@ -347,28 +350,28 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
    Vale pra vertical e horizontal. Firefox: a fina padrão nas mesmas cores */
 ::-webkit-scrollbar { width: 6px; height: 6px }
 ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent }
-::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink) 28%, transparent); border-radius: 99px }
-::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ink) 50%, transparent) }
-@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) transparent } }
+::-webkit-scrollbar-thumb { background: color-mix(in oklch, var(--ink) 28%, transparent); border-radius: 99px }
+::-webkit-scrollbar-thumb:hover { background: color-mix(in oklch, var(--ink) 50%, transparent) }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: color-mix(in oklch, var(--ink) 28%, transparent) transparent } }
 
 /* diagrama: arrastar pra mover, controle com minimapa (decidido). Minimapa de vidro no canto de baixo à direita,
    com a área que aparece marcada na cor principal e o zoom (menos, porcentagem, mais) embaixo */
 .mkdg { position: relative; height: 320px; overflow: hidden; border-radius: var(--r); cursor: grab; touch-action: none; outline: 2px solid transparent; outline-offset: 2px;
-  background: radial-gradient(color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px, var(--solid2); --sh: inset 0 0 0 1px var(--line); box-shadow: var(--sh); transition: outline-color .2s, box-shadow .25s }
+  background: radial-gradient(in oklch, color-mix(in oklch, var(--ink) 10%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px, var(--solid2); --sh: inset 0 0 0 1px var(--line); box-shadow: var(--sh); transition: outline-color .2s, box-shadow .25s }
 .mkdg:focus-visible { outline-color: var(--ring-c); box-shadow: var(--sh), var(--ring-glow) }
 .mkdg.drag { cursor: grabbing }
 .mkdg > .cv { position: absolute; left: 50%; top: 50%; transition: transform var(--dur) var(--spring) }
 .mkdg.drag > .cv { transition: none }
-.mkdg .cv rect { fill: var(--surf); stroke: color-mix(in srgb, var(--accent) 60%, transparent); stroke-width: 1.5 } .mkdg .cv text { fill: var(--ink); font: 14px var(--mono) } .mkdg .cv :is(path, line) { fill: none; stroke: var(--mute); stroke-width: 1.5 }
+.mkdg .cv rect { fill: var(--surf); stroke: color-mix(in oklch, var(--accent) 60%, transparent); stroke-width: 1.5 } .mkdg .cv text { fill: var(--ink); font: 14px var(--mono) } .mkdg .cv :is(path, line) { fill: none; stroke: var(--mute); stroke-width: 1.5 }
 .mkdg-mm { position: absolute; right: 12px; bottom: 12px; z-index: 2; padding: 6px; display: flex; flex-direction: column; gap: 4px; cursor: default; border-radius: var(--r) }
-.mkdg-mm .map { position: relative; width: 128px; height: 72px; border-radius: var(--rs); overflow: hidden; cursor: pointer; background: color-mix(in srgb, var(--bg, #000) 45%, transparent) }
-.mkdg-mm .map > svg { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); color: color-mix(in srgb, var(--ink) 40%, transparent) }
+.mkdg-mm .map { position: relative; width: 128px; height: 72px; border-radius: var(--rs); overflow: hidden; cursor: pointer; background: color-mix(in oklch, var(--bg, #000) 45%, transparent) }
+.mkdg-mm .map > svg { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); color: color-mix(in oklch, var(--ink) 40%, transparent) }
 .mkdg-mm .map > svg * { fill: currentColor; stroke: none }
 .mkdg-mm .map > svg :is(path, line, polyline) { fill: none; stroke: currentColor }
 .mkdg-mm .map > svg text { display: none }
-.mkdg-mm .vr { position: absolute; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); transition: all var(--dur) var(--spring); pointer-events: none }
+.mkdg-mm .vr { position: absolute; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--accent); background: color-mix(in oklch, var(--accent) 14%, transparent); transition: all var(--dur) var(--spring); pointer-events: none }
 .mkdg.drag .vr { transition: none }
 .mkdg-mm .zr { display: flex; align-items: center; justify-content: space-between }
 .mkdg-mm .zr b { font: 500 13px var(--mono); color: var(--ink) }
 .mkdg-mm button { width: 28px; height: 28px; display: grid; place-items: center; border: 0; padding: 0; border-radius: var(--rs); background: none; color: var(--ink); font-size: 16px; cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; transition: background-color .2s, outline-color .2s }
-.mkdg-mm button:is(:hover, :focus-visible) { outline-color: var(--ring-c); background: color-mix(in srgb, var(--ink) 8%, transparent) }
+.mkdg-mm button:is(:hover, :focus-visible) { outline-color: var(--ring-c); background: color-mix(in oklch, var(--ink) 8%, transparent) }

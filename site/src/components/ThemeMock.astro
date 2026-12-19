@@ -24,8 +24,8 @@ const { live = false, id } = Astro.props;
   <div class="toast g mtoast"><i data-ic="check-circle" style="--c:var(--ok)"></i><span class="tx">Projeto salvo<small>agora</small></span></div>
 </div>
 <style>
-  .mock { --bg2: color-mix(in srgb, var(--bg) 94%, var(--ink)); --accent-ink: color-mix(in srgb, var(--accent) 82%, var(--ink)); --solid: var(--surf); --solid2: var(--surf2); container-type: inline-size; position: relative; border-radius: var(--rb); padding: clamp(14px, 3vw, 28px); padding-bottom: 72px; overflow: hidden; color: var(--ink); background: var(--bg) }
-  .mock.still { background: radial-gradient(60% 50% at 15% 20%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%), radial-gradient(50% 50% at 85% 30%, color-mix(in srgb, var(--acc2) 45%, transparent), transparent 70%), radial-gradient(60% 60% at 60% 95%, color-mix(in srgb, var(--acc3) 45%, transparent), transparent 70%), var(--bg) }
+  .mock { --bg2: color-mix(in oklch, var(--bg) 94%, var(--ink)); --accent-ink: color-mix(in oklch, var(--accent) 82%, var(--ink)); --solid: var(--surf); --solid2: var(--surf2); container-type: inline-size; position: relative; border-radius: var(--rb); padding: clamp(14px, 3vw, 28px); padding-bottom: 72px; overflow: hidden; color: var(--ink); background: var(--bg) }
+  .mock.still { background: radial-gradient(60% 50% at 15% 20% in oklch, color-mix(in oklch, var(--accent) 55%, transparent), transparent 70%), radial-gradient(50% 50% at 85% 30% in oklch, color-mix(in oklch, var(--acc2) 45%, transparent), transparent 70%), radial-gradient(60% 60% at 60% 95% in oklch, color-mix(in oklch, var(--acc3) 45%, transparent), transparent 70%), var(--bg) }
   .mwin { border-radius: var(--rb); overflow: hidden; position: relative; z-index: 1 }
   .mbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; font-size: 14px; border-bottom: 1px solid var(--line) }
   .mbar .mk-mono { margin-left: auto; font: 12px var(--mono); color: var(--mute) }

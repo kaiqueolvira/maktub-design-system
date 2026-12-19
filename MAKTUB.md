@@ -87,7 +87,7 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
   - **Windows (Slint):** `corner_path(w, h, r)`, que vem no arquivo de tokens do Rust e vira o `commands` de um `Path`.
   - **Web:** `corner-shape: var(--corner)` junto do raio. Onde o navegador tem `corner-shape`, o raio cresce 1,6 × e o canto vira `superellipse(1.78)`, que passa pelo mesmo ponto do círculo na diagonal; onde não tem, fica o canto de círculo com o raio normal.
   - **FigCraft:** "corner smoothing" de 60%.
-  - Círculos e pílulas continuam redondos.
+  - **Tudo que tem raio é G2, pílulas também** (switch, barra de progresso, slider, chips, botões redondos): a pílula vira a cápsula contínua. Só o círculo perfeito (avatar, bolinhas, rádio, bolinha do switch) fica redondo, porque círculo não tem canto. Critério do kit.
 
 ### Botão principal: Gel leve (decidido)
 - Corte de bala (os anos 2000 revisitados), com metade do brilho.
@@ -104,6 +104,11 @@ Escolhidos entre 5 opções cada no escolhedor (na segunda rodada).
 - **Caixa de nota e alerta: Terminal.** Borda tracejada de 1 px na cor principal (ou na cor do estado no alerta) a 55–60%, fundo quase sem cor (texto a 4%), canto de 4 px. A nota é em Mono e começa com `›` na cor principal. O alerta mantém o ícone do estado e tem o título em Mono. Nada de barra colorida na esquerda.
 - **Ícone no cartão: na linha do título.** Sem caixa: o ícone fica do lado esquerdo do título, do tamanho dele (22 px) e na mesma cor. Nada de plaquinha nem de ícone solto em cima do título.
 - **Etiquetas: Mono.** Maiúsculas em Mono, 11 px, peso 600, espaçamento de 0,06 em, 22 px de altura e canto de 4 px. Fundo na cor do estado a 12–14%, e texto e ícone na cor do estado puxada pro texto (72%). Vale pra chips também. Nunca pílula redonda; pílula fica só pro switch e pra barra de progresso.
+
+### Slider e degradês (decidido)
+
+- **Slider: blocos grossos.** Trilho de 36 px feito de blocos de terminal (10 px de bloco, 3 px de vão), cheio na cor principal até o valor. Puxador em barra fina de 3 × 44 px na cor do texto com brilho na cor principal, como o cursor. Tocar ou arrastar em qualquer ponto muda o valor; área de toque de 44 px. Rótulo e valor em Mono em cima, fora dos blocos: `› Nome` e o valor na cor principal. Canto G2 de 6 px.
+- **Todo degradê e toda mistura de cor em OKLCH.** `linear-gradient(90deg in oklch, …)`, `radial-gradient(circle in oklch, …)` e `color-mix(in oklch, …)`. Nunca sRGB: em sRGB o meio entre duas cores fica cinza e apagado; em OKLCH ele continua vivo e com o mesmo brilho. No FigCraft e no Figma, quando a ferramenta não tem OKLCH, põe paradas intermediárias calculadas em OKLCH pra imitar. Critério do kit.
 
 ### Barra de rolagem e diagrama (decidido)
 

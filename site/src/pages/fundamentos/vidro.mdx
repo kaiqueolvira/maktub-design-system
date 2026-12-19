@@ -57,10 +57,10 @@ import CodeTabs from "../../components/CodeTabs.astro";
 
 <CodeTabs id="glass-code" items={[
   { label: "CSS", lang: "css", code: `.barra {
-  background: color-mix(in srgb, var(--surf) 88%, transparent);
+  background: color-mix(in oklch, var(--surf) 88%, transparent);
   backdrop-filter: blur(4px);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent),
-              0 0 28px color-mix(in srgb, var(--accent) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent) 50%, transparent),
+              0 0 28px color-mix(in oklch, var(--accent) 14%, transparent);
 }
 /* ou só: <nav class="g">, <div class="g fino">, <dialog class="g grosso"> */` },
   { label: "SwiftUI", lang: "swift", code: `Toolbar { ... }

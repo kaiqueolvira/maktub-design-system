@@ -10,8 +10,8 @@ import CompWire from "../../components/CompWire.astro";
 <div class="preview" data-bubbles="8">
 <div class="stage">
   <div style="display:grid;gap:18px;width:min(380px,100%)">
-    <label style="display:grid;gap:4px"><span style="display:flex;justify-content:space-between">Blur do vidro <output for="sl1" style="font-family:var(--mono);color:var(--mute)"></output></span><input type="range" class="rng" id="sl1" min="0" max="8" value="4" data-unit=" px" /></label>
-    <label style="display:grid;gap:4px"><span style="display:flex;justify-content:space-between">Volume <output for="sl2" style="font-family:var(--mono);color:var(--mute)"></output></span><span style="display:flex;align-items:center;gap:10px"><i data-ic="speaker-low"></i><input type="range" class="rng" id="sl2" min="0" max="100" value="60" data-unit="%" /><i data-ic="speaker-high"></i></span></label>
+    <label style="display:grid;gap:4px"><span class="rng-h"><span>Blur do vidro</span><output for="sl1"></output></span><input type="range" class="rng" id="sl1" min="0" max="8" value="4" data-unit=" px" /></label>
+    <label style="display:grid;gap:4px"><span class="rng-h"><span>Volume</span><output for="sl2"></output></span><input type="range" class="rng" id="sl2" min="0" max="100" value="60" data-unit="%" /></label>
   </div>
 </div>
 </div>
@@ -24,9 +24,10 @@ import CompWire from "../../components/CompWire.astro";
 
 ## Anatomia e comportamento
 
-- Trilho de 6 px: a parte cheia na cor principal.
-- Bolinha branca de 22 px, que cresce 15% enquanto arrasta.
-- O valor aparece ao lado do rótulo, em Mono.
+- **Blocos grossos:** trilho de 36 px feito de blocos de terminal, cheio na cor principal até o valor.
+- O puxador é uma barra fina de 3 × 44 px, como o cursor do terminal.
+- Tocar ou arrastar em qualquer ponto do trilho já muda o valor: a área de toque tem 44 px, boa pro celular.
+- Rótulo e valor em Mono em cima, fora dos blocos: `› Nome` à esquerda e o valor na cor principal à direita.
 - Vibração leve a cada passo, quando tem passos.
 
 ## Código
@@ -36,7 +37,8 @@ import CompWire from "../../components/CompWire.astro";
   .tint(Mk.accent)` },
   { label: "Compose", lang: "kotlin", code: `MkSlider(value = blur, onValueChange = { blur = it }, valueRange = 0f..8f, steps = 7, label = "Blur do vidro")` },
   { label: "Web Components", lang: "html", code: `<mk-slider label="Blur do vidro" min="0" max="8" value="4" unit="px"></mk-slider>` },
-  { label: "CSS", lang: "html", code: `<input type="range" class="rng" min="0" max="8" value="4" aria-label="Blur do vidro">
+  { label: "CSS", lang: "html", code: `<label><span class="rng-h"><span>Blur do vidro</span><output>4 px</output></span>
+  <input type="range" class="rng" min="0" max="8" value="4"></label>
 <!-- o JS atualiza --v com a porcentagem pra pintar o trilho -->` }
 ]} />
 
