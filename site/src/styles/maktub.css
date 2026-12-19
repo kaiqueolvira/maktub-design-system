@@ -128,7 +128,8 @@ kbd { font: 12px/1 var(--mono); padding: 4px 6px; border-radius: var(--rs); back
 .inp.cli input { font-family: var(--mono) }
 .inp.cli b { font: 500 16px var(--mono); color: var(--accent-ink) }
 .inp.dis { opacity: .5 } .inp.dis input { cursor: not-allowed }
-textarea.inp { height: auto; min-height: 96px; padding: 10px 12px; resize: vertical; font: 16px/1.5 var(--sans); color: var(--ink); border: 0; outline: none; display: block; width: 100% }
+/* caixa de texto: o mesmo anel de vidro do campo (anel de 2 px + brilho), nada de só brilho */
+textarea.inp { height: auto; min-height: 96px; padding: 10px 12px; resize: vertical; font: 16px/1.5 var(--sans); color: var(--ink); caret-color: var(--accent); border: 0; outline: 2px solid transparent; outline-offset: 2px; display: block; width: 100% }
 
 /* ---------- card ---------- */
 .card { border-radius: var(--r); padding: 16px; background: var(--solid2); --sh: inset 0 0 0 1px var(--line); box-shadow: var(--sh); display: flex; flex-direction: column; gap: 10px; color: var(--ink); text-decoration: none }
