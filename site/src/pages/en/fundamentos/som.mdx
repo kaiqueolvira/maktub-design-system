@@ -70,7 +70,7 @@ mk.play(.sucesso)   // plays only if sound is on in the app settings` },
 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
 Mk.play(MkSound.Sucesso)` },
   { label: "Rust", lang: "rust", code: `mk::sound::play(Sound::Sucesso); // respects the Windows volume and "do not disturb"` },
-  { label: "Web", lang: "js", code: `import { play } from "@maktub/web/sound";
+  { label: "Web", lang: "js", code: `import { play } from "@maktub-ds/web/sound";
 play("sucesso");          // sound + light haptics where available
 play("ligar", { haptic: false });` },
 ]} />

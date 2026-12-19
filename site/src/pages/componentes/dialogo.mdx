@@ -47,7 +47,7 @@ import CompWire from "../../components/CompWire.astro";
     confirm = { MkButton("Apagar projeto", style = MkButtonStyle.Danger, onClick = ::apagar) },
     dismiss = { MkButton("Cancelar", style = MkButtonStyle.Ghost) { confirmar = false } },
 )` },
-  { label: "Web Components", lang: "js", code: `import { confirm } from "@maktub/web";
+  { label: "Web Components", lang: "js", code: `import { confirm } from "@maktub-ds/web";
 if (await confirm({ title: "Apagar o projeto?", text: "Não dá pra desfazer.", action: "Apagar projeto", danger: true })) apagar();` },
   { label: "CSS", lang: "html", code: `<dialog class="dlg g grosso" aria-labelledby="t">
   <div class="bd"><h2 id="t">Apagar o projeto?</h2><p>Não dá pra desfazer.</p></div>

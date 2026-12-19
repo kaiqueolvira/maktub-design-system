@@ -77,7 +77,7 @@ MkNotification("Build finished", body: "Finance App is ready for iOS and Android
 mk.toast(MkEvent.Success, "Project published")
 mk.toast(MkEvent.Error, "Couldn't publish", detail = "No connection", action = "Try again" to ::publicar)
 MkNotification(context, "Build finished", "Finance App is ready for iOS and Android.").send()` },
-  { label: "Web Components", lang: "js", code: `import { event, toast, saver } from "@maktub/web";
+  { label: "Web Components", lang: "js", code: `import { event, toast, saver } from "@maktub-ds/web";
 event("ok");                                          // 1. background only
 toast("ok", "Project published");                     // 2. background and toast
 saver.on("change", (ligado) => ligado && toast("warn", "Low battery", { detail: "The background became the LCD to save power" }));` },

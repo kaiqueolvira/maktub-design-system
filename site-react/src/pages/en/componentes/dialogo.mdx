@@ -46,7 +46,7 @@ import CompWire from "../../../components/CompWire.jsx";
     confirm = { MkButton("Delete project", style = MkButtonStyle.Danger, onClick = ::deleteProject) },
     dismiss = { MkButton("Cancel", style = MkButtonStyle.Ghost) { confirm = false } },
 )` },
-  { label: "Web Components", lang: "js", code: `import { confirm } from "@maktub/web";
+  { label: "Web Components", lang: "js", code: `import { confirm } from "@maktub-ds/web";
 if (await confirm({ title: "Delete the project?", text: "This can't be undone.", action: "Delete project", danger: true })) deleteProject();` },
   { label: "CSS", lang: "html", code: `<dialog class="dlg g grosso" aria-labelledby="t">
   <div class="bd"><h2 id="t">Delete the project?</h2><p>This can't be undone.</p></div>

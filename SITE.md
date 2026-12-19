@@ -75,7 +75,7 @@ Privacidade
 
 ### Começar
 - **Instalar:** uma aba por plataforma.
-  - Web: npm (`@maktub/tokens`, `@maktub/web`)
+  - Web: npm (`@maktub-ds/tokens`, `@maktub-ds/web`)
   - iOS e Mac: Swift Package
   - Android: Gradle
   - Windows: crate do Rust
@@ -257,7 +257,7 @@ O que já existe e vira página:
 3. **Inglês:** desde o começo ou só na 0.3?
 4. **Estatística de visitas:** sem nenhuma, ou uma sem cookie?
 5. **Exemplos editáveis:** a pessoa mexe no código e vê mudar, ou só copia?
-6. **Nome dos pacotes:** `@maktub/...` está livre no npm?
+6. **Nome dos pacotes:** decidido: escopo `@maktub-ds` no npm (`@maktub` já é de outra pessoa). O primeiro é `@maktub-ds/tokens`, em `pacotes/tokens`.
 
 ---
 

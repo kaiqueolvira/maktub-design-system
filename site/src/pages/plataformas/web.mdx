@@ -9,7 +9,7 @@ import CodeTabs from "../../components/CodeTabs.astro";
 ## Instalar
 
 <CodeTabs id="web-install" items={[
-  { label: "npm", lang: "bash", code: `npm install @maktub/tokens @maktub/web` },
+  { label: "npm", lang: "bash", code: `npm install @maktub-ds/tokens @maktub-ds/web` },
   { label: "Só CSS", lang: "html", code: `<link rel="stylesheet" href="/tokens/maktub.css">` },
 ]} />
 
@@ -27,7 +27,7 @@ Funciona nos navegadores atuais (Chrome, Edge, Firefox e Safari das duas última
 
 ## Componentes
 
-Os componentes são Web Components (`<mk-button>`, `<mk-field>`, `<mk-prompt>`...), então funcionam com qualquer framework ou sem nenhum. Pra React, `@maktub/react` traz os mesmos com nomes de React. E tudo também existe só em CSS, com classes (`.btn`, `.inp`, `.card`), como neste site.
+Os componentes são Web Components (`<mk-button>`, `<mk-field>`, `<mk-prompt>`...), então funcionam com qualquer framework ou sem nenhum. Pra React, `@maktub-ds/react` traz os mesmos com nomes de React. E tudo também existe só em CSS, com classes (`.btn`, `.inp`, `.card`), como neste site.
 
 ## Vidro
 
@@ -51,15 +51,15 @@ Os componentes são Web Components (`<mk-button>`, `<mk-field>`, `<mk-prompt>`..
 
 <CodeTabs id="web-code" items={[
   { label: "Web Components", lang: "html", code: `<script type="module">
-  import "@maktub/web";            // registra os componentes e liga o tema
+  import "@maktub-ds/web";            // registra os componentes e liga o tema
 </script>
-<link rel="stylesheet" href="node_modules/@maktub/tokens/maktub.css">
+<link rel="stylesheet" href="node_modules/@maktub-ds/tokens/maktub.css">
 
 <mk-wall kind="lava">
   <mk-topbar>...</mk-topbar>
   <mk-button variant="primary">Publicar</mk-button>
 </mk-wall>` },
-  { label: "JS", lang: "js", code: `// o que o @maktub/web faz por baixo
+  { label: "JS", lang: "js", code: `// o que o @maktub-ds/web faz por baixo
 const probe = Object.assign(document.createElement("i"), { style: "color:AccentColor;display:none" });
 document.body.append(probe);
 const cor = getComputedStyle(probe).color;   // "rgb(…)"; #0075FF = sem cor → Sky
@@ -69,7 +69,7 @@ navigator.getBattery?.().then((b) => {
   const economia = () => !b.charging && b.level <= 0.2;
   b.addEventListener("levelchange", () => wall.saver = economia());
 });` },
-  { label: "React", lang: "tsx", code: `import { MaktubProvider, Wall, Button } from "@maktub/react";
+  { label: "React", lang: "tsx", code: `import { MaktubProvider, Wall, Button } from "@maktub-ds/react";
 
 export default function App() {
   return (
