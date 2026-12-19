@@ -2,13 +2,13 @@
 layout: ../../layouts/Docs.astro
 title: Tokens
 section: Começar
-lead: Um arquivo JSON no padrão W3C é a fonte de tudo. O site, os pacotes de cada plataforma e o FigCraft saem dele.
+lead: Um arquivo JSON no formato do W3C Design Tokens Community Group é a fonte de tudo. O site, os pacotes de cada plataforma e o FigCraft saem dele.
 ---
 import CodeTabs from "../../components/CodeTabs.astro";
 
 ## Baixar
 
-- [maktub.tokens.json](/tokens/maktub.tokens.json): o arquivo fonte, no formato W3C Design Tokens.
+- [maktub.tokens.json](/tokens/maktub.tokens.json): o arquivo fonte, no formato estável 2025.10 do W3C Design Tokens Community Group.
 - [maktub.css](/tokens/maktub.css): as variáveis CSS, com Mocha no escuro e Latte no claro.
 
 Swift, Kotlin, Rust e Tailwind entram na versão 0.2.
@@ -39,20 +39,47 @@ Swift, Kotlin, Rust e Tailwind entram na versão 0.2.
   transition: transform var(--dur) var(--spring);
 }` },
   { label: "JSON", lang: "json", code: `{
-  "palette": {
-    "mocha": {
-      "bg": { "$type": "color", "$value": "#11111B" },
-      "accent": { "$type": "color", "$value": "#CBA6F7" }
-    }
-  },
   "accent": {
     "sky": {
-      "dark": { "$type": "color", "$value": "#89DCEB" },
-      "light": { "$type": "color", "$value": "#006EAB" }
+      "dark": {
+        "$type": "color",
+        "$value": { "colorSpace": "srgb", "components": [0.537255, 0.862745, 0.921569], "hex": "#89DCEB" }
+      }
+    }
+  },
+  "space": {
+    "16": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } }
+  },
+  "duration": {
+    "default": { "$type": "duration", "$value": { "value": 420, "unit": "ms" } }
+  },
+  "type": {
+    "title1": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": { "value": 36, "unit": "px" },
+        "fontWeight": 700,
+        "letterSpacing": { "value": -0.36, "unit": "px" },
+        "lineHeight": 1.1
+      }
     }
   }
 }` },
 ]} />
+
+## O formato
+
+O arquivo segue a versão estável **2025.10** do formato do [W3C Design Tokens Community Group](https://www.designtokens.org/tr/2025.10/format/).
+
+- **Cor** é um objeto com o espaço de cor, os componentes de 0 a 1, a transparência (`alpha`, quando tem) e o `hex` pra quem só lê hexadecimal.
+- **Medida e duração** são `{ value, unit }`: px ou rem, ms ou s.
+- **Tipografia** traz os cinco campos, e a fonte aponta pra outro token por alias (`{font.sans}`).
+- **Versão e textos** do sistema ficam em `$extensions`, porque o formato não tem tipo "texto".
+
+O build confere isso sozinho: `npm run tokens:check` passa o arquivo e o JSON da página [Exportar tokens](/ferramentas/tokens/) pelas regras do formato, e o build para se algo sair delas.
+
+Um detalhe: é um relatório final de grupo comunitário do W3C, estável e público, mas não está no caminho de "recomendação" oficial do W3C (como o HTML ou o CSS).
 
 ## Regra
 

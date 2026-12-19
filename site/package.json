@@ -5,8 +5,9 @@
   "private": true,
   "scripts": {
     "tokens": "node scripts/tokens.mjs",
+    "tokens:check": "node scripts/check-tokens.mjs",
     "dev": "node scripts/tokens.mjs && astro dev",
-    "build": "node scripts/tokens.mjs && astro build",
+    "build": "node scripts/tokens.mjs && node scripts/check-tokens.mjs && astro build",
     "preview": "astro preview"
   },
   "dependencies": {

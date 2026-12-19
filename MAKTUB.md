@@ -40,6 +40,8 @@ Vai ter um site de documentação público, em Astro, com exemplos de código em
 
 **Nome e prefixo:** o nome é Maktub e o prefixo dos tokens é `mk`. O token `mk.surface.glass`, por exemplo, vira `--mk-surface-glass` no CSS.
 
+**Por que "Maktub":** vem do árabe *maktūb*, "está escrito" (raiz k-t-b, da escrita). A regra é escrita uma vez, nos tokens, e cumprida em todo lugar, enquanto o resultado se adapta à pessoa e ao aparelho. A explicação completa está em `site/src/pages/fundamentos/nome.mdx`, e o motivo de cada escolha, com fontes, em `fundamentos/porque.mdx`.
+
 ---
 
 ## 2. Como o sistema foi desenvolvido
@@ -284,7 +286,7 @@ Está tudo guardado como uma nota grande no código das páginas (`<script type=
 - **Som:** cristalino, desligado por padrão (menos a notificação). Toca no switch, no sucesso, no erro e na notificação.
 - **Vibração:** leve no switch, no sucesso e no erro.
 - **Tokens:**
-  - ficam num JSON no padrão W3C, no repositório;
+  - ficam num JSON no formato estável 2025.10 do W3C Design Tokens Community Group (`site/tokens/maktub.tokens.json`), conferido no build por `npm run tokens:check`;
   - geram CSS, Tailwind, Swift, Kotlin, Rust e JSON;
   - o FigCraft só espelha esse JSON;
   - versionamento semântico, começando na 0.1.
