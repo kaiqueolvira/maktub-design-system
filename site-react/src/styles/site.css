@@ -27,10 +27,10 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 /* ---------- barra superior em vidro fino ---------- */
 .top { position: sticky; top: 0; z-index: 40; padding: 10px max(2vw, 10px) 0 }
 .topbar { display: flex; align-items: center; gap: 6px; max-width: 1280px; margin: 0 auto; padding: 6px 8px; border-radius: var(--rb) }
-.logo { display: flex; align-items: center; gap: 10px; padding: 4px 12px 4px 4px; font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none }
-.mark { width: 32px; height: 32px; flex: none; background: url(/logo.svg) center / contain no-repeat; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .25)) }
+.logo { display: flex; align-items: center; gap: 10px; padding: 4px 12px 4px 4px; font-weight: 700; font-size: 17px; color: var(--accent-ink); /* ícone e texto andam juntos: o nome tem a cor da gota */ text-decoration: none }
+.mark { width: 32px; height: 32px; flex: none; background: var(--logo, url(/logo.svg)) center / contain no-repeat; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .25)) }
 /* home: a gota grande ao lado do nome */
-.hero h1 .gota { display: inline-block; width: .9em; height: .9em; margin-right: .18em; vertical-align: -.08em; background: url(/logo.svg) center / contain no-repeat; filter: drop-shadow(0 6px 16px rgb(0 0 0 / .35)) }
+.hero h1 .gota { display: inline-block; width: .9em; height: .9em; margin-right: .18em; vertical-align: -.08em; background: var(--logo, url(/logo.svg)) center / contain no-repeat; filter: drop-shadow(0 6px 16px rgb(0 0 0 / .35)) }
 .links { display: flex; gap: 2px; flex: 1 }
 .links a { flex: none; white-space: nowrap; color: var(--ink); text-decoration: none; padding: 8px 12px; border-radius: calc(var(--rb) - 6px); font-size: 15px; transition: background-color .2s }
 .links a:hover { background: color-mix(in oklch, var(--ink) 8%, transparent) }
@@ -73,7 +73,8 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 
 /* ---------- topo das páginas sobre o fundo vivo ---------- */
 .hero { margin-top: -64px; padding: 120px 0 64px }
-.hero h1 { font-size: clamp(44px, 8vw, 84px); letter-spacing: -.03em }
+.hero h1 { font-size: clamp(44px, 8vw, 84px); letter-spacing: -.03em; color: color-mix(in oklch, var(--accent) 55%, #fff) }
+[data-scheme=light] .hero h1 { color: color-mix(in oklch, var(--accent) 30%, #fff) } /* no claro a cor principal é escura: mais branco pra ler sobre a lava */
 .hero .lead { font-size: clamp(17px, 2vw, 20px); max-width: 56ch; margin-top: 16px; color: rgba(255,255,255,.9) }
 .hero .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px }
 .pagehead { margin-top: -64px; padding: 96px 0 28px }
