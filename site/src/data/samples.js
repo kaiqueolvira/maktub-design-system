@@ -18,7 +18,7 @@ MkButton(onClick = { publicar() }, variant = MkVariant.Primary) {
 MkButton(onClick = { fechar() }, variant = MkVariant.Secondary) { Text("Cancelar") }` },
   { label: "Rust", lang: "rust", code: `
 // Windows nativo com Slint + maktub
-import { MkButton } from "@maktub/slint";
+import { MkButton } from "@maktub-ds/slint";
 
 MkButton {
     text: "Publicar";
@@ -32,19 +32,19 @@ MkButton {
 <mk-button variant="primary" icon="paper-plane">Publicar</mk-button>
 <mk-button variant="secondary">Cancelar</mk-button>` },
   { label: "React", lang: "tsx", code: `
-import { Button } from "@maktub/react";
+import { Button } from "@maktub-ds/react";
 
 <Button variant="primary" icon="paper-plane" onClick={publicar}>Publicar</Button>
 <Button variant="secondary" onClick={fechar}>Cancelar</Button>` },
   { label: "CSS", lang: "html", code: `
-<link rel="stylesheet" href="@maktub/web/maktub.css">
+<link rel="stylesheet" href="@maktub-ds/web/maktub.css">
 
 <button class="btn pri"><i class="ph ph-paper-plane"></i>Publicar</button>
 <button class="btn sec">Cancelar</button>` },
 ];
 
 export const INSTALL = [
-  { label: "Web", lang: "bash", code: `npm install @maktub/tokens @maktub/web` },
+  { label: "Web", lang: "bash", code: `npm install @maktub-ds/tokens @maktub-ds/web` },
   { label: "iOS e Mac", lang: "swift", code: `// Package.swift
 .package(url: "https://github.com/maktub/maktub-swift", from: "0.1.0")` },
   { label: "Android", lang: "kotlin", code: `// build.gradle.kts

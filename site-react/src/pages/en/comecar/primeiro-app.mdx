@@ -57,9 +57,9 @@ fn main() -> Result<(), slint::PlatformError> {
     app.run()
 }` },
   { label: "Web Components", lang: "html", code: `<link rel="stylesheet" href="/tokens/maktub.css">
-<script type="module" src="https://esm.sh/@maktub/web"></script>
+<script type="module" src="https://esm.sh/@maktub-ds/web"></script>
 <!-- the theme follows the system on its own; nothing else to do -->` },
-  { label: "React", lang: "tsx", code: `import { MaktubProvider } from "@maktub/react";
+  { label: "React", lang: "tsx", code: `import { MaktubProvider } from "@maktub-ds/react";
 createRoot(app).render(<MaktubProvider><Tarefas /></MaktubProvider>);` },
 ]} />
 
@@ -95,7 +95,7 @@ fun Tarefas(vm: TarefasVM = viewModel()) {
     }
 }` },
   { label: "Rust", lang: "rust", code: `// tarefas.slint
-import { MkWall, MkBar, MkButton, MkList, MkCheckbox } from "@maktub/slint.slint";
+import { MkWall, MkBar, MkButton, MkList, MkCheckbox } from "@maktub-ds/slint.slint";
 export component Tarefas inherits Window {
     MkWall {}
     VerticalLayout {
@@ -138,7 +138,7 @@ When the task is created, a toast announces it and the background turns green fo
 }` },
   { label: "Compose", lang: "kotlin", code: `fun nova() { tarefas += Tarefa("New task"); mk.toast(MkEvent.Success, "Task created") }` },
   { label: "Rust", lang: "rust", code: `app.on_nova(|| { /* ... */ mk::toast(Event::Success, "Task created"); });` },
-  { label: "Web Components", lang: "js", code: `import { toast } from "@maktub/web";
+  { label: "Web Components", lang: "js", code: `import { toast } from "@maktub-ds/web";
 document.querySelector("mk-button").addEventListener("click", () => toast("ok", "Task created"));` },
   { label: "React", lang: "tsx", code: `const toast = useToast();
 const nova = () => { setTarefas((t) => [...t, criar()]); toast.success("Task created"); };` },

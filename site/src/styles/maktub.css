@@ -1,4 +1,4 @@
-/* Maktub: o CSS do sistema (o mesmo que vai no pacote @maktub/web).
+/* Maktub: o CSS do sistema (o mesmo que vai no pacote @maktub-ds/web).
    As cores e medidas vêm de tokens.css; aqui ficam o vidro, o fundo vivo e os componentes. */
 :root {
   --bg2: color-mix(in oklch, var(--bg) 94%, var(--ink));

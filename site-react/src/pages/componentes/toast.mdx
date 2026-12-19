@@ -33,7 +33,7 @@ import CodeTabs from "../../components/CodeTabs.jsx";
 <CodeTabs id="toast-code" items={[
   { label: "SwiftUI", lang: "swift", code: `mk.toast(.success, "Projeto salvo", detail: "App Financeiro")  // o fundo fica verde junto` },
   { label: "Compose", lang: "kotlin", code: `mk.toast(MkEvent.Success, "Projeto salvo", detail = "App Financeiro")` },
-  { label: "Web Components", lang: "js", code: `import { toast } from "@maktub/web";
+  { label: "Web Components", lang: "js", code: `import { toast } from "@maktub-ds/web";
 toast("ok", "Projeto salvo", { detail: "App Financeiro" });
 toast("err", "Não deu pra publicar", { action: ["Tentar de novo", publicar] });` },
   { label: "React", lang: "tsx", code: `const toast = useToast();

@@ -69,7 +69,7 @@ mk.play(.sucesso)   // toca só se o som estiver ligado nos ajustes do app` },
 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
 Mk.play(MkSound.Sucesso)` },
   { label: "Rust", lang: "rust", code: `mk::sound::play(Sound::Sucesso); // respeita o volume e o "não perturbe" do Windows` },
-  { label: "Web", lang: "js", code: `import { play } from "@maktub/web/sound";
+  { label: "Web", lang: "js", code: `import { play } from "@maktub-ds/web/sound";
 play("sucesso");          // som + vibração leve onde existe
 play("ligar", { haptic: false });` },
 ]} />

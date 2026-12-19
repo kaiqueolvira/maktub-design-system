@@ -57,9 +57,9 @@ fn main() -> Result<(), slint::PlatformError> {
     app.run()
 }` },
   { label: "Web Components", lang: "html", code: `<link rel="stylesheet" href="/tokens/maktub.css">
-<script type="module" src="https://esm.sh/@maktub/web"></script>
+<script type="module" src="https://esm.sh/@maktub-ds/web"></script>
 <!-- o tema segue o sistema sozinho; nada mais a fazer -->` },
-  { label: "React", lang: "tsx", code: `import { MaktubProvider } from "@maktub/react";
+  { label: "React", lang: "tsx", code: `import { MaktubProvider } from "@maktub-ds/react";
 createRoot(app).render(<MaktubProvider><Tarefas /></MaktubProvider>);` },
 ]} />
 
@@ -95,7 +95,7 @@ fun Tarefas(vm: TarefasVM = viewModel()) {
     }
 }` },
   { label: "Rust", lang: "rust", code: `// tarefas.slint
-import { MkWall, MkBar, MkButton, MkList, MkCheckbox } from "@maktub/slint.slint";
+import { MkWall, MkBar, MkButton, MkList, MkCheckbox } from "@maktub-ds/slint.slint";
 export component Tarefas inherits Window {
     MkWall {}
     VerticalLayout {
@@ -138,7 +138,7 @@ Quando a tarefa é criada, um toast avisa e o fundo fica verde por um instante.
 }` },
   { label: "Compose", lang: "kotlin", code: `fun nova() { tarefas += Tarefa("Nova tarefa"); mk.toast(MkEvent.Success, "Tarefa criada") }` },
   { label: "Rust", lang: "rust", code: `app.on_nova(|| { /* ... */ mk::toast(Event::Success, "Tarefa criada"); });` },
-  { label: "Web Components", lang: "js", code: `import { toast } from "@maktub/web";
+  { label: "Web Components", lang: "js", code: `import { toast } from "@maktub-ds/web";
 document.querySelector("mk-button").addEventListener("click", () => toast("ok", "Tarefa criada"));` },
   { label: "React", lang: "tsx", code: `const toast = useToast();
 const nova = () => { setTarefas((t) => [...t, criar()]); toast.success("Tarefa criada"); };` },
