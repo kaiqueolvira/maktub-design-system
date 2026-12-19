@@ -105,6 +105,11 @@ Escolhidos entre 5 opções cada no escolhedor (na segunda rodada).
 - **Ícone no cartão: na linha do título.** Sem caixa: o ícone fica do lado esquerdo do título, do tamanho dele (22 px) e na mesma cor. Nada de plaquinha nem de ícone solto em cima do título.
 - **Etiquetas: Mono.** Maiúsculas em Mono, 11 px, peso 600, espaçamento de 0,06 em, 22 px de altura e canto de 4 px. Fundo na cor do estado a 12–14%, e texto e ícone na cor do estado puxada pro texto (72%). Vale pra chips também. Nunca pílula redonda; pílula fica só pro switch e pra barra de progresso.
 
+### Barra de rolagem e diagrama (decidido)
+
+- **Barra de rolagem: fina de vidro.** 6 px, em pé e deitada. Puxador redondo na cor do texto a 28%, que vai a 50% com o mouse em cima. Trilho invisível. No Firefox, a fina padrão nas mesmas cores.
+- **Diagrama: arrastar e minimapa.** Desenho maior que a tela (fluxo, arquitetura, Mermaid do README) fica numa área sólida com grade de pontinhos, e arrastar move. No canto de baixo à direita, um minimapa de vidro fino mostra o desenho inteiro com a área visível marcada na cor principal; clicar nele leva pra lá. Embaixo do mapinha, menos, a porcentagem em Mono e mais (40% a 300%, mola suave). Teclado: setas movem, `+` e `-` dão zoom, `0` volta. Componente: /componentes/diagrama/.
+
 ### Movimento: Mola suave (decidido)
 - `cubic-bezier(.34, 1.2, .64, 1)`, 420 ms, em tudo que se toca.
 - **Outras durações:** 150 ms seca e 300 ms fluida.
