@@ -138,9 +138,9 @@ background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.95) 0 4%,rgba(255
 .mh h3{font-size:24px;font-weight:700;flex:1}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
 .card{border-radius:calc(14px*var(--g2));padding:16px;background:var(--solid2);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-.card .ic{width:40px;height:40px;border-radius:calc(12px*var(--g2));display:grid;place-items:center;font-size:22px;color:#1A1625;box-shadow:inset 0 1px 0 #fffa,inset 0 -2px 4px rgba(0,0,0,.12)}
+.card .ic{width:40px;height:40px;border-radius:calc(12px*var(--g2));display:grid;place-items:center;font-size:22px;color:#1A1625;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.2)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-size:13px;padding:2px 8px;border-radius:calc(999px*var(--g2));corner-shape:round;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute)}
+.chip{font-size:13px;padding:2px 8px;border-radius:calc(6px*var(--g2));background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute)}
 .bar{height:6px;border-radius:calc(9px*var(--g2));background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
 .bar b{display:block;height:100%;border-radius:inherit;corner-shape:inherit;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 75%,#000));box-shadow:inset 0 1px 0 #fff8}
 .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
@@ -296,7 +296,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;cor
 .seg-c button{position:relative;z-index:1;border:0;background:none;height:36px;cursor:pointer;font-size:15px;font-weight:500;color:var(--mute)}
 .seg-c button[aria-selected=true]{color:var(--ink)}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
-.bd{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:4px 10px;border-radius:calc(99px*var(--g2));corner-shape:round;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.bd{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:4px 10px;border-radius:calc(6px*var(--g2));background:color-mix(in srgb,var(--c) 22%,transparent)}
 .bd::before{content:"";width:7px;height:7px;border-radius:50%;corner-shape:round;background:var(--c)}
 .spin{display:flex;align-items:center;gap:12px;font:14px var(--mono);color:var(--mute)}
 .spin b{color:var(--accent-ink);font-weight:500}

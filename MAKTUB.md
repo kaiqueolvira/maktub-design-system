@@ -99,6 +99,12 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
 - **Pressionado:** encolhe pra 96% e escurece 5%.
 - **Variações:** primário, secundário, vidro, fantasma e perigo.
 
+### Nota, ícone no cartão e etiquetas (decidido)
+Escolhidos entre 5 opções cada no escolhedor.
+- **Caixa de nota e alerta: faixa no topo.** Cartão comum (superfície 2, borda de 1 px da linha) com uma linha de luz de 2 px no topo, na cor principal (ou na cor do estado no alerta), que some nas pontas. Nada de barra colorida na esquerda.
+- **Ícone no cartão: plaquinha de gel.** Quadradinho de 40 px com canto contínuo de 6 px, cheio na cor principal com o brilho do botão primário (reflexo em cima, borda 1 px mais escura e sombra curta). O ícone usa a cor de texto da plaquinha. Nada de ícone solto em cima do título.
+- **Etiquetas: etiqueta G2.** Canto contínuo pequeno (6 px), fundo tingido, bolinha ou ícone na frente. Nunca pílula redonda. Pílula fica só pro que é controle redondo de verdade (switch, barra de progresso).
+
 ### Movimento: Mola suave (decidido)
 - `cubic-bezier(.34, 1.2, .64, 1)`, 420 ms, em tudo que se toca.
 - **Outras durações:** 150 ms seca e 300 ms fluida.
