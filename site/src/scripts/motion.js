@@ -10,6 +10,7 @@ function place(g, instant = false) {
   const on = [...g.querySelectorAll(SEL)].find((x) => x.closest(GROUPS) === g);
   let ind = g.querySelector(":scope > .mk-ind");
   if (!on) { if (ind) ind.style.opacity = "0"; return; }
+  g.classList.add("mk-has-ind"); // antes de medir: a classe põe o grupo como referência (position: relative) dos offsets
   const line = g.matches(LINE), mt = g.matches(".mtabs");
   const geo = {
     x: on.offsetLeft + (mt ? 8 : 0), w: on.offsetWidth - (mt ? 16 : 0),
