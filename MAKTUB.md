@@ -114,7 +114,8 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
   - **texto e texto suave:** 4,5:1 contra o fundo e as duas superfícies;
   - **cor principal e ícones de evento:** 3:1.
 - **Texto direto sobre o fundo vivo:** leva uma sombra escura e borrada atrás pra passar de 4,5:1 em qualquer paleta.
-- **Anel de foco:** o anel de vidro: 2 px na cor principal, a 2 px de distância, com brilho de 28 px na cor principal a 30%. Nos botões é o mesmo do mouse em cima.
+- **Anel de foco:** o anel de vidro: 2 px na cor principal, a 2 px de distância, com brilho de 28 px na cor principal a 30%.
+- **Anel de vidro em todo controle:** botões, checkbox, rádio, switch, slider, seleção, campos, cards clicáveis e os controles do próprio site mostram o mesmo anel com o mouse em cima e com o Tab, e nenhum deles se mexe no hover (só o aperto encolhe). Linhas de navegação (lista, abas, barra lateral, trilha, barra de abas, itens do Prompt) ficam só com o fundo tingido no mouse e mostram o anel no Tab, pra uma lista não piscar anéis.
 - **Toque mínimo:** 44 px (iOS) e 48 px (Android).
 - **Reduzir transparência:** o vidro vira sólido e os fundos param.
 - **Alto contraste:** borda cheia, sem CRT e sem granulado.
