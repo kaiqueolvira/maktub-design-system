@@ -1,0 +1,26 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Palette maker
+section: Tools
+lead: Three colors become a whole Maktub palette, with contrast already adjusted. Then fine-tune it, save it and use it on the site or export it.
+---
+import PaletteMaker from "../../../components/PaletteMaker.astro";
+
+<PaletteMaker />
+
+## How three colors become fourteen
+
+| Role | Where it comes from |
+|---|---|
+| Surfaces | The background mixed with 3 to 8% of the text color |
+| Text | Your text color, pushed to 7:1 against surface 2 |
+| Soft text | The text mixed with 28% of the background, down to 4.5:1 |
+| Accent | Your color, lightened or darkened until it reaches 4.5:1 against the background and the surfaces |
+| Text on accent | White or near black, whichever gives more contrast |
+| Second and third | The accent rotated 38° one way and 42° the other on the color wheel |
+| Success, error, warning | Catppuccin's green, red and yellow, adjusted for the background |
+| Line | The text at 9% (dark) or 12% (light) |
+
+- Dark or light is decided by the background: if white text reads better on it, the palette is dark.
+- You cannot save if any text falls below 4.5:1 or the accent below 3:1. That is rule 2 of the [Principles](/en/fundamentos/principios/).
+- Palettes stay **only in this browser**. To take one to an app, use [Export tokens](/en/ferramentas/tokens/).

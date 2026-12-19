@@ -1,0 +1,81 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Web
+section: Platforms
+lead: Web Components that work on any site, with React on top if you want. Everything follows the device's theme, accent color and battery when the browser allows it.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+## Install
+
+<CodeTabs id="web-install" items={[
+  { label: "npm", lang: "bash", code: `npm install @maktub/tokens @maktub/web` },
+  { label: "CSS only", lang: "html", code: `<link rel="stylesheet" href="/tokens/maktub.css">` },
+]} />
+
+Works in current browsers (Chrome, Edge, Firefox and Safari, the last two versions).
+
+## What changes in behavior
+
+| Topic | On the web |
+|---|---|
+| Navigation | Top bar in glass; on the phone, a menu that opens below it |
+| Prompt | Ctrl K (⌘K on Mac) on any page |
+| Minimum touch target | **48 × 48 px** when the pointer is coarse (`pointer: coarse`); with a mouse, 32 px |
+| Focus | Glass ring: 2 px in the accent color, 2 px away, with a 28 px glow, keyboard only (`:focus-visible`). On buttons it's the same ring as on mouse hover |
+| Sound and vibration | Off by default; vibration only where `navigator.vibrate` exists |
+
+## Components
+
+The components are Web Components (`<mk-button>`, `<mk-field>`, `<mk-prompt>`...), so they work with any framework or none. For React, `@maktub/react` brings the same ones with React names. And everything also exists in CSS only, with classes (`.btn`, `.inp`, `.card`), like on this site.
+
+## Glass
+
+- `backdrop-filter: blur()` with the surface at 80, 88 or 94%.
+- **Reduce transparency** (`prefers-reduced-transparency: reduce`, where the browser has it): solid glass.
+- **High contrast** (`prefers-contrast: more` or `forced-colors: active`): full border, no CRT and no grain.
+
+## System color
+
+- It comes from the CSS color `AccentColor`, read on a test element.
+- Chrome returns a fixed blue (`#0075FF`) when it hides the real color. That blue counts as "no color", and then Sky applies.
+- It's adjusted to pass 4.5:1 and checked again when the tab becomes visible again.
+
+## Live background and battery
+
+- Lava and bubbles in WebGL, on a single canvas, copied to each visible background area.
+- Pauses with the tab hidden (`visibilitychange`) and stops with `prefers-reduced-motion: reduce`.
+- **Saver mode:** with `navigator.getBattery()`, when the battery is at 20% or less and unplugged, the background becomes the LCD. Browsers without that API (Firefox and Safari) always keep the chosen background.
+
+## In code
+
+<CodeTabs id="web-code" items={[
+  { label: "Web Components", lang: "html", code: `<script type="module">
+  import "@maktub/web";            // registers the components and turns on the theme
+</script>
+<link rel="stylesheet" href="node_modules/@maktub/tokens/maktub.css">
+
+<mk-wall kind="lava">
+  <mk-topbar>...</mk-topbar>
+  <mk-button variant="primary">Publish</mk-button>
+</mk-wall>` },
+  { label: "JS", lang: "js", code: `// what @maktub/web does underneath
+const probe = Object.assign(document.createElement("i"), { style: "color:AccentColor;display:none" });
+document.body.append(probe);
+const cor = getComputedStyle(probe).color;   // "rgb(…)"; #0075FF = no color → Sky
+probe.remove();
+
+navigator.getBattery?.().then((b) => {
+  const economia = () => !b.charging && b.level <= 0.2;
+  b.addEventListener("levelchange", () => wall.saver = economia());
+});` },
+  { label: "React", lang: "tsx", code: `import { MaktubProvider, Wall, Button } from "@maktub/react";
+
+export default function App() {
+  return (
+    <MaktubProvider>   {/* theme from the system, AccentColor or Sky, lava */}
+      <Wall><Button variant="primary">Publish</Button></Wall>
+    </MaktubProvider>
+  );
+}` },
+]} />

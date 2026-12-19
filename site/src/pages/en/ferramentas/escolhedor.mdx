@@ -1,0 +1,17 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Theme chooser
+section: Tools
+lead: Build your theme and see it right away on a real app screen. What you pick here applies to the whole site, and you can send the link to someone.
+---
+import ThemeChooser from "../../../components/ThemeChooser.astro";
+
+<ThemeChooser />
+
+## How it works
+
+- The **default** is Automatic (Mocha when dark, Latte when light), with the system color or Sky, and lava in the background.
+- The **accent color** is adjusted on its own to pass 4.5:1. Catppuccin tones use the Latte version in the light theme, and the system color gets lighter or darker until it is readable.
+- The four tests under the preview show the contrast of the theme you picked. Red means that pair is not good for text.
+- **Copy link** saves the theme in the address (`#p=mocha&a=sky&w=lava`). Whoever opens it sees the same theme.
+- The theme is saved in this browser. "Back to default", in the theme panel of the top bar, undoes everything.

@@ -1,0 +1,100 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Confirmation
+section: Patterns
+lead: Ask first only when there is no way back. For everything else, do it right away and offer undo.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage" style="flex-direction:column;gap:16px">
+<div class="pc-dlg g grosso" role="dialog" aria-modal="false" aria-labelledby="pcT" aria-describedby="pcD">
+  <span class="pc-ic"><i data-ic="trash"></i></span>
+  <h3 id="pcT">Delete "Finance App"?</h3>
+  <p id="pcD">The 14 screens and the history are gone for good. This can't be undone.</p>
+  <label class="cr"><input type="checkbox" class="ck" id="pcCk" />I understand, delete anyway</label>
+  <div class="pc-act">
+    <button class="btn sec" id="pcNo">Keep project</button>
+    <button class="btn dng" id="pcYes" disabled><i data-ic="trash"></i>Delete project</button>
+  </div>
+</div>
+<div class="toast g" id="pcUndo"><i data-ic="archive" style="--c:var(--ok)"></i><span class="tx">Project archived<small>Gone from the list, but kept safe</small></span><button class="btn sec p">Undo</button></div>
+</div>
+</div>
+
+<style>{`
+.pc-dlg{width:min(420px,100%);padding:24px;border-radius:var(--rb);display:grid;gap:12px}
+.pc-dlg h3{font-size:20px;margin:0}
+.pc-dlg p{margin:0;color:var(--mute)!important}
+.pc-ic{width:44px;height:44px;border-radius:var(--r);display:grid;place-items:center;font-size:24px;color:var(--err);background:color-mix(in oklch,var(--err) 16%,transparent)}
+.pc-act{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:4px}
+`}</style>
+
+## Which one to use
+
+| The action | Do it like this |
+|---|---|
+| Can be undone (archive, move, mark as read) | Do it right away and show a toast with **Undo** for 8 s |
+| Can't be undone, but it's small (delete a draft) | A simple dialog with both buttons |
+| No way back and it's big (delete a project, an account, other people's data) | A dialog with what will disappear and an "I understand" box or typing the name |
+
+## The dialog recipe
+
+1. **The title is the question**, with the name of the thing: "Delete 'Finance App'?".
+2. **The text says what is lost**, with numbers when possible: "The 14 screens and the history are gone for good."
+3. **Buttons say what they do.** "Keep project" and "Delete project", never "Yes" and "No".
+4. The danger button sits on the right, but **focus starts on the safe button**.
+5. Thick glass, 12 px corner, 24 px of breathing room, 420 px wide at most.
+6. After deleting: does the background turn red for 2.4 s? **No.** Deleting on purpose is a success: a "Project deleted" toast and no red event. Red is for when something went wrong.
+
+## Undo instead of asking
+
+- The undo toast stays for 8 s and stops counting down while the mouse is over it or focus is inside.
+- Undo brings everything back as it was, including the position in the list.
+- Ctrl Z (⌘Z) also undoes while the toast is on screen.
+
+## Code
+
+<CodeTabs id="pc-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `.mkConfirm("Delete \\"\\(projeto.nome)\\"?", isPresented: $confirmar,
+           message: "The \\(projeto.telas) screens and the history are gone for good.",
+           destructive: "Delete project", cancel: "Keep project",
+           requireAcknowledge: true) { apagar(projeto) }
+
+// can be undone: do it and offer undo
+arquivar(projeto)
+mk.toast(.info, "Project archived", action: ("Undo", { desarquivar(projeto) }))` },
+  { label: "Compose", lang: "kotlin", code: `if (confirmar) MkConfirmDialog(
+    title = "Delete \\"\${projeto.nome}\\"?",
+    message = "The \${projeto.telas} screens and the history are gone for good.",
+    confirm = "Delete project", dismiss = "Keep project", destructive = true,
+    onConfirm = { apagar(projeto) }, onDismiss = { confirmar = false })
+
+mk.toast(MkEvent.Info, "Project archived", action = "Undo" to { desarquivar(projeto) })` },
+  { label: "React", lang: "tsx", code: `const ok = await confirm({
+  title: \`Delete "\${projeto.nome}"?\`,
+  message: \`The \${projeto.telas} screens and the history are gone for good.\`,
+  confirm: "Delete project", cancel: "Keep project", destructive: true, acknowledge: true,
+});
+if (ok) apagar(projeto);
+
+toast.info("Project archived", { action: ["Undo", () => desarquivar(projeto)] });` },
+]} />
+
+## Accessibility
+
+- The dialog is `role="alertdialog"`, with the title and text linked (`aria-labelledby`, `aria-describedby`).
+- Focus is trapped inside while it's open, starting on the safe button; Esc is the same as "Keep".
+- The danger button doesn't rely on red alone: it has an icon and a verb.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Undo for what can be reversed | Ask "Are you sure?" for everything |
+| "Delete project" | "Yes" |
+| Say what is lost | "This action is irreversible" on its own |
+
+<script>{`
+const ck=document.getElementById("pcCk"),y=document.getElementById("pcYes");ck.addEventListener("change",()=>y.disabled=!ck.checked);
+`}</script>

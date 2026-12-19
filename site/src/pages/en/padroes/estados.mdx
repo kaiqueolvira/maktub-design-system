@@ -1,0 +1,130 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Empty, error and loading
+section: Patterns
+lead: Every screen has four ways of being. With content is the easy one; empty, error and loading need thought too.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+<div class="preview">
+<div class="stage" style="display:block">
+<div class="pe-box" id="peBox">
+  <div class="pe-st" data-st="vazio">
+    <span class="pe-ic"><i data-ic="folder-dashed"></i></span>
+    <h3>No projects yet</h3>
+    <p>Projects hold the screens, tokens and code of an app.</p>
+    <button class="btn pri"><i data-ic="plus"></i>Create the first project</button>
+  </div>
+  <div class="pe-st" data-st="erro" hidden>
+    <span class="pe-ic pe-err"><i data-ic="wifi-slash"></i></span>
+    <h3>Couldn't load the projects</h3>
+    <p>Looks like the internet went down. Your projects are safe; just try again.</p>
+    <div class="pe-row"><button class="btn pri" data-ev="ok"><i data-ic="arrow-clockwise"></i>Try again</button><button class="btn gh">See details</button></div>
+  </div>
+  <div class="pe-st pe-load" data-st="carregando" hidden aria-busy="true">
+    <div class="pe-sk"><span></span><span></span><span style="width:60%"></span></div>
+    <div class="pe-sk"><span></span><span></span><span style="width:40%"></span></div>
+    <p class="pe-mono"><span class="pe-spin" aria-hidden="true">⠋</span> loading projects…</p>
+  </div>
+</div>
+</div>
+<div class="bar"><span>State:</span><div class="seg" id="peSeg" style="width:min(360px,100%)"><button data-st="vazio" aria-pressed="true">Empty</button><button data-st="erro" aria-pressed="false">Error</button><button data-st="carregando" aria-pressed="false">Loading</button></div></div>
+</div>
+
+<style>{`
+.pe-box{max-width:480px;margin:0 auto;min-height:260px;display:grid;place-items:center}
+.pe-st{display:grid;justify-items:center;text-align:center;gap:12px}
+.pe-st h3{font-size:20px;margin:0}
+.pe-st p{margin:0;color:var(--mute);max-width:36ch}
+.pe-ic{width:64px;height:64px;border-radius:var(--rb);display:grid;place-items:center;font-size:32px;color:var(--accent);background:color-mix(in oklch,var(--accent) 14%,transparent)}
+.pe-ic.pe-err{color:var(--err);background:color-mix(in oklch,var(--err) 14%,transparent)}
+.pe-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pe-load{width:100%;justify-items:stretch;text-align:left}
+.pe-sk{display:grid;gap:8px;padding:16px;border-radius:var(--r);background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line)}
+.pe-sk span{height:12px;border-radius: calc(4px * var(--g2));background:linear-gradient(90deg in oklch,color-mix(in oklch,var(--ink) 8%,transparent) 30%,color-mix(in oklch,var(--ink) 16%,transparent) 50%,color-mix(in oklch,var(--ink) 8%,transparent) 70%);background-size:300% 100%;animation:pe-sh 1.4s linear infinite}
+.pe-sk span:first-child{width:40%;height:16px}
+.pe-mono{font:14px var(--mono);color:var(--mute)!important}
+@keyframes pe-sh{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.pe-sk span{animation:none}}
+`}</style>
+
+## Empty screen
+
+- Says **what will show up there** and **why it's worth it**, in one sentence.
+- Has a single action, the primary: "Create the first project".
+- A 32 px icon in a 64 px box, 12 px corner, in the accent color at 14%. No giant illustration.
+- Empty because of a filter or search is a different case: "Nothing found for 'lava'." and a "Clear filters" button.
+
+## Error
+
+- Says **what happened** in human words and **what to do now**.
+- Reassures when it can: "Your projects are safe."
+- Primary "Try again"; technical details hidden behind "See details", in Mono.
+- The background turns red for 2.4 s only when the error comes from something the person did. An error when opening the screen doesn't touch the background.
+- If trying again works, the background turns green and the screen comes back on its own.
+
+## Loading
+
+| How long it takes | What to show |
+|---|---|
+| Less than 300 ms | Nothing. Showing and hiding looks like a blink |
+| 300 ms to 2 s | A skeleton shaped like the content |
+| More than 2 s | A skeleton and the braille loader with what is being done |
+| You can measure it | A progress bar in blocks |
+
+- The skeleton has the shape of what's coming, so the screen doesn't jump when it arrives.
+- With reduced motion, the skeleton shimmer stops and the braille becomes three still dots.
+- Never lock the whole screen if only one part is loading.
+
+## Code
+
+<CodeTabs id="pe-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `switch estado {
+case .carregando: MkSkeleton(.list(rows: 3))
+case .vazio:
+  MkEmptyState(icon: .folderDashed, title: "No projects yet",
+               message: "Projects hold the screens, tokens and code of an app.") {
+    Button("Create the first project", systemImage: "plus") { criar() }.buttonStyle(.maktub(.primary))
+  }
+case .erro(let e):
+  MkErrorState(title: "Couldn't load the projects", message: e.textoParaGente, retry: carregar)
+case .pronto(let lista): ListaDeProjetos(lista)
+}` },
+  { label: "Compose", lang: "kotlin", code: `when (val e = estado) {
+    Estado.Carregando -> MkSkeleton(rows = 3)
+    Estado.Vazio -> MkEmptyState(Ph.FolderDashed, "No projects yet", "Projects hold the screens, tokens and code of an app.") {
+        MkButton(onClick = { criar() }, variant = MkVariant.Primary) { Text("Create the first project") }
+    }
+    is Estado.Erro -> MkErrorState("Couldn't load the projects", e.textoParaGente, onRetry = ::carregar)
+    is Estado.Pronto -> ListaDeProjetos(e.lista)
+}` },
+  { label: "React", lang: "tsx", code: `if (carregando) return <Skeleton rows={3} />;
+if (erro) return <ErrorState title="Couldn't load the projects" message={erro.textoParaGente} onRetry={carregar} />;
+if (!projetos.length) return (
+  <EmptyState icon="folder-dashed" title="No projects yet" message="Projects hold the screens, tokens and code of an app.">
+    <Button variant="primary" icon="plus" onClick={criar}>Create the first project</Button>
+  </EmptyState>
+);` },
+]} />
+
+## Accessibility
+
+- The loading area carries `aria-busy="true"`; when content arrives, the screen reader announces "3 projects loaded" in an `aria-live="polite"` region.
+- The error is announced with `role="alert"` only if it came from something the person did.
+- Focus goes to the "Try again" button when the error appears after a click.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| "Looks like the internet went down" | "Error 503: Service Unavailable" |
+| A skeleton shaped like the content | A spinner in the middle of an empty screen |
+| One action on the empty screen | Three buttons and a tutorial |
+
+<script>{`
+const B="⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏";let bi=0;const sp=document.querySelector(".pe-spin");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{sp.textContent=B[bi++%B.length]},80);else sp.textContent="…";
+document.getElementById("peSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("#peSeg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+ document.querySelectorAll("#peBox .pe-st").forEach(s=>s.hidden=s.dataset.st!==b.dataset.st);});
+`}</script>

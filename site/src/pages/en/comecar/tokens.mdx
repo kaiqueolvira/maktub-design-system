@@ -1,0 +1,86 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Tokens
+section: Get started
+lead: A JSON file in the W3C Design Tokens Community Group format is the source of everything. The site, each platform's package and FigCraft all come from it.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+## Download
+
+- [maktub.tokens.json](/tokens/maktub.tokens.json): the source file, in the stable 2025.10 format of the W3C Design Tokens Community Group.
+- [maktub.css](/tokens/maktub.css): the CSS variables, with Mocha in dark and Latte in light.
+
+Swift, Kotlin, Rust and Tailwind arrive in version 0.2.
+
+## How it is organized
+
+| Group | Example | What it is |
+|---|---|---|
+| `palette` | `palette.mocha.bg` | The 19 palettes, each with background, surfaces, text, accent, highlights and events |
+| `accent` | `accent.sky.dark` | The 14 Catppuccin tones, with the Latte version that passes 4.5:1 |
+| `space` | `space.16` = 16px | 4 px grid |
+| `radius` | `radius.l` = 12px | Soft corners: 6, 8 and 12 px |
+| `duration` and `easing` | `easing.spring` | Soft spring: 420 ms |
+| `glass` | `glass.regular.blur` = 4px | Terminal glass in three thicknesses |
+| `type` | `type.title1` | Ubuntu Sans scale |
+| `contrast` | `contrast.text` = 4.5 | The accessibility ruler |
+
+## Using it
+
+<CodeTabs id="tok-use" items={[
+  { label: "CSS", lang: "css", code: `@import "@maktub/tokens/maktub.css";
+
+.cartao {
+  background: var(--surf);
+  color: var(--ink);
+  border-radius: var(--rb);
+  padding: var(--space-16);
+  transition: transform var(--dur) var(--spring);
+}` },
+  { label: "JSON", lang: "json", code: `{
+  "accent": {
+    "sky": {
+      "dark": {
+        "$type": "color",
+        "$value": { "colorSpace": "srgb", "components": [0.537255, 0.862745, 0.921569], "hex": "#89DCEB" }
+      }
+    }
+  },
+  "space": {
+    "16": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } }
+  },
+  "duration": {
+    "default": { "$type": "duration", "$value": { "value": 420, "unit": "ms" } }
+  },
+  "type": {
+    "title1": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": { "value": 36, "unit": "px" },
+        "fontWeight": 700,
+        "letterSpacing": { "value": -0.36, "unit": "px" },
+        "lineHeight": 1.1
+      }
+    }
+  }
+}` },
+]} />
+
+## The format
+
+The file follows the stable **2025.10** version of the [W3C Design Tokens Community Group](https://www.designtokens.org/tr/2025.10/format/) format.
+
+- **Color** is an object with the color space, the components from 0 to 1, the transparency (`alpha`, when there is one) and the `hex` for tools that only read hexadecimal.
+- **Dimension and duration** are `{ value, unit }`: px or rem, ms or s.
+- **Typography** carries the five fields, and the font points to another token by alias (`{font.sans}`).
+- **Version and texts** of the system live in `$extensions`, because the format has no "text" type.
+
+The build checks this by itself: `npm run tokens:check` runs the file and the JSON on the [Export tokens](/en/ferramentas/tokens/) page through the format rules, and the build stops if anything breaks them.
+
+One detail: this is a final report from a W3C community group. It is stable and public, but it is not on the official W3C "recommendation" track (like HTML or CSS).
+
+## Rule
+
+The JSON rules. Nobody edits a color directly in a platform's code or in FigCraft: change the JSON, run `npm run tokens` and everything updates together.

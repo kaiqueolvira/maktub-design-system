@@ -1,8 +1,10 @@
 ---
+import { langOf } from "../i18n.js";
+const EN = langOf(Astro.url.pathname) === "en";
 // Mostra as cores do tema que está ativo agora, com o contraste de cada uma. Muda junto com o painel de tema.
 ---
 <div class="pl">
-  <div class="pl-head"><b id="plName">Tema</b><span id="plNote" class="mute"></span></div>
+  <div class="pl-head"><b id="plName">{EN ? "Theme" : "Tema"}</b><span id="plNote" class="mute"></span></div>
   <div class="pl-grid" id="plGrid"></div>
 </div>
 <style>
@@ -16,20 +18,26 @@
 </style>
 <script>
   import { pal, accentFor, contrast, sysOn, accName } from "../scripts/theme.js";
-  const rows: [string, string, string?][] = [
+  const EN = document.documentElement.lang === "en";
+  const rows: [string, string, string?][] = EN ? [
+    ["Background", "bg"], ["Surface", "surf"], ["Surface 2", "surf2"], ["Text", "ink", "bg"], ["Muted text", "mute", "surf"],
+    ["Accent", "accent", "bg"], ["Text on accent", "on", "accent"], ["Highlight 2", "acc2"], ["Highlight 3", "acc3"],
+    ["Success", "ok", "bg"], ["Error", "err", "bg"], ["Warning", "warn", "bg"],
+  ] : [
     ["Fundo", "bg"], ["Superfície", "surf"], ["Superfície 2", "surf2"], ["Texto", "ink", "bg"], ["Texto suave", "mute", "surf"],
     ["Principal", "accent", "bg"], ["Texto na principal", "on", "accent"], ["Destaque 2", "acc2"], ["Destaque 3", "acc3"],
     ["Deu certo", "ok", "bg"], ["Deu errado", "err", "bg"], ["Atenção", "warn", "bg"],
   ];
+  const num = (n: number) => (EN ? n.toFixed(1) : n.toFixed(1).replace(".", ","));
   const draw = () => {
     const p: any = { ...pal() };
     p.accent = accentFor(p);
     p.on = getComputedStyle(document.documentElement).getPropertyValue("--on-accent").trim() || p.on;
     document.getElementById("plName")!.textContent = p.n;
     const an = accName(p);
-    document.getElementById("plNote")!.textContent = "cor principal: " + (sysOn() ? "a do sistema" : an ? an[0].toUpperCase() + an.slice(1) : "da paleta");
+    document.getElementById("plNote")!.textContent = (EN ? "accent color: " : "cor principal: ") + (sysOn() ? (EN ? "system color" : "a do sistema") : an ? an[0].toUpperCase() + an.slice(1) : (EN ? "the palette's own" : "da paleta"));
     document.getElementById("plGrid")!.innerHTML = rows.map(([n, k, vs]) => {
-      const r = vs ? contrast(p[k], p[vs]).toFixed(1).replace(".", ",") + ":1" : "";
+      const r = vs ? num(contrast(p[k], p[vs])) + ":1" : "";
       return `<div class="pl-c"><i style="--c:${p[k]}"></i><div>${n}<small>${p[k]}${r ? " · " + r : ""}</small></div></div>`;
     }).join("");
   };

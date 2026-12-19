@@ -1,0 +1,72 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Accessibility
+section: Foundations
+lead: WCAG AA in every palette, checked pair by pair. Glass, live background and motion give way when the system asks.
+---
+import ContrastTable from "../../../components/ContrastTable.astro";
+
+## The ruler
+
+| What | Minimum |
+|---|---|
+| Text and soft text | **4.5:1** against the background and both surfaces |
+| Text on top of the accent color | **4.5:1** (white or near-black, whichever is higher) |
+| Accent color, field borders and event icons | **3:1** |
+| Touch | **44 px** on iPhone and iPad, **48 px** on Android and on the web with a finger |
+| Focus ring | **2 px** in the accent color, 2 px away, with a 28 px glow (glass ring, same as hover on every control) |
+
+## The 19 palettes
+
+<ContrastTable />
+
+The system color and the free colors are adjusted on the fly: they get lighter in dark mode and darker in light mode until they pass. Catppuccin shades use a darkened version in Latte for the same reason.
+
+## Focus
+
+<div class="demo-row">
+  <button class="btn pri">Tab lands here</button>
+  <button class="btn sec">And here</button>
+  <label class="cr"><input type="checkbox" class="ck" />And here</label>
+</div>
+
+- Press Tab: the ring shows only with the keyboard, never on click.
+- Everything you can click can also be reached with Tab, in reading order.
+- Dialogs and the Prompt trap focus while they are open and give it back when they close.
+
+## Text on top of the live background
+
+Text placed directly on the lava or the bubbles goes on the left side, and the background darkens gradually from there until past the middle (the side gradient). That guarantees 4.5:1 in any palette and any background color, with no blurry smudge behind the text. Even better: put the text on glass.
+
+<div class="preview wall" data-bubbles="6"><div class="stage" style="gap:24px;justify-content:flex-start;padding-left:28px">
+  <h3 class="onwall" style="margin:0;font-size:28px">Text with protection</h3>
+  <div class="g fino" style="padding:10px 16px;border-radius:var(--r)">Or inside the glass</div>
+</div>
+</div>
+
+## When the system asks
+
+| System option | What changes |
+|---|---|
+| Reduce motion | Everything becomes a 150 ms fade; lava and bubbles stop |
+| Reduce transparency | Glass becomes solid and the live background disappears behind it |
+| High contrast | Full border on everything, no CRT lines and no grain |
+| Larger text | The type scale grows with it; nothing is cut off, lines wrap |
+| Dark or light mode | Mocha or Latte, right away |
+| Battery saver | The background becomes the LCD, still |
+
+## Screen readers
+
+- Every icon on its own has a name; an icon next to text is decorative.
+- States are announced: on and off for the switch, checked for the checkbox, current for the list.
+- Toasts live in an `aria-live="polite"` region. An important error also shows up where the problem is.
+- Color is never the only clue: an error has an icon and text, a background event comes with a message.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Check contrast with the Maktub ruler | Soft text on top of the live background |
+| Use glass to separate text from the background | Remove the focus ring |
+| Let the touch target grow without changing the drawing | A 32 px button on a phone |
+| Test with Reduce motion and transparency on | An animation that can't be turned off |

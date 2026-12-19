@@ -1,13 +1,15 @@
 ---
-import { PAGES } from "../data/nav.js";
-const items = [{ t: "Início", href: "/", sec: "Maktub", pronto: true }, ...PAGES].filter((p) => p.pronto);
+import { langOf, pagesFor, t } from "../i18n.js";
+const lang = langOf(Astro.url.pathname);
+const L = t(lang);
+const items = [{ t: L.home, href: lang === "en" ? "/en/" : "/", sec: "Maktub", pronto: true }, ...pagesFor(lang)].filter((p) => p.pronto);
 ---
-<dialog class="prompt" id="prompt" aria-label="Buscar no site">
+<dialog class="prompt" id="prompt" aria-label={L.promptLabel}>
   <div class="box g grosso">
-    <div class="line"><b>mk&gt;</b><input id="promptIn" placeholder="buscar página, componente ou token" autocomplete="off" spellcheck="false" aria-controls="promptList" /></div>
+    <div class="line"><b>mk&gt;</b><input id="promptIn" placeholder={L.promptPh} autocomplete="off" spellcheck="false" aria-controls="promptList" /></div>
     <ul id="promptList">
       {items.map((p) => <li><a href={p.href} data-q={`${p.t} ${p.sec} ${p.d ?? ""}`.toLowerCase()}>{p.t}<small>{p.sec}</small></a></li>)}
     </ul>
-    <p class="empty" id="promptEmpty" hidden>Nada encontrado.</p>
+    <p class="empty" id="promptEmpty" hidden>{L.nothing}</p>
   </div>
 </dialog>

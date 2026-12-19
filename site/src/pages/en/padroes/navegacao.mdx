@@ -1,0 +1,125 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Navigation
+section: Patterns
+lead: On the computer, a sidebar and a top bar. On the phone, a tab bar at the bottom. The same structure, arranged for the screen size.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+<div class="preview wall" data-bubbles="6">
+<div class="stage pn-stage">
+<div class="pn-desk g">
+  <div class="pn-top"><b>Maktub</b><span class="pn-search"><i data-ic="magnifying-glass"></i>Search<kbd>Ctrl K</kbd></span></div>
+  <div class="pn-body">
+    <ul class="list pn-side" aria-label="Desktop navigation">
+      <li><span class="li"><i data-ic="house"></i>Home</span></li>
+      <li><span class="li" aria-current="true"><i data-ic="folder-simple"></i>Projects<span class="end">3</span></span></li>
+      <li><span class="li"><i data-ic="terminal-window"></i>Terminal</span></li>
+      <li class="sep" role="separator"></li>
+      <li><span class="li"><i data-ic="gear"></i>Settings</span></li>
+    </ul>
+    <div class="pn-main"><small class="pn-crumb">Projects / <b>Finance App</b></small><div class="pn-ph"></div><div class="pn-ph" style="width:70%"></div></div>
+  </div>
+</div>
+<div class="pn-phone">
+  <div class="pn-ptop g fino"><i data-ic="caret-left"></i><b>Projects</b><i data-ic="magnifying-glass"></i></div>
+  <div class="pn-pbody"><div class="pn-ph"></div><div class="pn-ph"></div><div class="pn-ph" style="width:60%"></div></div>
+  <nav class="pn-tabs g" aria-label="Phone navigation">
+    <span><i data-ic="house"></i>Home</span>
+    <span class="on"><i data-ic="folder-simple"></i>Projects</span>
+    <span><i data-ic="terminal-window"></i>Terminal</span>
+    <span><i data-ic="gear"></i>Settings</span>
+  </nav>
+</div>
+</div>
+</div>
+
+<style>{`
+.pn-stage{gap:24px;align-items:flex-end;flex-wrap:wrap}
+.pn-desk{flex:1 1 380px;max-width:520px;border-radius:var(--rb);overflow:hidden}
+.pn-top{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.pn-search{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:4px 8px;border-radius:var(--rs);background:color-mix(in oklch,var(--ink) 7%,transparent);color:var(--mute);font-size:13px}
+.pn-body{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px;background:var(--surf)}
+.pn-side{margin:0;align-self:start}
+.pn-side .li{font-size:14px}
+.pn-main{display:grid;gap:10px;align-content:start}
+.pn-crumb{color:var(--mute);font-size:13px}
+.pn-crumb b{color:var(--ink);font-weight:500}
+.pn-ph{height:52px;border-radius:var(--r);background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line)}
+.pn-phone{width:220px;height:380px;border-radius: calc(28px * var(--g2));overflow:hidden;position:relative;background:var(--surf);box-shadow:0 0 0 6px color-mix(in oklch,var(--ink) 14%,transparent),var(--shadow)}
+.pn-ptop{display:flex;align-items:center;justify-content:space-between;padding:28px 14px 10px;font-size:15px}
+.pn-pbody{display:grid;gap:10px;padding:12px}
+.pn-tabs{position:absolute;left:8px;right:8px;bottom:8px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px;border-radius: calc(20px * var(--g2))}
+.pn-tabs span{display:grid;justify-items:center;gap:2px;font-size:10px;color:var(--mute)}
+.pn-tabs i{font-size:22px}
+.pn-tabs .on{color:var(--accent)}
+`}</style>
+
+## By screen size
+
+| Breakpoint | Main navigation | Where search lives |
+|---|---|---|
+| Compact (under 600) | Tab bar at the bottom, 3 to 5 destinations | An icon in the top bar, opens the Prompt full screen |
+| Medium (600) | A side rail with icons only | An icon in the top bar |
+| Expanded (840) | Open sidebar, 240 px | A field in the top bar with Ctrl K |
+| Large (1200) | Open sidebar, content with a maximum width | A field in the top bar with Ctrl K |
+
+## The recipe
+
+1. **The same destinations at every size.** The place changes, not the list. More than 5? On the phone, the fifth becomes "More".
+2. **Top bar in thin glass**, 12 px corner when it floats. The screen title on the phone; the app name and search on the computer.
+3. **Sidebar** on a solid surface, 44 px items, the current page with an accent color background at 18% and a filled icon.
+4. **Tab bar** in glass, floating 8 px above the edge, 22 px icon and a 10 px label that is always visible. The current tab is in the accent color, with a filled icon.
+5. **Breadcrumb** (Projects / Finance App) only on the computer and only from the second level on.
+6. **Back** follows the platform: edge gesture on iPhone, the system back button on Android, an arrow in the bar on the computer.
+
+## Motion
+
+- Switching tabs doesn't animate the whole screen: the content swaps with a 150 ms fade and the tab icon does the little soft spring hop.
+- Going to a deeper level pushes the screen in from the right (300 ms); going back does the opposite.
+- The top bar gets its glass only when content scrolls underneath it.
+
+## Code
+
+<CodeTabs id="pn-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `TabView(selection: $aba) {
+  Tab("Home", systemImage: "house", value: .inicio) { Inicio() }
+  Tab("Projects", systemImage: "folder", value: .projetos) { Projetos() }
+  Tab("Terminal", systemImage: "terminal", value: .terminal) { Terminal() }
+  Tab("Settings", systemImage: "gearshape", value: .ajustes) { Ajustes() }
+}
+.tabViewStyle(.sidebarAdaptable)   // tabs on iPhone, sidebar on iPad and Mac
+.mkNavigation()` },
+  { label: "Compose", lang: "kotlin", code: `MkNavigationSuite(            // tab bar, rail or drawer, depending on the screen breakpoint
+    destinos = listOf(
+        MkDestino("Home", Ph.House), MkDestino("Projects", Ph.FolderSimple, badge = "3"),
+        MkDestino("Terminal", Ph.TerminalWindow), MkDestino("Settings", Ph.Gear),
+    ),
+    selecionado = aba, onSelect = { aba = it },
+) { Conteudo(aba) }` },
+  { label: "Web Components", lang: "html", code: `<mk-app-shell>
+  <mk-topbar slot="top" title="Projects" search></mk-topbar>
+  <mk-nav slot="nav">            <!-- becomes a tab bar below 600 px -->
+    <mk-nav-item icon="house" href="/">Home</mk-nav-item>
+    <mk-nav-item icon="folder-simple" href="/projetos" current badge="3">Projects</mk-nav-item>
+    <mk-nav-item icon="terminal-window" href="/terminal">Terminal</mk-nav-item>
+    <mk-nav-item icon="gear" href="/ajustes">Settings</mk-nav-item>
+  </mk-nav>
+  <main>...</main>
+</mk-app-shell>` },
+]} />
+
+## Accessibility
+
+- The navigation is a named `nav`; the current page carries `aria-current="page"`.
+- A "Skip to content" link is the first item in the Tab order.
+- Tab bar with a label that's always visible: an icon alone isn't enough.
+- On touch, every destination is at least 48 × 48 px.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| The same destinations at every size | Hide destinations on the phone |
+| A label under the icon in the tab bar | Icons only |
+| A hamburger menu only for what's secondary | Everything inside the hamburger |

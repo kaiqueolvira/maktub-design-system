@@ -1,5 +1,6 @@
 // Interações do site: painel de tema, menu, Prompt (Ctrl K), eventos, abas de código e copiar.
-import { PALS, MINE_GROUP, state, set, reset, pal, palId, accName, accentFor, sysOn, SYS, isSaver, wallMode, onFor, ACCENTS, mkEvent } from "./theme.js";
+import { PALS, MINE_GROUP, MINE_LABEL, state, set, reset, pal, palId, accName, accentFor, sysOn, SYS, isSaver, wallMode, onFor, ACCENTS, mkEvent } from "./theme.js";
+const EN = document.documentElement.lang === "en";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -17,7 +18,7 @@ const fillMine = () => {
   sel.querySelector("optgroup[data-mine]")?.remove();
   const mine = Object.entries(PALS).filter(([, p]) => p.grp === MINE_GROUP);
   if (mine.length) {
-    const g = document.createElement("optgroup"); g.label = MINE_GROUP; g.dataset.mine = "";
+    const g = document.createElement("optgroup"); g.label = MINE_LABEL; g.dataset.mine = "";
     for (const [id, p] of mine) { const o = document.createElement("option"); o.value = id; o.textContent = p.n; g.append(o); }
     sel.append(g);
   }
@@ -50,8 +51,8 @@ function sync() {
   });
   $("#tpPick").value = a.toLowerCase();
   $("#tpNote").textContent = SYS.color
-    ? "A primeira bolinha é a cor do sistema, que é o padrão. As outras são os tons do Catppuccin."
-    : "Este navegador não mostra a cor do sistema, então o padrão é o Sky.";
+    ? (EN ? "The first dot is the system color, which is the default. The others are the Catppuccin hues." : "A primeira bolinha é a cor do sistema, que é o padrão. As outras são os tons do Catppuccin.")
+    : (EN ? "This browser does not expose the system color, so the default is Sky." : "Este navegador não mostra a cor do sistema, então o padrão é o Sky.");
   $$("#tpWall button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.w === state.w));
   $("#tpSaver").hidden = !isSaver();
   const wsys = $("#tpWc [data-wc=sys]");
@@ -61,7 +62,7 @@ function sync() {
   $("#tpWc [data-wc='']").setAttribute("aria-pressed", !state.wc);
   $("#tpWcPick").value = ((state.wc && state.wc !== "sys" ? state.wc : null) || a).toLowerCase();
   const sb = $("#sbTheme");
-  if (sb) sb.textContent = `${p.n.replace("Catppuccin ", "").toLowerCase()} · ${an ?? (sysOn() ? "sistema" : a.toLowerCase())} · ${wallMode()}`;
+  if (sb) sb.textContent = `${p.n.replace("Catppuccin ", "").toLowerCase()} · ${an ?? (sysOn() ? (EN ? "system" : "sistema") : a.toLowerCase())} · ${wallMode()}`;
   $$("[data-ev]").forEach((b) => b.style.setProperty("--c", p[b.dataset.ev]));
 }
 window.addEventListener("mk:theme", sync);
@@ -117,7 +118,7 @@ document.addEventListener("click", (e) => {
   if (c) {
     const panel = $$("[role=tabpanel]", c.closest(".tabs")).find((p) => !p.hidden);
     navigator.clipboard?.writeText(panel.innerText.trim()).then(() => {
-      const t = c.lastChild.textContent; c.lastChild.textContent = "Copiado"; setTimeout(() => (c.lastChild.textContent = t), 1400);
+      const t = c.lastChild.textContent; c.lastChild.textContent = EN ? "Copied" : "Copiado"; setTimeout(() => (c.lastChild.textContent = t), 1400);
     });
   }
 });

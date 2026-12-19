@@ -8,7 +8,8 @@ const VARS_KEY = "mk-site-vars";
 export const PALS = { ...THEME.palettes };
 /* paletas criadas no Criador de paleta: ficam neste navegador */
 const MINE_KEY = "mk-site-pals";
-export const MINE_GROUP = "Minhas paletas";
+export const MINE_GROUP = "Minhas paletas"; // chave interna (fica salva junto da paleta); o nome na tela é MINE_LABEL
+export const MINE_LABEL = root.lang === "en" ? "My palettes" : "Minhas paletas";
 const CK = ["bg", "surf", "surf2", "ink", "mute", "accent", "on", "acc2", "acc3", "base", "line", "ok", "err", "warn"];
 const validPal = (p) => p && typeof p.n === "string" && (p.sc === "dark" || p.sc === "light") && CK.every((k) => typeof p[k] === "string" && /^(#[0-9a-f]{6}|rgba\([\d.,\s]+\))$/i.test(p[k]));
 export const minePals = () => { try { const o = JSON.parse(localStorage.getItem(MINE_KEY) || "{}"); return Object.fromEntries(Object.entries(o).filter(([id, p]) => /^meu-[a-z0-9-]+$/.test(id) && validPal(p))); } catch { return {}; } };

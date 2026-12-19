@@ -1,0 +1,78 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Sound and haptics
+section: Foundations
+lead: Crisp, short sounds, off by default except the notification. Haptics are light and only show up where they help you feel that something happened.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import SoundWire from "../../../components/SoundWire.astro";
+
+## Listen to each one
+
+<div class="sounds">
+  <button class="snd" data-snd="ligar"><i data-ic="toggle-right"></i><b>Turn on</b><small>Switch on, checkbox checked</small></button>
+  <button class="snd" data-snd="desligar"><i data-ic="toggle-left"></i><b>Turn off</b><small>Switch off, checkbox unchecked</small></button>
+  <button class="snd" data-snd="sucesso" data-ev="ok"><i data-ic="check-circle"></i><b>Success</b><small>Saved, sent, finished</small></button>
+  <button class="snd" data-snd="erro" data-ev="err"><i data-ic="x-circle"></i><b>Error</b><small>It didn't work</small></button>
+  <button class="snd" data-snd="notificacao"><i data-ic="bell"></i><b>Notification</b><small>Something new arrived; the only one on by default</small></button>
+</div>
+
+<style>{`
+.sounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.snd{display:grid;gap:4px;justify-items:start;text-align:left;padding:16px;border:0;border-radius:var(--r);background:var(--solid2);--sh:inset 0 0 0 1px var(--line);box-shadow:var(--sh);color:var(--ink);cursor:pointer;font:inherit;outline:2px solid transparent;outline-offset:2px;transition:transform var(--dur) var(--spring),box-shadow .25s,outline-color .2s}
+.snd:is(:hover,:focus-visible){outline-color:var(--ring-c);box-shadow:var(--sh),var(--ring-glow)}
+.snd:active{transform:scale(.97)}
+.snd{grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}.snd i{font-size:22px;line-height:1}.snd small{grid-column:1/-1}
+.snd b{font-weight:500}
+.snd small{font-size:13px;color:var(--mute)}
+`}</style>
+
+Success and error also paint the background, like the [events](/en/fundamentos/fundo-vivo/). On a phone, each button vibrates along with it (where the browser allows).
+
+## When it plays
+
+| Moment | Sound | Haptics | Default |
+|---|---|---|---|
+| Switch and checkbox | Turn on or off | Light (8 ms) | Off |
+| Success | Success | Two light taps | Off |
+| Error | Error | Two firmer taps | Off |
+| Notification | Notification | One tap | **On** |
+| Regular buttons, scrolling, typing | Nothing | Nothing | — |
+
+## Rules
+
+- **Off by default.** The person turns it on in Settings. The notification is the exception, because it is the sound that warns about something they weren't looking at.
+- Sound follows the device volume and silent mode. Nothing plays in silent mode.
+- Nothing lasts more than 0.6 s, and never two sounds at the same time.
+- Sound is never the only notice: every sound has feedback on the screen.
+- Haptics only where the system has tactile feedback, and they respect the system option to turn vibration off.
+- A keyboard click in the Prompt is an open idea.
+
+## The sounds
+
+All of them are made on the fly, with no file: two or three sine notes with a 5 ms attack and an exponential decay.
+
+| Sound | Notes |
+|---|---|
+| Turn on | G6 and D7 |
+| Turn off | D6 and A6 |
+| Success | E6, A6 and E7, going up |
+| Error | G4 and F♯4, going down, in a triangle wave |
+| Notification | A6, E7 and A7 |
+
+## In code
+
+<CodeTabs id="snd-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Toggle("Interface sound", isOn: $som)
+  .sensoryFeedback(.selection, trigger: som)   // light haptics
+mk.play(.sucesso)   // plays only if sound is on in the app settings` },
+  { label: "Compose", lang: "kotlin", code: `val haptic = LocalHapticFeedback.current
+haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+Mk.play(MkSound.Sucesso)` },
+  { label: "Rust", lang: "rust", code: `mk::sound::play(Sound::Sucesso); // respects the Windows volume and "do not disturb"` },
+  { label: "Web", lang: "js", code: `import { play } from "@maktub/web/sound";
+play("sucesso");          // sound + light haptics where available
+play("ligar", { haptic: false });` },
+]} />
+
+<SoundWire />

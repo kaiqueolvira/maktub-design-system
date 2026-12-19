@@ -1,0 +1,152 @@
+---
+layout: ../../../layouts/Docs.astro
+title: First app
+section: Get started
+lead: One screen with a live background, a glass bar, a list and a button. Four steps, in your language.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+## What you will build
+
+<div class="preview wall" data-bubbles="8"><div class="stage" style="min-height:340px">
+  <div class="pa g">
+    <div class="pa-bar"><b>Tasks</b><button class="btn pri p"><i data-ic="plus"></i>New</button></div>
+    <ul class="list pa-list">
+      <li><label class="li"><input type="checkbox" class="ck" checked />Pick the theme</label></li>
+      <li><label class="li"><input type="checkbox" class="ck" />Build the first screen</label></li>
+      <li><label class="li"><input type="checkbox" class="ck" />Publish</label></li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<style>{`
+.pa{width:min(380px,100%);border-radius:var(--rb);overflow:hidden}
+.pa-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.pa-list{margin:0;border-radius:0;box-shadow:none}
+`}</style>
+
+## 1. Install
+
+If you have not installed yet, see [Install](/en/comecar/). Pick the tab for your platform: it is remembered in every step.
+
+## 2. Turn on the theme
+
+One single point turns everything on: Mocha or Latte following the system, the system color or Sky, the font and the icons.
+
+<CodeTabs id="pa-1" items={[
+  { label: "SwiftUI", lang: "swift", code: `import SwiftUI
+import Maktub
+
+@main
+struct TarefasApp: App {
+  var body: some Scene {
+    WindowGroup { ContentView().maktub() }   // theme, color, font and icons
+  }
+}` },
+  { label: "Compose", lang: "kotlin", code: `class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent { MaktubTheme { Tarefas() } }   // Material You becomes the accent color
+    }
+}` },
+  { label: "Rust", lang: "rust", code: `// main.rs (Slint)
+slint::include_modules!();
+fn main() -> Result<(), slint::PlatformError> {
+    let app = Tarefas::new()?;
+    maktub::follow_system(&app);   // Windows theme and accent color
+    app.run()
+}` },
+  { label: "Web Components", lang: "html", code: `<link rel="stylesheet" href="/tokens/maktub.css">
+<script type="module" src="https://esm.sh/@maktub/web"></script>
+<!-- the theme follows the system on its own; nothing else to do -->` },
+  { label: "React", lang: "tsx", code: `import { MaktubProvider } from "@maktub/react";
+createRoot(app).render(<MaktubProvider><Tarefas /></MaktubProvider>);` },
+]} />
+
+## 3. Build the screen
+
+Live background behind, glass on what floats (the bar) and solid on the content (the list).
+
+<CodeTabs id="pa-2" items={[
+  { label: "SwiftUI", lang: "swift", code: `struct ContentView: View {
+  @State var tarefas = Tarefa.exemplos
+  var body: some View {
+    ZStack {
+      MkWall()
+      VStack(spacing: 0) {
+        MkBar(title: "Tasks") {
+          MkButton("New", icon: .plus, style: .primary) { nova() }
+        }
+        List($tarefas) { $t in Toggle(t.nome, isOn: $t.feita).toggleStyle(.mkCheckbox) }
+          .listStyle(.maktub)
+      }
+      .mkGlass(.regular)
+    }
+  }
+}` },
+  { label: "Compose", lang: "kotlin", code: `@Composable
+fun Tarefas(vm: TarefasVM = viewModel()) {
+    Box {
+        MkWall()
+        Column(Modifier.mkGlass(MkGlass.Regular)) {
+            MkBar("Tasks") { MkButton("New", icon = Ph.Plus, style = MkButtonStyle.Primary, onClick = vm::nova) }
+            MkList { vm.tarefas.forEach { t -> MkCheckbox(t.feita, { vm.marcar(t) }, label = t.nome) } }
+        }
+    }
+}` },
+  { label: "Rust", lang: "rust", code: `// tarefas.slint
+import { MkWall, MkBar, MkButton, MkList, MkCheckbox } from "@maktub/slint.slint";
+export component Tarefas inherits Window {
+    MkWall {}
+    VerticalLayout {
+        MkBar { title: "Tasks"; MkButton { text: "New"; icon: "plus"; kind: primary; } }
+        MkList { for t in tarefas: MkCheckbox { text: t.nome; checked: t.feita; } }
+    }
+}` },
+  { label: "Web Components", lang: "html", code: `<mk-wall></mk-wall>
+<section class="g">
+  <mk-bar title="Tasks"><mk-button kind="primary" icon="plus">New</mk-button></mk-bar>
+  <mk-list>
+    <mk-checkbox checked>Pick the theme</mk-checkbox>
+    <mk-checkbox>Build the first screen</mk-checkbox>
+  </mk-list>
+</section>` },
+  { label: "React", lang: "tsx", code: `export function Tarefas() {
+  const [tarefas, setTarefas] = useState(EXEMPLOS);
+  return (
+    <>
+      <Wall />
+      <Glass>
+        <Bar title="Tasks"><Button kind="primary" icon="plus" onClick={nova}>New</Button></Bar>
+        <List>{tarefas.map((t) => <Checkbox key={t.id} checked={t.feita} onChange={() => marcar(t)}>{t.nome}</Checkbox>)}</List>
+      </Glass>
+    </>
+  );
+}` },
+]} />
+
+## 4. React to events
+
+When the task is created, a toast announces it and the background turns green for a moment.
+
+<div class="demo-row"><button class="btn pri" data-ev="ok"><i data-ic="plus"></i>Create task</button><span class="mute">Click it and watch the background at the top.</span></div>
+
+<CodeTabs id="pa-3" items={[
+  { label: "SwiftUI", lang: "swift", code: `func nova() {
+  tarefas.append(.init(nome: "New task"))
+  mk.toast(.success, "Task created")   // and the background turns green
+}` },
+  { label: "Compose", lang: "kotlin", code: `fun nova() { tarefas += Tarefa("New task"); mk.toast(MkEvent.Success, "Task created") }` },
+  { label: "Rust", lang: "rust", code: `app.on_nova(|| { /* ... */ mk::toast(Event::Success, "Task created"); });` },
+  { label: "Web Components", lang: "js", code: `import { toast } from "@maktub/web";
+document.querySelector("mk-button").addEventListener("click", () => toast("ok", "Task created"));` },
+  { label: "React", lang: "tsx", code: `const toast = useToast();
+const nova = () => { setTarefas((t) => [...t, criar()]); toast.success("Task created"); };` },
+]} />
+
+## Where to go next
+
+- [Components](/en/componentes/botao/): every piece, one page each.
+- [Patterns](/en/padroes/formulario/): recipes for forms, empty screens, confirmation and navigation.
+- [Platforms](/en/plataformas/ios/): what changes on each system.

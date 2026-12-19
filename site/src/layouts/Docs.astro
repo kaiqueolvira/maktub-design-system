@@ -1,10 +1,14 @@
 ---
 // Páginas de documentação: topo sobre o fundo vivo, barra lateral e "anterior / próxima".
 import Base from "./Base.astro";
-import { NAV, READY } from "../data/nav.js";
+import { langOf, navFor, pagesFor, t } from "../i18n.js";
 const fm = Astro.props.frontmatter ?? Astro.props;
 const { title, lead, section } = fm;
 const here = Astro.url.pathname;
+const lang = langOf(here);
+const L = t(lang);
+const NAV = navFor(lang);
+const READY = pagesFor(lang).filter((p) => p.pronto);
 const i = READY.findIndex((p) => p.href === here);
 const prev = i > 0 ? READY[i - 1] : null;
 const next = i >= 0 && i < READY.length - 1 ? READY[i + 1] : null;
@@ -22,23 +26,23 @@ const next = i >= 0 && i < READY.length - 1 ? READY[i + 1] : null;
   <div class="wrap docs">
     <details class="secnav">
       <summary><i data-ic={NAV.find((s) => s.items.some((p) => p.href === here))?.ic ?? "list"}></i><span>{section}</span><b>{title}</b></summary>
-      <div>{(NAV.find((s) => s.items.some((p) => p.href === here))?.items ?? []).map((p) => <a href={p.href} class={p.pronto ? undefined : "soon"} aria-current={p.href === here ? "page" : undefined}>{p.t}{!p.pronto && <small>em breve</small>}</a>)}</div>
+      <div>{(NAV.find((s) => s.items.some((p) => p.href === here))?.items ?? []).map((p) => <a href={p.href} class={p.pronto ? undefined : "soon"} aria-current={p.href === here ? "page" : undefined}>{p.t}{!p.pronto && <small>{L.soon}</small>}</a>)}</div>
     </details>
-    <nav class="side" aria-label="Seções">
+    <nav class="side" aria-label={L.sections}>
       {NAV.map((s) => (
         <details open={s.items.some((p) => p.href === here)}>
           <summary><i data-ic={s.ic}></i>{s.t}</summary>
-          {s.items.map((p) => <a href={p.href} class={p.pronto ? undefined : "soon"} aria-current={p.href === here ? "page" : undefined}>{p.t}{!p.pronto && <small>em breve</small>}</a>)}
+          {s.items.map((p) => <a href={p.href} class={p.pronto ? undefined : "soon"} aria-current={p.href === here ? "page" : undefined}>{p.t}{!p.pronto && <small>{L.soon}</small>}</a>)}
         </details>
       ))}
     </nav>
     <article>
       <div class="prose"><slot /></div>
-      <nav class="pn" aria-label="Anterior e próxima">
-        {prev && <a href={prev.href}><small>Anterior</small>{prev.t}</a>}
-        {next && <a class="next" href={next.href}><small>Próxima</small>{next.t}</a>}
+      <nav class="pn" aria-label={L.prevNext}>
+        {prev && <a href={prev.href}><small>{L.prev}</small>{prev.t}</a>}
+        {next && <a class="next" href={next.href}><small>{L.next}</small>{next.t}</a>}
       </nav>
     </article>
-    <aside class="toc" aria-label="Nesta página" hidden></aside>
+    <aside class="toc" aria-label={L.onThisPage} hidden></aside>
   </div>
 </Base>

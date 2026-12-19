@@ -1,0 +1,71 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Code block
+section: Components
+lead: "Code to read and copy, in Ubuntu Sans Mono, with the colors of the current theme and a copy button."
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import CompWire from "../../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="display:block">
+  <div class="codeb" style="width:min(560px,100%)">
+    <div class="hd"><i data-ic="file-code"></i>tema.ts<button class="btn gh p" id="cbCopy"><i data-ic="copy"></i><span>Copy</span></button></div>
+    <pre tabindex="0" id="cbPre"><span class="ln">1</span><span class="k">import</span> &#123; theme &#125; <span class="k">from</span> <span class="s">"@maktub/web"</span>;
+<span class="ln">2</span>
+<span class="ln">3</span><span class="c">// follows the system: Mocha in dark, Latte in light</span>
+<span class="ln">4</span>theme.set(&#123; palette: <span class="s">"auto"</span>, accent: <span class="s">"system"</span> &#125;);</pre>
+  </div>
+</div>
+</div>
+
+<script>{`document.getElementById("cbCopy").addEventListener("click",function(){const t=[...document.querySelectorAll("#cbPre")].map(p=>{const c=p.cloneNode(true);c.querySelectorAll(".ln").forEach(n=>n.remove());return c.innerText}).join("");navigator.clipboard.writeText(t);this.querySelector("span").textContent="Copied"});`}</script>
+
+## When to use
+
+- Showing code, commands or output that people will copy.
+- A code word in the middle of text: `inline code`, no block.
+- Terminal output with a prompt: use the [terminal block](/en/componentes/terminal/).
+
+## Anatomy and behavior
+
+- Solid surface, 8 px corner, 14 px text with 1.6 line height.
+- Header with the file name or the language and the copy button.
+- Syntax colors come from the theme: Catppuccin Mocha or Latte, or the chosen palette.
+- Optional line numbers, left out of the copy.
+- Long lines scroll sideways; they never wrap.
+
+## Code
+
+<CodeTabs id="cb-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkCodeBlock(codigo, language: .typescript, filename: "tema.ts")` },
+  { label: "Compose", lang: "kotlin", code: `MkCodeBlock(code = codigo, language = "typescript", filename = "tema.ts")` },
+  { label: "Web Components", lang: "html", code: `<mk-code lang="ts" filename="tema.ts" line-numbers>
+import { theme } from "@maktub/web";
+</mk-code>` },
+  { label: "Astro", lang: "astro", code: `---
+import { Code } from "astro:components";
+---
+<Code code={codigo} lang="ts" themes={{ light: "catppuccin-latte", dark: "catppuccin-mocha" }} />` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `lang` | text | — | Language, for the colors |
+| `filename` | text | — | Name in the header |
+| `lineNumbers` | boolean | `false` | Line numbers |
+
+## Accessibility
+
+- The block scrolls with the keyboard (`tabindex="0"`).
+- Copy says "Copied" and the screen reader announces it.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Code that runs as is | A screenshot of code |
+
+<CompWire />

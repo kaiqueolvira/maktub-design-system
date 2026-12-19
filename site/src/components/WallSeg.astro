@@ -1,10 +1,12 @@
 ---
 /* Troca de fundo dentro de uma página: botões [data-w] dentro de #id. */
+import { langOf } from "../i18n.js";
 const { id } = Astro.props;
+const EN = langOf(Astro.url.pathname) === "en";
 ---
 <div class="seg" id={id} style="width:300px;max-width:100%">
   <button data-w="lava" aria-pressed="false"><i data-ic="lamp"></i>Lava</button>
-  <button data-w="bolhas" aria-pressed="false"><i data-ic="circles-three"></i>Bolhas</button>
+  <button data-w="bolhas" aria-pressed="false"><i data-ic="circles-three"></i>{EN ? "Bubbles" : "Bolhas"}</button>
   <button data-w="crt" aria-pressed="false"><i data-ic="monitor"></i>LCD</button>
 </div>
 <script>

@@ -1,0 +1,76 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Button group
+section: Components
+lead: "Buttons that go together. In the choice version, only one is on; in the actions version, they become a single piece."
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import CompWire from "../../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="gap:24px;flex-wrap:wrap">
+  <div class="bgroup" data-single role="group" aria-label="View">
+    <button class="btn" aria-pressed="true"><i data-ic="list"></i>List</button>
+    <button class="btn" aria-pressed="false"><i data-ic="squares-four"></i>Grid</button>
+    <button class="btn" aria-pressed="false"><i data-ic="kanban"></i>Board</button>
+  </div>
+  <div class="bgroup join" role="group" aria-label="Formatting">
+    <button class="btn ico" aria-label="Bold"><i data-ic="text-b"></i></button>
+    <button class="btn ico" aria-label="Italic"><i data-ic="text-italic"></i></button>
+    <button class="btn ico" aria-label="Underline"><i data-ic="text-underline"></i></button>
+  </div>
+</div>
+</div>
+
+## When to use
+
+- **Choice (segmented):** switching the view or a filter among 2 to 5 options.
+- **Joined actions:** tools from the same family, like text formatting.
+- More than 5 options: use a select.
+
+## Anatomy and behavior
+
+- Choice: a gray track with the selected item on a surface that rises; it switches with the soft spring.
+- Actions: buttons stuck together, with the outer corners rounded and the inner ones straight.
+- The buttons in a group have the same size and the same weight.
+
+## Code
+
+<CodeTabs id="bg-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Picker("View", selection: $mode) {
+  Text("List").tag(Mode.list)
+  Text("Grid").tag(Mode.grid)
+}
+.pickerStyle(.mkSegmented)` },
+  { label: "Compose", lang: "kotlin", code: `MkSegmented(options = Mode.entries, selected = mode, onSelect = { mode = it }) { Text(it.name) }` },
+  { label: "Web Components", lang: "html", code: `<mk-segmented label="View" value="lista">
+  <mk-option value="lista" icon="list">List</mk-option>
+  <mk-option value="grade" icon="squares-four">Grid</mk-option>
+</mk-segmented>` },
+  { label: "CSS", lang: "html", code: `<div class="bgroup" role="group" aria-label="View">
+  <button class="btn" aria-pressed="true">List</button>
+  <button class="btn" aria-pressed="false">Grid</button>
+</div>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `value` | text | — | The option that is on (choice) |
+| `options` | list | — | The options |
+| `join` | boolean | `false` | Joined actions version |
+
+## Accessibility
+
+- The group has a name (`aria-label`) and the group role.
+- In the choice version, each button announces whether it is on.
+- Arrow keys move between the options when the group has focus.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Short labels of the same length | Mix actions with choices in the same group |
+
+<CompWire />

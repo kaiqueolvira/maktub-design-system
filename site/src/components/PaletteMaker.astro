@@ -1,6 +1,9 @@
 ---
 import THEME from "../generated/theme.json";
 import ThemeMock from "./ThemeMock.astro";
+import { langOf, grpName } from "../i18n.js";
+const lang = langOf(Astro.url.pathname);
+const EN = lang === "en";
 const groups = [...new Set(Object.values(THEME.palettes).map((p) => p.grp))];
 const ROLES = [
   ["bg", "Fundo", "O fundo da tela, por trás de tudo"],
@@ -17,30 +20,46 @@ const ROLES = [
   ["err", "Erro", "Evento vermelho"],
   ["warn", "Atenção", "Evento amarelo"],
 ];
+const ROLES_EN: Record<string, string[]> = {
+  bg: ["Background", "The screen background, behind everything"],
+  surf: ["Surface", "Bars, panels and the glass"],
+  surf2: ["Surface 2", "Cards, fields and lists"],
+  ink: ["Text", "The main text"],
+  mute: ["Muted text", "Details and captions"],
+  accent: ["Accent", "Primary button, focus and selection"],
+  on: ["Text on accent", "The text on top of the primary button"],
+  acc2: ["Second color", "Lava, bubbles and icons"],
+  acc3: ["Third color", "Lava, bubbles and icons"],
+  base: ["Live background base", "The color under the lava and the bubbles"],
+  ok: ["Success", "Green event"],
+  err: ["Error", "Red event"],
+  warn: ["Warning", "Yellow event"],
+};
+const roles = EN ? ROLES.map(([k]) => [k, ...ROLES_EN[k]]) : ROLES;
 ---
 <div class="cq"><div class="pm">
   <div class="pm-ctl">
     <section class="pm-start">
-      <h3>Começar de</h3>
+      <h3>{EN ? "Start from" : "Começar de"}</h3>
       <div class="seg" id="pmMode" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <button data-m="tres" aria-pressed="true">Três cores</button>
-        <button data-m="copia" aria-pressed="false">Uma paleta pronta</button>
+        <button data-m="tres" aria-pressed="true">{EN ? "Three colors" : "Três cores"}</button>
+        <button data-m="copia" aria-pressed="false">{EN ? "A ready-made palette" : "Uma paleta pronta"}</button>
       </div>
       <div id="pmTres" class="pm-three">
-        <label><input type="color" id="pmBg" value="#14121f" />Fundo</label>
-        <label><input type="color" id="pmInk" value="#e6e1f5" />Texto</label>
-        <label><input type="color" id="pmAcc" value="#ff8fb3" />Principal</label>
+        <label><input type="color" id="pmBg" value="#14121f" />{EN ? "Background" : "Fundo"}</label>
+        <label><input type="color" id="pmInk" value="#e6e1f5" />{EN ? "Text" : "Texto"}</label>
+        <label><input type="color" id="pmAcc" value="#ff8fb3" />{EN ? "Accent" : "Principal"}</label>
       </div>
       <div id="pmCopia" hidden>
-        <select id="pmBase" aria-label="Paleta de partida">
-          {groups.map((g) => <optgroup label={g}>{Object.entries(THEME.palettes).filter(([, p]) => p.grp === g).map(([id, p]) => <option value={id}>{p.n}</option>)}</optgroup>)}
+        <select id="pmBase" aria-label={EN ? "Starting palette" : "Paleta de partida"}>
+          {groups.map((g) => <optgroup label={grpName(g, lang)}>{Object.entries(THEME.palettes).filter(([, p]) => p.grp === g).map(([id, p]) => <option value={id}>{p.n}</option>)}</optgroup>)}
         </select>
       </div>
     </section>
     <section>
-      <h3>Ajuste fino</h3>
+      <h3>{EN ? "Fine-tuning" : "Ajuste fino"}</h3>
       <div class="pm-roles" id="pmRoles">
-        {ROLES.map(([k, n, d]) => (
+        {roles.map(([k, n, d]) => (
           <label class="pm-role" data-k={k}><input type="color" data-k={k} aria-label={n} /><span><b>{n}</b><small>{d}</small></span><code></code><em class="pm-r"></em></label>
         ))}
       </div>
@@ -50,13 +69,13 @@ const ROLES = [
     <div id="pmMockWrap"><ThemeMock id="pmMock" /></div>
     <div class="pm-check" id="pmCheck" aria-live="polite"></div>
     <div class="pm-save">
-      <div class="field"><label for="pmName">Nome</label><div class="inp"><i data-ic="tag"></i><input id="pmName" maxlength="32" placeholder="Minha paleta" /></div></div>
-      <button class="btn pri" id="pmSave"><i data-ic="floppy-disk"></i>Salvar e usar</button>
-      <a class="btn sec" id="pmExport" href="/ferramentas/tokens/" hidden><i data-ic="download-simple"></i>Exportar</a>
+      <div class="field"><label for="pmName">{EN ? "Name" : "Nome"}</label><div class="inp"><i data-ic="tag"></i><input id="pmName" maxlength="32" placeholder={EN ? "My palette" : "Minha paleta"} /></div></div>
+      <button class="btn pri" id="pmSave"><i data-ic="floppy-disk"></i>{EN ? "Save and use" : "Salvar e usar"}</button>
+      <a class="btn sec" id="pmExport" href={EN ? "/en/ferramentas/tokens/" : "/ferramentas/tokens/"} hidden><i data-ic="download-simple"></i>{EN ? "Export" : "Exportar"}</a>
     </div>
     <small id="pmMsg" class="pm-msg"></small>
     <div id="pmMineBox" hidden>
-      <h3 class="pm-h">Minhas paletas</h3>
+      <h3 class="pm-h">{EN ? "My palettes" : "Minhas paletas"}</h3>
       <ul class="list" id="pmMine"></ul>
     </div>
   </div>
@@ -98,6 +117,8 @@ const ROLES = [
   import { PALS, savePalette, removePalette, minePals, set, state, contrast, onFor } from "../scripts/theme.js";
   const $ = (s: string) => document.querySelector(s) as HTMLElement;
   const $$ = (s: string) => [...document.querySelectorAll(s)] as HTMLElement[];
+  const EN = document.documentElement.lang === "en";
+  const num = (n: number) => (EN ? n.toFixed(1) : n.toFixed(1).replace(".", ","));
   const KEYS = ["bg", "surf", "surf2", "ink", "mute", "accent", "on", "acc2", "acc3", "base", "line", "ok", "err", "warn"];
 
   /* ---------- cor ---------- */
@@ -141,13 +162,15 @@ const ROLES = [
       const em = r.querySelector(".pm-r") as HTMLElement;
       if (!vs) { em.textContent = ""; return; }
       const c = contrast(P[k], vs), min = ["acc2", "acc3", "warn", "ok", "err", "accent"].includes(k) ? 3 : 4.5;
-      em.textContent = c.toFixed(1).replace(".", ",") + ":1"; em.classList.toggle("no", c < min); em.title = `contra ${k === "on" ? "a principal" : k === "mute" ? "a superfície 2" : "o fundo"}, mínimo ${min}:1`;
+      em.textContent = num(c) + ":1"; em.classList.toggle("no", c < min); em.title = EN ? `against ${k === "on" ? "the accent" : k === "mute" ? "surface 2" : "the background"}, minimum ${min}:1` : `contra ${k === "on" ? "a principal" : k === "mute" ? "a superfície 2" : "o fundo"}, mínimo ${min}:1`;
     });
-    const checks: [string, number, number][] = [["Texto no fundo", contrast(P.ink, P.bg), 4.5], ["Texto suave", contrast(P.mute, P.surf2), 4.5], ["Principal no fundo", contrast(P.accent, P.bg), 3], ["Texto no botão", contrast(P.on, P.accent), 4.5]];
-    $("#pmCheck").innerHTML = checks.map(([n, r, m]) => `<div><i class="ph-fill ph-${r >= m ? "check" : "x"}-circle" style="color:var(--${r >= m ? "ok" : "err"})"></i>${n}<b>${r.toFixed(1).replace(".", ",")}:1</b></div>`).join("");
+    const checks: [string, number, number][] = [[EN ? "Text on background" : "Texto no fundo", contrast(P.ink, P.bg), 4.5], [EN ? "Muted text" : "Texto suave", contrast(P.mute, P.surf2), 4.5], [EN ? "Accent on background" : "Principal no fundo", contrast(P.accent, P.bg), 3], [EN ? "Text on button" : "Texto no botão", contrast(P.on, P.accent), 4.5]];
+    $("#pmCheck").innerHTML = checks.map(([n, r, m]) => `<div><i class="ph-fill ph-${r >= m ? "check" : "x"}-circle" style="color:var(--${r >= m ? "ok" : "err"})"></i>${n}<b>${num(r)}:1</b></div>`).join("");
     const bad = checks.filter(([, r, m]) => r < m).length;
     ($("#pmSave") as HTMLButtonElement).disabled = bad > 0;
-    $("#pmMsg").textContent = bad ? "Alguma cor não passa do mínimo (texto 4,5:1, principal 3:1). Ajuste as cores em vermelho pra poder salvar." : editing ? "Editando uma paleta sua: salvar troca a versão antiga." : "";
+    $("#pmMsg").textContent = bad
+      ? (EN ? "A color fails the minimum (text 4.5:1, accent 3:1). Adjust the colors in red to be able to save." : "Alguma cor não passa do mínimo (texto 4,5:1, principal 3:1). Ajuste as cores em vermelho pra poder salvar.")
+      : editing ? (EN ? "Editing one of your palettes: saving replaces the old version." : "Editando uma paleta sua: salvar troca a versão antiga.") : "";
   }
   function three() { P = fromThree(($("#pmBg") as HTMLInputElement).value.toUpperCase(), ($("#pmInk") as HTMLInputElement).value.toUpperCase(), ($("#pmAcc") as HTMLInputElement).value.toUpperCase()); paint(); }
   function copy(id: string) { const s = PALS[id]; P = { ...s }; delete P.grp; delete P.n; paint(); }
@@ -170,25 +193,25 @@ const ROLES = [
 
   const slug = (n: string) => "meu-" + (n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "paleta");
   $("#pmSave").addEventListener("click", () => {
-    const name = ($("#pmName") as HTMLInputElement).value.trim() || "Minha paleta";
+    const name = ($("#pmName") as HTMLInputElement).value.trim() || (EN ? "My palette" : "Minha paleta");
     const id = editing && minePals()[editing]?.n === name ? editing : slug(name);
     savePalette(id, { ...P, n: name });
     set({ p: id, acc: null, accN: null });
     editing = id;
-    const ex = $("#pmExport") as HTMLAnchorElement; ex.hidden = false; ex.href = `/ferramentas/tokens/#pal=${id}`;
-    $("#pmMsg").textContent = `Salva como "${name}" e já está em uso no site. Ela aparece no painel de tema, no escolhedor e no exportador.`;
+    const ex = $("#pmExport") as HTMLAnchorElement; ex.hidden = false; ex.href = `${EN ? "/en" : ""}/ferramentas/tokens/#pal=${id}`;
+    $("#pmMsg").textContent = EN ? `Saved as "${name}" and already in use on the site. It shows up in the theme panel, the theme chooser and the exporter.` : `Salva como "${name}" e já está em uso no site. Ela aparece no painel de tema, no escolhedor e no exportador.`;
     listMine();
   });
 
   function listMine() {
     const m = Object.entries(minePals());
     $("#pmMineBox").hidden = !m.length;
-    $("#pmMine").innerHTML = m.map(([id, p]: any) => `<li><div class="li"><span class="sw" style="width:18px;height:18px;border-radius: calc(5px * var(--g2));background:linear-gradient(135deg in oklch,${p.bg} 50%,${p.accent} 50%);box-shadow:inset 0 0 0 1px var(--line)"></span><span class="tx">${p.n.replace(/[<>&]/g, "")}${state.p === id ? "<small>Em uso</small>" : ""}</span><span class="end"><button class="btn gh p" data-edit="${id}">Editar</button><button class="btn gh p" data-del="${id}" aria-label="Apagar ${p.n.replace(/[<>&"]/g, "")}">Apagar</button></span></div></li>`).join("");
+    $("#pmMine").innerHTML = m.map(([id, p]: any) => `<li><div class="li"><span class="sw" style="width:18px;height:18px;border-radius: calc(5px * var(--g2));background:linear-gradient(135deg in oklch,${p.bg} 50%,${p.accent} 50%);box-shadow:inset 0 0 0 1px var(--line)"></span><span class="tx">${p.n.replace(/[<>&]/g, "")}${state.p === id ? `<small>${EN ? "In use" : "Em uso"}</small>` : ""}</span><span class="end"><button class="btn gh p" data-edit="${id}">${EN ? "Edit" : "Editar"}</button><button class="btn gh p" data-del="${id}" aria-label="${EN ? "Delete" : "Apagar"} ${p.n.replace(/[<>&"]/g, "")}">${EN ? "Delete" : "Apagar"}</button></span></div></li>`).join("");
   }
   $("#pmMine").addEventListener("click", (e) => {
     const t = e.target as HTMLElement, ed = t.closest("[data-edit]") as HTMLElement, del = t.closest("[data-del]") as HTMLElement;
     if (ed) { const id = ed.dataset.edit!, p: any = minePals()[id]; editing = id; P = { ...p }; delete P.grp; delete P.n; ($("#pmName") as HTMLInputElement).value = p.n; paint(); }
-    if (del) { const id = del.dataset.del!; if (!confirm(`Apagar a paleta "${minePals()[id].n}" deste navegador?`)) return; removePalette(id); if (editing === id) editing = null; listMine(); paint(); }
+    if (del) { const id = del.dataset.del!; if (!confirm(EN ? `Delete the palette "${minePals()[id].n}" from this browser?` : `Apagar a paleta "${minePals()[id].n}" deste navegador?`)) return; removePalette(id); if (editing === id) editing = null; listMine(); paint(); }
   });
 
   three();

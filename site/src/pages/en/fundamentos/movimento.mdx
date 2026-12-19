@@ -1,0 +1,94 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Motion
+section: Foundations
+lead: A soft spring on everything you touch. Three durations, and with reduced motion only a short fade is left.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+## The three durations
+
+<div class="preview">
+  <div class="stage" style="display:block">
+    <div class="durs" id="durs">
+      <div class="dur" style="--d:150ms;--e:cubic-bezier(.4,0,.2,1)"><b>Fast</b><div class="track"><span class="dot"></span></div><small>150 ms · crisp</small></div>
+      <div class="dur" style="--d:300ms;--e:cubic-bezier(.2,.8,.2,1)"><b>Medium</b><div class="track"><span class="dot"></span></div><small>300 ms · fluid</small></div>
+      <div class="dur" style="--d:420ms;--e:cubic-bezier(.34,1.2,.64,1)"><b>Default</b><div class="track"><span class="dot"></span></div><small>420 ms · soft spring</small></div>
+    </div>
+  </div>
+  <div class="bar"><button class="btn pri p" id="playDur"><i data-ic="play"></i>Play</button><span>The spring goes a little past the mark and comes back.</span></div>
+</div>
+
+<style>{`
+.durs{display:grid;gap:10px;width:100%}
+.dur{display:grid;grid-template-columns:80px minmax(0,1fr) 140px;gap:12px;align-items:center;font-size:15px}
+.dur b{font-weight:500}
+.dur small{font:13px var(--mono);color:var(--mute)}
+.dur .track{height:28px;border-radius:var(--rs);background:color-mix(in oklch,var(--ink) 7%,transparent);position:relative;overflow:hidden}
+.dur .dot{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius: calc(4px * var(--g2));background:var(--accent);box-shadow:inset 0 1px 0 #fff9}
+.durs.go .dot{left:calc(100% - 25px);transition:left var(--d) var(--e)}
+.morph{overflow:hidden;width:180px;height:44px;border-radius:var(--r);cursor:pointer;border:0;padding:0;text-align:left;color:var(--ink);transition:width var(--dur) var(--spring),height var(--dur) var(--spring)}
+.morph .lbl{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;font-weight:500;transition:opacity .2s}
+.morph .mn{opacity:0;padding:6px;transition:opacity .2s;display:grid;gap:2px;margin-top:-44px}
+.morph .mn span{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--rs);font-size:15px}
+.morph.open{width:240px;height:176px;border-radius:var(--rb)}
+.morph.open .lbl{opacity:0}
+.morph.open .mn{opacity:1;transition-delay:.12s}
+@media (max-width:640px){.dur{grid-template-columns:64px minmax(0,1fr)}.dur small{display:none}}
+`}</style>
+
+## When to use each one
+
+| Duration | Curve | Use |
+|---|---|---|
+| 150 ms | `cubic-bezier(.4, 0, .2, 1)` | Color, opacity, mouse hover |
+| 300 ms | `cubic-bezier(.2, .8, .2, 1)` | Entering and leaving: menus, toasts, pages |
+| 420 ms | `cubic-bezier(.34, 1.2, .64, 1)` | Everything you touch: buttons, switch, checkbox, cards |
+
+## Transformation
+
+The only thing borrowed from Liquid Glass: a button that turns into the menu it opens, without cutting to something else.
+
+<div class="preview wall" data-bubbles="6"><div class="stage">
+  <button class="morph g" id="morph" aria-expanded="false">
+    <span class="lbl"><i data-ic="plus"></i>New</span>
+    <span class="mn"><span><i data-ic="file"></i>File</span><span><i data-ic="folder"></i>Folder</span><span><i data-ic="link"></i>Link</span><span><i data-ic="upload"></i>Upload</span></span>
+  </button>
+</div></div>
+
+## Rules
+
+- **Reduced motion:** everything becomes a 150 ms fade, the lava stops and the bubbles stay still in place.
+- No glow following the cursor and no parallax.
+- The live background can always move; the interface only moves when someone touches it.
+- Nothing lasts more than 420 ms, except the background events (2.4 s), which block nothing.
+
+## Every change moves
+
+Nothing switches abruptly. A change of state or a change of screen always has motion:
+
+- **Button group, segment and tabs:** the background (or the line) of the chosen item slides to the new one with the spring. Try it on the [button group](/en/componentes/grupo/) and the [tabs](/en/componentes/abas/).
+- **Page change:** the old content leaves moving up in 160 ms and the new content enters with the spring. The top bar and the sidebar stay still.
+- **Tab panel change:** the new panel enters moving up 6 px in 300 ms.
+- **Theme change:** colors cross-fade in 300 ms instead of flashing.
+- **Panels that open** (theme, Prompt, menu): they pop with the spring, like the dialog.
+- **Checkbox and radio:** the mark grows from the center with the spring.
+- **List and navigation rows:** background and color change in 200 ms.
+
+## In code
+
+<CodeTabs id="motion-code" items={[
+  { label: "CSS", lang: "css", code: `.botao { transition: transform var(--dur) var(--spring); }
+.botao:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 150ms !important; animation: none !important; }
+}` },
+  { label: "SwiftUI", lang: "swift", code: `withAnimation(.mkSpring) { aberto.toggle() }
+// .mkSpring = .spring(duration: 0.42, bounce: 0.18); with Reduce Motion it becomes .easeInOut(0.15)` },
+  { label: "Compose", lang: "kotlin", code: `val escala by animateFloatAsState(if (pressionado) .96f else 1f, animationSpec = Mk.spring)` },
+]} />
+
+<script>{`
+document.getElementById("playDur").addEventListener("click",()=>document.getElementById("durs").classList.toggle("go"));
+const m=document.getElementById("morph");m.addEventListener("click",()=>{const o=m.classList.toggle("open");m.setAttribute("aria-expanded",o)});
+`}</script>

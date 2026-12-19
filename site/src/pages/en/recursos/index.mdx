@@ -1,0 +1,33 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Resources
+section: About
+lead: Everything you can download to design and build with Maktub. The files come from the same project that generates the site, so they are always the current version.
+---
+import T from "../../../../public/recursos/tamanhos.json";
+
+<div class="grid wide">
+  <div class="tile"><span class="ic"><i data-ic="pen-nib"></i></span><h3>Design kit</h3><p>The FigCraft file: 30 components with variants, 55 variables (one palette per mode), text styles, icons and sample screens in the 19 themes.</p><p><a class="btn pri" href="/recursos/maktub-kit.figcraft" download><i data-ic="download-simple"></i>Download the kit ({T.kit})</a></p></div>
+  <div class="tile"><span class="ic"><i data-ic="drop"></i></span><h3>Brand</h3><p>The gel drop and the name "maktub": symbol only, name only, side by side and stacked, in every color, plus the favicon and ready-made PNGs.</p><p><a class="btn pri" href="/recursos/maktub-marca.zip" download><i data-ic="download-simple"></i>Download the brand ({T.marca})</a></p></div>
+  <div class="tile"><span class="ic"><i data-ic="app-window"></i></span><h3>App icon</h3><p>The icon template at 1024 px: dark, light, tinted (iOS 18) and the Android maskable, in SVG, with PNGs at 180, 192, 512 and 1024.</p><p><a class="btn pri" href="/recursos/maktub-icone-app.zip" download><i data-ic="download-simple"></i>Download the icon ({T.icone})</a></p></div>
+  <div class="tile"><span class="ic"><i data-ic="brackets-curly"></i></span><h3>Tokens</h3><p>Colors, sizes, corners and motion in a single file, in the W3C Design Tokens format. For CSS, Tailwind, Swift, Kotlin or Rust, use the export.</p><p><a class="btn" href="/tokens/maktub.tokens.json" download><i data-ic="download-simple"></i>tokens.json</a> <a class="btn gh" href="/en/ferramentas/tokens/">Export tokens</a></p></div>
+</div>
+
+## How to use the brand
+
+- **The main version is the horizontal one:** the drop with "maktub" beside it. Use the stacked one only when the space is tall and narrow.
+- **"Dark" and "light" describe the background:** the `-escuro` file is for use on a dark background, and `-claro` on a light background.
+- **One color only** when you need it: the drop and the name in Sky, in black or in white.
+- **The drop never gets a shadow, glow or outline.** The lava gradient lives only in the app icon.
+- **At 16 to 32 px, use the small symbol** (`maktub-simbolo-pequeno.svg`), which fills more of the frame.
+- Do not stretch it, do not rotate it, do not change the name's font and do not put the drop on top of a busy photo.
+
+| Use | Mocha (dark) | Latte (light) |
+|---|---|---|
+| Drop (Sky) | `#89DCEB` | `#006EAB` |
+| Name | `#CDD6F4` | `#4C4F69` |
+| Background | `#11111B` | `#EFF1F5` |
+
+## How to use the kit
+
+Open `maktub-kit.figcraft` in FigCraft. To see another theme, switch the mode of the **Paleta** collection on the board: all the kit's colors change together. The components already come with the G2 corner, the focus ring and the hover variants.

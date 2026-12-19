@@ -1,0 +1,72 @@
+---
+layout: ../../../layouts/Docs.astro
+title: List
+section: Components
+lead: Rows of similar things, one under the other. Good for navigation, settings and results.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+<div class="preview"><div class="stage" style="align-items:flex-start;gap:24px">
+  <ul class="list" style="width:240px" aria-label="Navigation">
+    <li><a class="li" href="#"><i data-ic="house"></i>Home</a></li>
+    <li><a class="li" href="#" aria-current="true"><i data-ic="folder-simple"></i>Projects<span class="end">3</span></a></li>
+    <li><a class="li" href="#"><i data-ic="terminal-window"></i>Terminal</a></li>
+    <li class="sep" role="separator"></li>
+    <li class="lh">Platforms</li>
+    <li><a class="li" href="#"><i data-ic="device-mobile"></i>iPhone and iPad</a></li>
+  </ul>
+  <ul class="list" style="width:min(340px,100%)" aria-label="Settings">
+    <li><label class="li"><i data-ic="speaker-high"></i><span class="tx">Interface sound<small>Plays on the switch, on success and on error</small></span><span class="end"><input type="checkbox" class="sw2" role="switch" /></span></label></li>
+    <li><button class="li"><i data-ic="palette"></i><span class="tx">Theme<small>Automatic</small></span><span class="end"><i data-ic="caret-right"></i></span></button></li>
+    <li><button class="li"><i data-ic="lamp"></i><span class="tx">Background<small>Lava lamp</small></span><span class="end"><i data-ic="caret-right"></i></span></button></li>
+  </ul>
+</div></div>
+
+## When to use
+
+- Side navigation and menus.
+- Settings screens, with a switch or an arrow at the end.
+- Search results and file lists.
+- If each item has a lot to compare, use cards or a table.
+
+## Anatomy
+
+1. **Icon**, optional, 20 px, in the soft text color.
+2. **Text** at 15 px, with an optional second line at 13 px.
+3. **End:** a Mono counter, a switch, an arrow or a keyboard shortcut.
+
+- Each row is at least 44 px tall, with a 6 px corner, and the list sits on a solid surface.
+- **Selected:** background in the accent color at 18% and the icon filled, in the accent color.
+- Separators and group titles organize long lists.
+
+## Code
+
+<CodeTabs id="list-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `List(selection: $page) {
+  MkRow("Home", icon: .house)
+  MkRow("Projects", icon: .folderSimple, trailing: "3")
+}
+.listStyle(.maktub)` },
+  { label: "Compose", lang: "kotlin", code: `MkList {
+    MkRow("Home", icon = Ph.House, onClick = { go(Home) })
+    MkRow("Projects", icon = Ph.FolderSimple, selected = true, trailing = { Text("3") })
+}` },
+  { label: "Web Components", lang: "html", code: `<mk-list>
+  <mk-row icon="house" href="/">Home</mk-row>
+  <mk-row icon="folder-simple" href="/projetos" current trailing="3">Projects</mk-row>
+</mk-list>` },
+  { label: "React", lang: "tsx", code: `<List>
+  <Row icon="house" href="/">Home</Row>
+  <Row icon="folder-simple" href="/projetos" current trailing="3">Projects</Row>
+</List>` },
+  { label: "CSS", lang: "html", code: `<ul class="list">
+  <li><a class="li" href="/"><i class="ph ph-house"></i>Home</a></li>
+  <li><a class="li" href="/projetos" aria-current="true"><i class="ph-fill ph-folder-simple"></i>Projects<span class="end">3</span></a></li>
+</ul>` },
+]} />
+
+## Accessibility
+
+- A navigation list marks the current page with `aria-current`.
+- Rows with a switch: the whole label turns it on and off.
+- The keyboard arrow keys move between items in menus; in lists of links, Tab is enough.

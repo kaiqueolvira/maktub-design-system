@@ -1,0 +1,56 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Tooltip
+section: Components
+lead: "A short hint that appears on hover or keyboard focus. It names something, never an important instruction."
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import CompWire from "../../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="gap:14px;padding-top:56px">
+  <button class="btn sec ico" aria-label="Copy" data-tip="Copy"><i data-ic="copy"></i></button>
+  <button class="btn sec ico" aria-label="Share" data-tip="Share"><i data-ic="share-network"></i></button>
+  <button class="btn sec" data-tip="Ctrl S">Save</button>
+  <span class="tag sq" tabindex="0" data-tip="Published on December 19">v0.2.0</span>
+</div>
+</div>
+
+## When to use
+
+- The name of an icon button.
+- The keyboard shortcut for an action.
+- Extra detail that is not essential (full date, whole path).
+- If the information is needed, it stays on the screen, not in a hint.
+
+## Anatomy and behavior
+
+- Background in the text color and letters in the background color: always the highest contrast in the palette.
+- 12 px, weight 500, a single line, 8 px above the target.
+- It appears after 0.4 s on mouse and right away on keyboard; it rises 4 px with the soft spring.
+- It does not exist on touch: the name has to be on the button or in a label.
+
+## Code
+
+<CodeTabs id="tt-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkIconButton(.copy, label: "Copy") { copiar() }
+  .help("Copy")   // becomes a tooltip on Mac and on iPad with a pointer` },
+  { label: "Compose", lang: "kotlin", code: `MkTooltip("Copy") { MkIconButton(Ph.Copy, label = "Copy", onClick = ::copiar) }` },
+  { label: "Web Components", lang: "html", code: `<mk-button icon="copy" label="Copy" tooltip></mk-button>
+<mk-tooltip for="salvar">Ctrl S</mk-tooltip>` },
+  { label: "CSS", lang: "html", code: `<button class="btn sec ico" aria-label="Copy" data-tip="Copy">...</button>` }
+]} />
+
+## Accessibility
+
+- The target has its own name; the hint does not replace the `aria-label`.
+- Esc hides the hint without taking away focus.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| One or a few words | A paragraph inside a tooltip |
+| Repeat the icon's name | Hide information that exists only there |
+
+<CompWire />
