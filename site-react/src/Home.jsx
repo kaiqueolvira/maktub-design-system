@@ -22,10 +22,6 @@ export default function Home() {
             <Link className="btn pri gg" to="/comecar/"><i data-ic="rocket-launch"></i>Começar</Link>
             <button className="btn gg glass g fino" onClick={(e) => { e.stopPropagation(); document.getElementById("themeBtn")?.click(); }}><i data-ic="palette"></i>Montar meu tema</button>
           </div>
-          <div className="evbar onwall" style={{ width: "max-content", maxWidth: "100%" }}>
-            <span>Testa um evento:</span>
-            <button data-ev="ok">Deu certo</button><button data-ev="err">Deu errado</button><button data-ev="warn">Atenção</button>
-          </div>
         </div>
       </section>
 

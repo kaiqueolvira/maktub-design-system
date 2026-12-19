@@ -20,12 +20,16 @@ const next = i >= 0 && i < READY.length - 1 ? READY[i + 1] : null;
     </div>
   </header>
   <div class="wrap docs">
+    <details class="secnav">
+      <summary><i data-ic={NAV.find((s) => s.items.some((p) => p.href === here))?.ic ?? "list"}></i><span>{section}</span><b>{title}</b></summary>
+      <div>{(NAV.find((s) => s.items.some((p) => p.href === here))?.items ?? []).map((p) => <a href={p.href} class={p.pronto ? undefined : "soon"} aria-current={p.href === here ? "page" : undefined}>{p.t}{!p.pronto && <small>em breve</small>}</a>)}</div>
+    </details>
     <nav class="side" aria-label="Seções">
       {NAV.map((s) => (
-        <>
-          <h4><i data-ic={s.ic}></i>{s.t}</h4>
+        <details open={s.items.some((p) => p.href === here)}>
+          <summary><i data-ic={s.ic}></i>{s.t}</summary>
           {s.items.map((p) => <a href={p.href} class={p.pronto ? undefined : "soon"} aria-current={p.href === here ? "page" : undefined}>{p.t}{!p.pronto && <small>em breve</small>}</a>)}
-        </>
+        </details>
       ))}
     </nav>
     <article>
@@ -35,5 +39,6 @@ const next = i >= 0 && i < READY.length - 1 ? READY[i + 1] : null;
         {next && <a class="next" href={next.href}><small>Próxima</small>{next.t}</a>}
       </nav>
     </article>
+    <aside class="toc" aria-label="Nesta página" hidden></aside>
   </div>
 </Base>

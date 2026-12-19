@@ -16,6 +16,7 @@ import "./scripts/walls.js";
 import "./scripts/icons.js";
 import "./scripts/motion.js";
 import "./scripts/diagram.js";
+import "./scripts/toc.js";
 import App from "./App.jsx";
 
 createRoot(document.getElementById("app")).render(<BrowserRouter><App /></BrowserRouter>);

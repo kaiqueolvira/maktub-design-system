@@ -41,8 +41,8 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 .search kbd { margin-left: auto }
 .menu-btn { display: none }
 /* sete itens na barra: no meio do caminho a busca vira só o ícone, e abaixo disso os itens vão pro menu (nada encolhe nem encosta) */
-@media (max-width: 1180px) { .search span, .search kbd { display: none } .search { min-width: 0; padding: 0 10px } }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) { .search span, .search kbd { display: none } .search { min-width: 0; padding: 0 10px } .links a { padding: 8px 9px; font-size: 14px } }
+@media (max-width: 960px) {
   .links { display: none }
   .top.open .links { display: flex; flex-direction: column; position: absolute; left: 10px; right: 10px; top: 64px; padding: 8px; border-radius: var(--rb); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line), var(--shadow) }
   .menu-btn { display: inline-flex }
@@ -74,10 +74,10 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 .hero h1 { font-size: clamp(44px, 8vw, 84px); letter-spacing: -.03em }
 .hero .lead { font-size: clamp(17px, 2vw, 20px); max-width: 56ch; margin-top: 16px; color: rgba(255,255,255,.9) }
 .hero .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px }
-.pagehead { margin-top: -64px; padding: 112px 0 40px }
+.pagehead { margin-top: -64px; padding: 96px 0 28px }
 .pagehead .crumb { font-size: 14px; color: rgba(255,255,255,.85); font-weight: 500 }
-.pagehead h1 { font-size: clamp(36px, 5.5vw, 56px); letter-spacing: -.02em; margin-top: 6px }
-.pagehead p { max-width: 62ch; margin-top: 12px; font-size: 18px; color: rgba(255,255,255,.9) }
+.pagehead h1 { font-size: clamp(32px, 4.5vw, 44px); letter-spacing: -.02em; margin-top: 6px }
+.pagehead p { max-width: 62ch; margin-top: 8px; font-size: 17px; color: rgba(255,255,255,.9) }
 .evbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 18px; font-size: 14px }
 .evbar button { --ring: var(--c); border: 0; cursor: pointer; height: 34px; padding: 0 11px; border-radius: var(--rs); display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink); background: color-mix(in oklch, var(--c) 14%, var(--surf)); --sh: inset 0 0 0 1px color-mix(in oklch, var(--c) 55%, var(--surf)); box-shadow: var(--sh); transition: transform var(--dur) var(--spring), background-color .2s, box-shadow .25s, outline-color .2s }
 .evbar button:hover { background: color-mix(in oklch, var(--c) 24%, var(--surf)) }
@@ -87,23 +87,60 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 /* ---------- documentação: barra lateral + artigo ---------- */
 .docs { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding-block: 40px 80px }
 .side { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; font-size: 15px; padding-right: 4px }
-.side h4 { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--mute); margin: 18px 0 6px; text-transform: uppercase; letter-spacing: .06em }
-.side h4:first-child { margin-top: 0 }
+.side summary { cursor: pointer; list-style: none; border-radius: var(--rs); padding: 6px 10px 6px 0; transition: color .2s }
+.side summary::-webkit-details-marker { display: none }
+.side summary::after { content: ""; margin-left: auto; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform var(--dur, .3s) var(--spring, ease) }
+.side details[open] > summary::after { transform: rotate(45deg) }
+.side summary:hover { color: var(--ink) }
+.side details { margin-bottom: 4px }
+.side h4, .side summary { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--mute); margin: 18px 0 6px; text-transform: uppercase; letter-spacing: .06em }
+.side h4:first-child, .side details:first-child > summary { margin-top: 0 }
 .side a, .side span { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: var(--rs); color: var(--ink); text-decoration: none }
 .side a, .links a { transition: background-color .2s, color .2s }
 .side a:hover { background: color-mix(in oklch, var(--ink) 7%, transparent) }
-.side a[aria-current=page] { background: color-mix(in oklch, var(--accent) 18%, transparent); font-weight: 500 }
+.side a[aria-current=page] { background: color-mix(in oklch, var(--accent) 18%, transparent); font-weight: 700 }
 .side a.soon { color: var(--mute) }
 .side a small { font: 500 11px var(--mono); padding: 1px 6px; border-radius: calc(4px * var(--g2)); background: color-mix(in oklch, var(--ink) 8%, transparent) }
-@media (max-width: 900px) { .docs { grid-template-columns: minmax(0, 1fr); gap: 24px } .side { position: static; max-height: none; display: none } }
+/* "Nesta página": coluna da direita nas telas largas */
+.toc { display: none }
+@media (min-width: 1240px) {
+  .docs { grid-template-columns: 220px minmax(0, 1fr) 200px; gap: 40px }
+  .toc:not([hidden]) { display: block; position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; font-size: 14px; border-left: 1px solid var(--line); padding-left: 16px }
+  .toc h4 { font-size: 13px; font-weight: 500; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px }
+  .toc a { display: block; padding: 5px 0; color: var(--mute); text-decoration: none; line-height: 1.35; transition: color .2s }
+  .toc a:hover { color: var(--ink) }
+  .toc a[aria-current] { color: var(--accent); font-weight: 700 }
+}
+/* cada título tem endereço: o # aparece no hover e o título não fica escondido sob a barra */
+.prose h2 { scroll-margin-top: 96px }
+.prose h2 .anchor { margin-left: .35em; color: var(--mute); text-decoration: none; font-weight: 500; opacity: 0; transition: opacity .2s }
+.prose h2:hover .anchor, .prose h2 .anchor:focus-visible { opacity: 1 }
+/* celular: as páginas da seção ficam num menu logo acima do conteúdo */
+.secnav { display: none }
+@media (max-width: 900px) {
+  .docs { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 16px } .side { display: none }
+  .secnav { display: block; border-radius: var(--rb); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line) }
+  .secnav summary { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; cursor: pointer; list-style: none; font-size: 15px }
+  .secnav summary::-webkit-details-marker { display: none }
+  .secnav summary span { color: var(--mute) }
+  .secnav summary b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .secnav summary::after { content: ""; margin-left: auto; flex: none; width: 8px; height: 8px; border: solid var(--mute); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform var(--dur, .3s) var(--spring, ease) }
+  .secnav[open] summary::after { transform: rotate(-135deg) }
+  .secnav div { display: grid; padding: 0 8px 8px }
+  .secnav a { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 10px; border-radius: var(--rs); color: var(--ink); text-decoration: none }
+  .secnav a[aria-current=page] { background: color-mix(in oklch, var(--accent) 18%, transparent); font-weight: 700 }
+  .secnav a.soon { color: var(--mute) }
+  .secnav a small { font: 500 11px var(--mono); padding: 1px 6px; border-radius: calc(4px * var(--g2)); background: color-mix(in oklch, var(--ink) 8%, transparent) }
+}
 
 .prose { max-width: 760px }
 .prose > * + * { margin-top: 16px }
-.prose h2 { font-size: 30px; letter-spacing: -.01em; margin-top: 48px; padding-top: 8px }
-.prose h3 { font-size: 21px; font-weight: 500; margin-top: 32px }
-.prose p, .prose li { color: color-mix(in oklch, var(--ink) 92%, var(--mute)) }
-.prose ul, .prose ol { padding-left: 22px }
-.prose li + li { margin-top: 6px }
+/* o texto da página só pega filho direto: título e parágrafo dentro de demonstração seguem o componente */
+.prose > h2 { font-size: 30px; letter-spacing: -.01em; margin-top: 48px; padding-top: 8px }
+.prose > h3 { font-size: 21px; font-weight: 500; margin-top: 32px }
+.prose > p, .prose > :is(ul, ol) li { color: color-mix(in oklch, var(--ink) 92%, var(--mute)) }
+.prose > :is(ul, ol) { padding-left: 22px }
+.prose > :is(ul, ol) li + li { margin-top: 6px }
 .prose :not(pre) > code { font-size: .9em; padding: 2px 6px; border-radius: var(--rs); background: color-mix(in oklch, var(--ink) 9%, transparent) }
 .prose table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; display: table; overflow: hidden; border-radius: var(--rb); box-shadow: inset 0 0 0 1px var(--line); background: var(--surf) }
 .prose th, .prose td { padding: 10px 14px; text-align: left; border-top: 1px solid var(--line); vertical-align: top }
