@@ -134,7 +134,7 @@ Escolhidos entre 5 opções cada no escolhedor.
 - WCAG AA no mínimo em todas as paletas, conferido par a par:
   - **texto e texto suave:** 4,5:1 contra o fundo e as duas superfícies;
   - **cor principal e ícones de evento:** 3:1.
-- **Texto direto sobre o fundo vivo:** leva uma sombra escura e borrada atrás pra passar de 4,5:1 em qualquer paleta.
+- **Texto direto sobre o fundo vivo: degradê do lado (decidido).** O texto fica do lado esquerdo, e o fundo escurece aos poucos dali até sumir passando do meio (84% → 62% em 38% → 20% em 62% → nada em 80%, numa cor quase preta puxada da cor do fundo). No celular o degradê cobre a largura toda, mais fraco. Nada de mancha borrada atrás do texto. Garante 4,5:1 em qualquer paleta. Escolhido entre 5 opções (vidro, sombra nas letras, degradê, desfoque e fundo calmo).
 - **Anel de foco:** o anel de vidro: 2 px, a 2 px de distância, com brilho de 28 px a 30%, na cor do controle (principal por padrão).
 - **Anel de vidro em todo controle:** botões, checkbox, rádio, switch, slider, seleção, campos, cards clicáveis e os controles do próprio site mostram o mesmo anel com o mouse em cima e com o Tab, e nenhum deles se mexe no hover (só o aperto encolhe). Linhas de navegação (lista, abas, barra lateral, trilha, barra de abas, itens do Prompt) ficam só com o fundo tingido no mouse e mostram o anel no Tab, pra uma lista não piscar anéis.
 - **Toque mínimo:** 44 px (iOS) e 48 px (Android).
