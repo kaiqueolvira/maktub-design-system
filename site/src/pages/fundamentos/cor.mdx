@@ -1,0 +1,74 @@
+---
+layout: ../../layouts/Docs.astro
+title: Cor
+section: Fundamentos
+lead: Mocha no escuro, Latte no claro, a cor do sistema como principal e o Sky quando ela não existe. Todo par de cores passa na régua de contraste.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import PaletteLive from "../../components/PaletteLive.astro";
+import { SYSTEM_COLOR } from "../../data/samples.js";
+import THEME from "../../generated/theme.json";
+
+## O tema de agora
+
+Estas são as cores que o site está usando neste momento. Troca o tema no botão de paleta, no alto da página, e elas mudam aqui também.
+
+<PaletteLive />
+
+## O padrão
+
+- **Tema automático.** Catppuccin **Mocha** quando o sistema está no escuro, **Latte** quando está no claro. Troca na hora se a pessoa mudar.
+- **Cor principal.** A cor de destaque do sistema, quando o aparelho tem. Sem ela, **Sky**.
+- **Opções.** Macchiato e Frappé, os extras (Ubuntu, Aero claro e Fósforo), 12 temas famosos do VS Code e o criador de paleta própria.
+
+## Cor do sistema
+
+Android, Windows, Mac e GNOME deixam a pessoa escolher uma cor de destaque. O Maktub usa essa cor como principal e como cor do fundo. Antes, ajusta pra ficar legível: clareia no Mocha e escurece no Latte até passar de 4,5:1 contra o fundo, e o texto em cima dela também passa de 4,5:1.
+
+| Onde | De onde vem | Sem cor do sistema |
+|---|---|---|
+| Android 12 ou mais novo | Material You | Android 11 ou mais velho: Sky |
+| Windows 10 e 11 | Cor de destaque do Windows | — |
+| Mac | `NSColor.controlAccentColor` | — |
+| Linux (GNOME 47+) | Portal `org.freedesktop.appearance` | Versões antigas: Sky |
+| iPhone e iPad | Não existe | Sempre Sky |
+| Web | Cor CSS `AccentColor` | Navegador que esconde a cor: Sky |
+
+<CodeTabs items={SYSTEM_COLOR} id="syscolor" />
+
+## Os 14 tons
+
+No Latte cada tom usa uma versão mais escura, pra passar de 4,5:1 como texto e com texto branco em cima.
+
+<table>
+  <thead><tr><th>Tom</th><th>Mocha</th><th>Latte</th></tr></thead>
+  <tbody>
+    {THEME.accents.map((a) => (
+      <tr>
+        <td>{a.n}</td>
+        <td><span style={`display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:8px;background:${a.dark}`}></span><code>{a.dark}</code></td>
+        <td><span style={`display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:8px;background:${a.light}`}></span><code>{a.light}</code></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Cor do fundo
+
+Separada da principal. Pinta a lava, os raios das bolhas e o LCD sem mexer nos botões. Sem escolha, segue a principal; também pode seguir a cor do sistema.
+
+## Eventos
+
+O fundo reage ao que acontece: **verde** quando dá certo, **vermelho** quando dá errado, **amarelo** no aviso. Cada paleta usa o próprio verde, vermelho e amarelo. A cor dura 2,4 s e volta.
+
+<div class="evbar"><button data-ev="ok">Deu certo</button><button data-ev="err">Deu errado</button><button data-ev="warn">Atenção</button></div>
+
+## A régua
+
+| O quê | Mínimo |
+|---|---|
+| Texto e texto suave contra fundo e superfícies | 4,5:1 |
+| Texto em cima da cor principal | 4,5:1 |
+| Cor principal usada como texto | 4,5:1 |
+| Ícones, bordas de campo e destaques | 3:1 |
+| Texto direto sobre o fundo vivo | 4,5:1, com a sombra de proteção |

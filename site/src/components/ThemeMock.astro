@@ -1,0 +1,40 @@
+---
+/* Uma tela de app de mentira, feita só com as peças do Maktub. live = fundo vivo de verdade; senão, um fundo parado nas cores da paleta. */
+const { live = false, id } = Astro.props;
+---
+<div class:list={["mock", live ? "wall" : "still"]} id={id} data-bubbles="8">
+  <div class="mwin g">
+    <div class="mbar"><span class="mdots"><i></i><i></i><i></i></span><b>Projetos</b><span class="mk-mono">mk 0.1</span></div>
+    <div class="mbody">
+      <ul class="list mside" aria-label="Navegação de exemplo">
+        <li><span class="li"><i data-ic="house"></i>Início</span></li>
+        <li><span class="li" aria-current="true"><i data-ic="folder-simple"></i>Projetos<span class="end">3</span></span></li>
+        <li><span class="li"><i data-ic="terminal-window"></i>Terminal</span></li>
+        <li><span class="li"><i data-ic="gear"></i>Ajustes</span></li>
+      </ul>
+      <div class="mmain">
+        <div class="card"><div class="ic" style="background:linear-gradient(rgba(255,255,255,.3),transparent 55%),var(--accent);color:var(--on-accent)"><i data-ic="wallet"></i></div><h3>App Financeiro</h3><div class="chips"><span class="chip">iOS</span><span class="chip">Android</span></div><div class="pbar"><b style="width:72%"></b></div><div class="meta"><span>72% pronto</span><span>há 2 h</span></div></div>
+        <div class="inp cli"><b>mk&gt;</b><input value="build --all" aria-label="Comando de exemplo" tabindex="-1" /></div>
+        <div class="mrow"><span class="btn pri p">Publicar</span><span class="btn sec p">Prévia</span><span class="btn gh p">Cancelar</span></div>
+        <div class="mrow"><label class="cr"><input type="checkbox" class="sw2" role="switch" checked tabindex="-1" />Blur</label><label class="cr"><input type="checkbox" class="ck" checked tabindex="-1" />Salvar</label></div>
+        <p class="mtx">Texto comum em cima da superfície, e o <span style="color:var(--mute)">texto suave</span> pra detalhes.</p>
+      </div>
+    </div>
+  </div>
+  <div class="toast g mtoast"><i data-ic="check-circle" style="--c:var(--ok)"></i><span class="tx">Projeto salvo<small>agora</small></span></div>
+</div>
+<style>
+  .mock { --bg2: color-mix(in srgb, var(--bg) 94%, var(--ink)); --accent-ink: color-mix(in srgb, var(--accent) 82%, var(--ink)); --solid: var(--surf); --solid2: var(--surf2); container-type: inline-size; position: relative; border-radius: var(--rb); padding: clamp(14px, 3vw, 28px); padding-bottom: 72px; overflow: hidden; color: var(--ink); background: var(--bg) }
+  .mock.still { background: radial-gradient(60% 50% at 15% 20%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%), radial-gradient(50% 50% at 85% 30%, color-mix(in srgb, var(--acc2) 45%, transparent), transparent 70%), radial-gradient(60% 60% at 60% 95%, color-mix(in srgb, var(--acc3) 45%, transparent), transparent 70%), var(--bg) }
+  .mwin { border-radius: var(--rb); overflow: hidden; position: relative; z-index: 1 }
+  .mbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; font-size: 14px; border-bottom: 1px solid var(--line) }
+  .mbar .mk-mono { margin-left: auto; font: 12px var(--mono); color: var(--mute) }
+  .mdots { display: inline-flex; gap: 6px } .mdots i { width: 10px; height: 10px; border-radius: 50%; background: var(--err) } .mdots i + i { background: var(--warn) } .mdots i + i + i { background: var(--ok) }
+  .mbody { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px; padding: 12px; background: var(--surf) }
+  .mside { margin: 0; align-self: start }
+  .mmain { display: grid; gap: 12px; align-content: start }
+  .mrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+  .mtx { margin: 0; font-size: 14px; color: var(--ink) }
+  .mtoast { position: absolute; left: auto; right: 18px; bottom: 16px; z-index: 2 }
+  @container (max-width: 520px) { .mbody { grid-template-columns: 1fr } .mside { display: none } }
+</style>

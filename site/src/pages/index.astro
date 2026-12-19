@@ -1,0 +1,67 @@
+---
+import Base from "../layouts/Base.astro";
+import CodeTabs from "../components/CodeTabs.astro";
+import { BUTTON } from "../data/samples.js";
+import { NAV } from "../data/nav.js";
+const PLATS = [
+  ["device-mobile", "iPhone e iPad"], ["desktop", "Mac"], ["android-logo", "Android"],
+  ["windows-logo", "Windows (Rust)"], ["globe", "Web"],
+];
+---
+<Base title="Maktub">
+  <section class="hero wall" data-bubbles="18">
+    <div class="wrap">
+      <div class="onwall" style="max-width:760px">
+        <h1>Maktub</h1>
+        <p class="lead">Um design system autoral pra iPhone, iPad, Mac, Android, Windows e web. Sóbrio na interface, vivo no fundo: vidro com alma de terminal na frente, lava lamp atrás.</p>
+      </div>
+      <div class="acts">
+        <a class="btn pri gg" href="/comecar/"><i data-ic="rocket-launch"></i>Começar</a>
+        <button class="btn gg glass g fino" id="heroTheme"><i data-ic="palette"></i>Montar meu tema</button>
+      </div>
+      <div class="evbar onwall" style="width:max-content;max-width:100%">
+        <span>Testa um evento:</span>
+        <button data-ev="ok">Deu certo</button><button data-ev="err">Deu errado</button><button data-ev="warn">Atenção</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Três ideias</h2>
+    <p>Tudo no Maktub sai de três decisões. O resto é consequência delas.</p>
+    <div class="grid">
+      <div class="tile"><span class="ic"><i data-ic="square-half"></i></span><h3>Vidro com propósito</h3><p>Vidro só no que flutua: barras, menus, diálogos. O que é leitura fica numa superfície sólida.</p></div>
+      <div class="tile"><span class="ic"><i data-ic="terminal-window"></i></span><h3>Alma de terminal</h3><p>Pouco blur, borda na cor principal e linhas de CRT. O Prompt (Ctrl K) é o atalho pra tudo.</p></div>
+      <div class="tile"><span class="ic"><i data-ic="lamp"></i></span><h3>Fundo vivo</h3><p>Lava lamp de padrão, bolhas com raios de sol ou LCD. O fundo reage quando algo dá certo ou errado.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>O mesmo botão em todo lugar</h2>
+    <p>A cara é uma só. O código muda com a plataforma, e a aba que você escolher fica lembrada no site inteiro.</p>
+    <div class="split">
+      <div class="preview wall"><div class="stage">
+        <button class="btn pri"><i data-ic="paper-plane-tilt"></i>Publicar</button>
+        <button class="btn sec">Cancelar</button>
+        <button class="btn glass g fino"><i data-ic="sparkle"></i>Vidro</button>
+      </div></div>
+      <CodeTabs items={BUTTON} id="home" />
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Por onde ir</h2>
+    <div class="grid">
+      {NAV.map((s) => (
+        <a class="tile" href={(s.items.find((i) => i.pronto) ?? s.items[0]).href}><span class="ic"><i data-ic={s.ic}></i></span><h3>{s.t}</h3>
+          <p>{s.items.filter((i) => i.pronto).map((i) => i.t).join(", ") || "Em breve"}</p></a>
+      ))}
+    </div>
+    <div class="plats">
+      {PLATS.map(([ic, t]) => <span class="plat"><i data-ic={ic}></i>{t}</span>)}
+    </div>
+  </section>
+  <script>
+    document.getElementById("heroTheme")?.addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("themeBtn")?.click(); });
+  </script>
+</Base>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maktub: respostas atualizadas e próximos passos</title>
+<meta name="claude:search" content="As 67 respostas do sistema de design Maktub atualizadas com as escolhas feitas: vidro Terminal, Ubuntu Sans, cantos suaves, mola suave, ícones Phosphor com peso por equação, barra de status, granulado e sombra colorida. Traz análise com pontos de melhoria (contraste do Aero claro, área de toque, desempenho dos fundos vivos), novas ideias, novas escolhas pra fazer e o que falta pra deixar o sistema completo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;700&family=Ubuntu+Sans+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1A1625;--surf:#231D30;--surf2:#2A2338;--ink:#ECE6F5;--mute:#A99FBB;--line:rgba(236,230,245,.1);--acc:#F28A4B;--on:#1A1625;--acc2:#B4A7F5;--acc3:#8FD9B6;--warn:#F2C46B;--err:#F27A8A;
+--sans:"Ubuntu Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Ubuntu Sans Mono",ui-monospace,"Cascadia Mono",monospace;--r:8px;--rb:12px;--spring:cubic-bezier(.34,1.2,.64,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(70% 50% at 50% -10%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),radial-gradient(circle,color-mix(in srgb,var(--acc) 14%,transparent) 1px,transparent 1.5px) 0 0/18px 18px}
+main,header,nav,footer{position:relative;z-index:1}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
+p{margin:0}
+a{color:var(--acc)}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{padding:56px 0 28px}
+.top h1{font-size:clamp(36px,6vw,56px);letter-spacing:-.02em}
+.lead{color:var(--mute);font-size:18px;margin-top:12px;max-width:62ch}
+.nav{position:sticky;top:10px;z-index:5;margin:0 auto;max-width:980px;padding:0 max(4vw,16px)}
+.nav div{display:flex;flex-wrap:wrap;gap:2px;padding:6px;border-radius:var(--rb);background:color-mix(in srgb,var(--surf) 88%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 50%,transparent),0 0 28px color-mix(in srgb,var(--acc) 14%,transparent)}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 10px;border-radius:6px;transition:background-color .2s}
+.nav a:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+section{padding:48px 0 8px}
+section>h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.01em}
+section>.lead{font-size:17px}
+.card{margin-top:20px;border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);padding:20px}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px;margin-top:20px}
+.dec div{border-radius:var(--rb);padding:14px 16px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line)}
+.dec b{display:block;font-size:13px;font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.dec span{font-size:17px}
+.dec .open{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warn) 55%,transparent)}
+.dec .open b{color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:14px;color:var(--mute)}
+.tag{display:inline-flex;align-items:center;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:4px;white-space:nowrap}
+.t-m{background:color-mix(in srgb,var(--acc) 22%,transparent);color:#F6A06B}
+.t-a{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.t-k{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--mute)}
+.grp{margin-top:28px}
+.grp h3{font-size:20px;display:flex;align-items:baseline;gap:10px}
+.grp h3 small{font:13px var(--mono);color:var(--mute);font-weight:400}
+.qa{margin-top:10px;border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:14px 16px;border-top:1px solid var(--line)}
+.q:first-child{border-top:0}
+.q .n{font:500 15px var(--mono);color:var(--mute);padding-top:2px}
+.q .h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
+.q .a{grid-column:2;font-size:16px}
+.q .a code,.eq code{font-family:var(--mono);font-size:.92em;color:#F6A06B}
+.q.m{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.list{display:grid;gap:10px;margin-top:20px}
+.it{border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);padding:16px 18px;display:grid;gap:6px}
+.it h3{font-size:18px;font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.it p{color:var(--mute);font-size:15px}
+.it p b{color:var(--ink);font-weight:500}
+.p-alta{background:color-mix(in srgb,var(--err) 20%,transparent);color:#F7A1AD}
+.p-media{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.p-baixa{background:color-mix(in srgb,var(--acc3) 18%,transparent);color:var(--acc3)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.opts span{font-size:14px;padding:3px 9px;border-radius:6px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.opts span.rec{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--ink)}
+.opts span.rec::after{content:" ← minha sugestão";color:#F6A06B;font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px;margin-top:20px}
+.blk{border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);padding:16px 18px}
+.blk h3{font-size:17px;font-weight:500;margin-bottom:8px}
+.blk ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px;display:grid;gap:4px}
+.blk li b{color:var(--ink);font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-top:1px solid var(--line)}
+thead th{border-top:0;font-size:13px;font-weight:500;color:var(--mute)}
+td.bad{color:#F7A1AD;font-weight:500}td.ok{color:var(--acc3)}
+.tw{overflow-x:auto;margin-top:12px}
+footer{padding:48px 0 64px;color:var(--mute);font-size:14px}
+@media (max-width:560px){.q{grid-template-columns:34px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <h1>Maktub: respostas atualizadas</h1>
+  <p class="lead">As 67 respostas refeitas com as suas escolhas, seguidas de uma análise com o que melhorar, ideias novas, as próximas escolhas e o que falta pro sistema ficar completo.</p>
+</header>
+<nav class="nav" aria-label="Seções"><div>
+  <a href="#decidido">Decidido</a><a href="#respostas">67 respostas</a><a href="#melhorias">Melhorias</a><a href="#ideias">Ideias</a><a href="#escolhas">Novas escolhas</a><a href="#completo">Pra ficar completo</a>
+</div></nav>
+<main class="wrap">
+
+<section id="decidido">
+  <h2>O que já está decidido</h2>
+  <p class="lead">Tudo fechado. O fundo, o tema padrão e a cor principal foram decididos, e o modo clima e hora saiu da versão final: ficou guardado como nota no código.</p>
+  <div class="dec">
+    <div><b>Vidro</b><span>Terminal: blur baixo, borda na cor principal, linhas de CRT</span></div>
+    <div><b>Cor do fundo</b><span>Separada da cor principal: pinta a lava, os raios das bolhas e o LCD sem mexer nos botões. Sem escolha, segue a cor principal. Também pode seguir a cor do sistema</span></div>
+    <div><b>Fonte</b><span>Ubuntu Sans + Ubuntu Sans Mono</span></div>
+    <div><b>Cantos</b><span>Suaves: 6, 8 e 12 px</span></div>
+    <div><b>Movimento</b><span>Mola suave, 420 ms</span></div>
+    <div><b>Ícones</b><span>Phosphor com peso pela equação, preenchido quando selecionado</span></div>
+    <div><b>Toques</b><span>Barra de status, granulado no fundo, sombra colorida</span></div>
+    <div><b>Fundo</b><span>Lava lamp é o padrão. Bolhas (com raios de sol na água) e LCD são opção. O LCD virou só linhas de CRT, sem desenho, e também entra sozinho como modo economia com bateria baixa</span></div>
+    <div><b>Tema</b><span>Padrão: Catppuccin Mocha ou Latte, seguindo o tema do sistema da pessoa. Cor principal: a cor de destaque do sistema, quando o aparelho tem; senão, Sky nos dois (no Latte, o Sky escurecido <code>#006EAB</code>, pra passar de 4,5:1). Opções: Macchiato, Frappé, Ubuntu, Aero, Fósforo, 12 temas do VS Code e o criador de paleta própria. A cor principal escolhida vale pros dois modos</span></div>
+    <div><b>Eventos</b><span>O fundo fica verde quando dá certo, vermelho quando dá errado e amarelo na atenção, usando o verde, o vermelho e o amarelo da própria paleta</span></div>
+    <div class="open"><b>Fora da versão final · Clima e hora</b><span>O tema seguindo o sol, as nuvens e a temperatura, a lava que esquenta, o vento nas bolhas e o LCD desenhado com estações e datas ficaram guardados como uma nota grande no código das páginas, com o jeito de voltar com eles</span></div>
+    <div><b>Botão principal</b><span>Gel leve: corte de bala com metade do brilho</span></div>
+  </div>
+</section>
+
+<section id="respostas">
+  <h2>As 67 respostas, atualizadas</h2>
+  <p class="lead">Mesma ordem de antes, da seção 11 até a 1. As que mudaram estão destacadas.</p>
+  <div class="legend"><span><span class="tag t-m">mudou</span> atualizada com suas escolhas</span><span><span class="tag t-a">em aberto</span> depende de escolha</span><span><span class="tag t-k">mantida</span> igual à proposta</span></div>
+  <div id="qa"></div>
+</section>
+
+<section id="melhorias">
+  <h2>Pontos de melhoria</h2>
+  <p class="lead">O que eu vi analisando as escolhas juntas, do mais urgente pro menos.</p>
+  <div class="list">
+    <div class="it"><h3><span class="tag p-alta">alta</span>Contraste revisto nas 19 paletas, no modo clima e sobre os fundos<span class="tag p-baixa">corrigido</span></h3>
+      <p>Medi todos os pares e não só o texto principal. A régua: texto passa de 4,5:1 contra o fundo e as duas superfícies; cor principal e ícones de evento passam de 3:1.</p>
+      <p><b>Paletas.</b> Faltavam alguns pares, e corrigi mexendo só na claridade, sem mudar o tom:</p>
+      <ul>
+        <li>texto suave do Latte (<code>#6C6F85</code> → <code>#63667B</code>) e dos dois Solarized;</li>
+        <li>cor principal como link no Solarized Dark e no Monokai (<code>#F92672</code> → <code>#FF4384</code>);</li>
+        <li>destaques claros demais no Latte e no Aero;</li>
+        <li>amarelo e verde de evento nas paletas claras e vermelho no Nord e no Solarized Dark.</li>
+      </ul>
+      <p><b>Modo clima.</b> Era o pior. Nos cinzas do meio, a cor principal chegava a <b>1:1</b> com o fundo, e os botões sumiam. O texto suave caía pra 3,8:1. Agora:</p>
+      <ul>
+        <li>a cor principal é empurrada pra nunca ficar abaixo de 3:1 (4,5:1 no contraste alto);</li>
+        <li>texto e texto suave são conferidos contra as três superfícies;</li>
+        <li>no trecho em que nem branco nem preto passam, as superfícies chegam perto do fundo até o texto passar.</li>
+      </ul>
+      <p>Pior caso no dia todo, com qualquer céu: texto 4,6:1, texto sobre a cor principal 4,7:1, cor principal 3,0:1.</p>
+      <p><b>Texto sobre o fundo vivo.</b> O título branco do topo dava <b>1,2 a 1,8:1</b> nas paletas claras com lava e bolhas. Ganhou uma sombra escura e borrada atrás, e o pior ponto agora é 6,8:1. Os botões de evento ganharam fundo opaco, porque o texto sumia na Latte.</p>
+      <div class="tw"><table><thead><tr><th>Paleta</th><th>Texto</th><th>Texto suave (pior superfície)</th><th>Texto sobre a principal</th><th>Principal como texto</th><th>Ícones de evento (mín. 3)</th></tr></thead><tbody>
+        <tr><td>Catppuccin Mocha</td><td class="ok">11,3</td><td class="ok">7,4</td><td class="ok">9,7</td><td class="ok">8,6</td><td class="ok">7,6</td></tr>
+        <tr><td>Catppuccin Macchiato</td><td class="ok">9,9</td><td class="ok">6,6</td><td class="ok">9,1</td><td class="ok">7,5</td><td class="ok">6,5</td></tr>
+        <tr><td>Catppuccin Frappé</td><td class="ok">8,1</td><td class="ok">5,6</td><td class="ok">8,9</td><td class="ok">6,3</td><td class="ok">5,2</td></tr>
+        <tr><td>Catppuccin Latte</td><td class="ok">6,6</td><td class="ok">4,6</td><td class="ok">5,4</td><td class="ok">4,8</td><td class="ok">3,0</td></tr>
+        <tr><td>Ubuntu</td><td class="ok">12,2</td><td class="ok">6,8</td><td class="ok">6,3</td><td class="ok">5,1</td><td class="ok">4,2</td></tr>
+        <tr><td>Aero claro</td><td class="ok">11,8</td><td class="ok">4,8</td><td class="ok">5,4</td><td class="ok">4,8</td><td class="ok">3,0</td></tr>
+        <tr><td>Fósforo</td><td class="ok">13,8</td><td class="ok">5,6</td><td class="ok">12,0</td><td class="ok">10,7</td><td class="ok">6,3</td></tr>
+        <tr><td>Dracula</td><td class="ok">11,1</td><td class="ok">5,6</td><td class="ok">8,2</td><td class="ok">5,9</td><td class="ok">4,5</td></tr>
+        <tr><td>One Dark Pro</td><td class="ok">9,3</td><td class="ok">5,3</td><td class="ok">8,3</td><td class="ok">5,9</td><td class="ok">4,4</td></tr>
+        <tr><td>Nord</td><td class="ok">7,5</td><td class="ok">5,1</td><td class="ok">9,8</td><td class="ok">5,0</td><td class="ok">3,0</td></tr>
+        <tr><td>Gruvbox</td><td class="ok">9,6</td><td class="ok">6,0</td><td class="ok">7,8</td><td class="ok">5,8</td><td class="ok">4,3</td></tr>
+        <tr><td>Tokyo Night</td><td class="ok">9,0</td><td class="ok">6,0</td><td class="ok">7,8</td><td class="ok">6,8</td><td class="ok">6,5</td></tr>
+        <tr><td>Solarized Dark</td><td class="ok">9,0</td><td class="ok">4,6</td><td class="ok">6,9</td><td class="ok">4,5</td><td class="ok">3,0</td></tr>
+        <tr><td>Solarized Light</td><td class="ok">10,6</td><td class="ok">4,7</td><td class="ok">6,0</td><td class="ok">5,6</td><td class="ok">3,0</td></tr>
+        <tr><td>GitHub Dark</td><td class="ok">14,6</td><td class="ok">5,9</td><td class="ok">6,6</td><td class="ok">6,1</td><td class="ok">5,6</td></tr>
+        <tr><td>GitHub Light</td><td class="ok">13,5</td><td class="ok">5,2</td><td class="ok">5,2</td><td class="ok">4,9</td><td class="ok">4,6</td></tr>
+        <tr><td>Monokai</td><td class="ok">10,3</td><td class="ok">5,5</td><td class="ok">6,0</td><td class="ok">4,5</td><td class="ok">3,9</td></tr>
+        <tr><td>Night Owl</td><td class="ok">9,5</td><td class="ok">5,9</td><td class="ok">8,6</td><td class="ok">6,5</td><td class="ok">4,3</td></tr>
+        <tr><td>Rosé Pine</td><td class="ok">11,5</td><td class="ok">6,1</td><td class="ok">9,4</td><td class="ok">7,9</td><td class="ok">5,7</td></tr>
+      </tbody></table></div></div>
+    <div class="it"><h3><span class="tag p-alta">alta</span>O Aero claro reprova no contraste<span class="tag p-baixa">corrigido</span></h3>
+      <p>Texto branco sobre o azul <code>#1386C6</code> dá <b>4,0:1</b>, e o azul usado como texto sobre o fundo claro dá <b>3,6:1</b>. O mínimo pra texto normal é 4,5:1. As outras seis paletas passam com folga. <b>Corrigido:</b> o azul virou <code>#0F6FA8</code>, que dá 5,4:1 com texto branco e 4,8:1 como texto sobre o fundo claro.</p>
+</div>
+    <div class="it"><h3><span class="tag p-alta">alta</span>Botões de 36 px ficam abaixo do toque mínimo<span class="tag p-baixa">corrigido</span></h3>
+      <p>O visual ficou melhor mais baixo, mas no celular o mínimo é 44 px (iOS) e 48 px (Android). Correção: <b>a área de toque cresce sem mudar o desenho</b>, com uma margem invisível em volta do botão nas plataformas de toque. <b>Corrigido na amostra:</b> em tela de toque, todo controle tem pelo menos 48 × 48 px de área.</p></div>
+    <div class="it"><h3><span class="tag p-alta">alta</span>Os fundos vivos custam bateria</h3>
+      <p>A lava roda um shader WebGL o tempo todo e ainda tem blur por cima, e as bolhas são várias animações ao mesmo tempo. Correção: <b>pausar quando sai da tela ou a janela perde o foco, rodar a 30 quadros, congelar no modo economia</b> e, nos apps nativos, usar shader de verdade (Metal no iOS, AGSL no Android, wgpu no Rust).</p></div>
+    <div class="it"><h3><span class="tag p-alta">alta</span>Hover não existe no toque</h3>
+      <p>O retorno de subir e clarear só aparece com mouse. No celular, <b>o estado pressionado precisa carregar o retorno sozinho</b>: encolher, escurecer e, se ativado, vibrar.</p></div>
+    <div class="it"><h3><span class="tag p-baixa">resolvido</span>As paletas não têm par claro e escuro</h3>
+      <p>As oficiais agora são o Catppuccin, que já vem com 3 escuros e 1 claro. Solarized e GitHub também vêm em par. Ubuntu, Aero e Fósforo continuam só num modo, como extras. Com o modo clima e hora ligado, o Catppuccin troca sozinho entre os quatro sabores.</p></div>
+    <div class="it"><h3><span class="tag p-media">média</span>A cor principal livre pode estragar o contraste</h3>
+      <p>Qualquer cor é aceita. Uma amarela clara num tema claro some. Correção: <b>calcular em OKLCH e ajustar a luminosidade sozinho</b> até passar 4,5:1, mantendo o tom que a pessoa escolheu.</p></div>
+    <div class="it"><h3><span class="tag p-media">média</span>Sombra colorida e granulado pesam nos temas claros</h3>
+      <p>O brilho de 45% em volta da janela e o granulado ficam bonitos no escuro, mas no claro parecem mancha e sujeira. Correção: <b>valores próprios no tema claro</b>, perto da metade.</p></div>
+    <div class="it"><h3><span class="tag p-media">média</span>Linhas de CRT podem tremer na tela</h3>
+      <p>No Windows com escala de 125% ou 150%, linhas de 1 px a cada 3 px criam um padrão ondulado (moiré). Correção: <b>alinhar as linhas ao pixel real da tela</b> ou espaçar mais nessas escalas.</p></div>
+    <div class="it"><h3><span class="tag p-media">média</span>A barra de status precisa de regras</h3>
+      <p>Ela virou parte da identidade, mas ainda não diz o que entra nela, quantos blocos cabem, o que some no celular e o que acontece ao tocar.</p></div>
+    <div class="it"><h3><span class="tag p-baixa">baixa</span>A equação dos ícones nunca usa o peso fino</h3>
+      <p>Pela conta, o fino não aparece em nenhum tamanho, então dá pra não carregar ele e economizar. Nos apps nativos, com ícones desenhados em contorno, dá pra usar o traço calculado direto, sem arredondar.</p></div>
+    <div class="it"><h3><span class="tag p-baixa">baixa</span>A lava pode brigar com paletas suaves</h3>
+      <p>Os três tons da lava saem com saturação máxima. Na Pastel e no Latte isso destoa. Correção: limitar a saturação da lava pela saturação da paleta.</p></div>
+    <div class="it"><h3><span class="tag p-baixa">baixa</span>Texto em cima do fundo vivo precisa de regra fixa</h3>
+      <p>Na amostra usei texto branco com sombra no topo da página. Isso precisa virar regra do sistema: texto direto sobre fundo vivo é sempre claro, com sombra, e nunca menor que 16 px.</p></div>
+  </div>
+</section>
+
+<section id="ideias">
+  <h2>Ideias novas</h2>
+  <p class="lead">Coisas que combinam com o que você escolheu e deixariam o Maktub mais seu.</p>
+  <div class="list">
+    <div class="it"><h3>Fundo que reage ao que acontece <span class="tag p-baixa">feito</span></h3><p>Virou os eventos (verde, vermelho e amarelo da paleta) e o modo clima e hora. Nas bolhas, quem muda de cor são os raios de sol entrando na água. Ainda dá pra ir além: a lava acelerar enquanto algo carrega.</p></div>
+    <div class="it"><h3>Abertura estilo terminal</h3><p>Ao abrir o app, algumas linhas sobem como se fosse um boot, com o som de abertura opcional que já estava nas respostas. Dura menos de 1 segundo e só aparece na primeira vez do dia.</p></div>
+    <div class="it"><h3>Tema pelo horário</h3><p>Mocha à noite e Latte de dia, trocando sozinho, ou o par que você escolher.</p></div>
+    <div class="it"><h3>Prompt em todo lugar</h3><p>O <code>Ctrl K</code> vira o centro do sistema em todas as plataformas. No celular ele abre puxando a tela pra baixo.</p></div>
+    <div class="it"><h3>Carregamento em braille e blocos</h3><p>O spinner <code>⠋⠙⠹⠸</code> da amostra vira o carregamento oficial, e a barra de progresso pode ter uma versão em blocos <code>▰▰▰▱▱</code>.</p></div>
+    <div class="it"><h3>Seleção estilo terminal</h3><p>Item selecionado numa lista ganha uma barra de 2 px na cor principal do lado, além do fundo leve. Combina com a barra de status.</p></div>
+    <div class="it"><h3>Cursor em bloco só onde é comando</h3><p>Você não escolheu o cursor em bloco geral, mas ele pode aparecer só no Prompt e nos campos de comando.</p></div>
+    <div class="it"><h3>Papéis de parede do Maktub</h3><p>A lava e as bolhas exportadas como papel de parede animado pro PC e pro celular, com as cores da paleta.</p></div>
+    <div class="it"><h3>O escolhedor vira ferramenta pública</h3><p>No site, o escolhedor deixa qualquer pessoa montar o próprio tema e baixar os tokens prontos.</p></div>
+    <div class="it"><h3>Ícones próprios com a equação</h3><p>Um conjunto próprio desenhado em contorno, onde o traço segue a equação sem arredondar. É o que mais daria cara própria pro sistema.</p></div>
+  </div>
+</section>
+
+<section id="escolhas">
+  <h2>Novas escolhas pra fazer</h2>
+  <p class="lead">Além do fundo, estas decisões ainda não foram tomadas. Marquei a que eu escolheria, mas a decisão é sua.</p>
+  <div class="list">
+    <div class="it"><h3>1. Fundo padrão <span class="tag p-baixa">decidido</span></h3><p>Lava lamp de padrão; bolhas e LCD como opção. Com bateria baixa, o LCD (só linhas, sem animação) entra sozinho.</p></div>
+    <div class="it"><h3>2. Par oficial de paletas <span class="tag p-baixa">decidido: Catppuccin</span></h3><p>Mocha, Macchiato e Frappé no escuro, Latte no claro. O resto fica como opção.</p></div>
+    <div class="it"><h3>3. Botão principal <span class="tag p-baixa">decidido: gel leve</span></h3></div>
+    <div class="it"><h3>4. Cores de sucesso, aviso, erro e informação</h3><div class="opts"><span>As atuais</span><span class="rec">Tiradas da paleta (no Catppuccin: green, yellow, red, blue)</span></div></div>
+    <div class="it"><h3>5. Item selecionado em listas</h3><div class="opts"><span>Só fundo</span><span>Só barra lateral</span><span class="rec">Barra lateral e fundo leve</span></div></div>
+    <div class="it"><h3>6. Anel de foco</h3><div class="opts"><span class="rec">Anel com brilho, igual à sombra colorida</span><span>Contorno tracejado estilo terminal</span></div></div>
+    <div class="it"><h3>7. Barra de rolagem</h3><div class="opts"><span class="rec">Fina, aparece ao rolar</span><span>Estilo terminal, em blocos</span><span>A padrão do sistema</span></div></div>
+    <div class="it"><h3>8. Carregamento</h3><div class="opts"><span class="rec">Braille + barra</span><span>Círculo girando</span><span>Esqueleto (blocos cinzas)</span></div></div>
+    <div class="it"><h3>9. Cantos contínuos (squircle)</h3><div class="opts"><span class="rec">Sim, onde a plataforma tiver</span><span>Não, canto normal em tudo</span></div></div>
+    <div class="it"><h3>10. Densidade padrão no computador</h3><div class="opts"><span class="rec">Compacto</span><span>Confortável</span></div></div>
+    <div class="it"><h3>11. Som</h3><div class="opts"><span>Cristalino</span><span>Teclado mecânico</span><span class="rec">Cristalino nos avisos, teclado no Prompt</span><span>Nenhum</span></div></div>
+    <div class="it"><h3>12. Ícone do app</h3><div class="opts"><span class="rec">Vidro Terminal com borda na cor</span><span>Bolha brilhante anos 2000</span><span>Prompt <code>&gt;_</code> chapado</span></div></div>
+    <div class="it"><h3>13. Cor da seleção de texto</h3><div class="opts"><span class="rec">Cor principal a 30%</span><span>Inverso (estilo terminal)</span></div></div>
+    <div class="it"><h3>14. Tom de voz dos textos</h3><div class="opts"><span class="rec">Direto e informal, com "você"</span><span>Neutro e formal</span><span>Estilo terminal, curto e técnico</span></div></div>
+  </div>
+</section>
+
+<section id="completo">
+  <h2>O que falta pra ficar completo</h2>
+  <p class="lead">O que eu acho que um sistema desse tamanho precisa, além do visual que já está definido.</p>
+  <div class="grid2">
+    <div class="blk"><h3>Tokens</h3><ul>
+      <li><b>JSON no padrão W3C</b> com todas as decisões, gerando CSS, Tailwind, Swift, Kotlin e Rust</li>
+      <li><b>Duas camadas:</b> as cores e medidas em si e os nomes de uso (superfície, texto, borda, estado)</li>
+      <li><b>Escala da cor principal em OKLCH</b> (50 a 950) pra hover, pressionado e fundos suaves</li>
+      <li><b>Camadas e sombras</b> como tokens</li></ul></div>
+    <div class="blk"><h3>Componentes</h3><ul>
+      <li><b>Ficha de cada um:</b> anatomia, medidas, estados, acessibilidade e código nas 4 plataformas</li>
+      <li><b>Fundo vivo como componente</b>, com velocidade, quantidade e força do jateado ajustáveis</li>
+      <li><b>Barra de status e Prompt</b> com regras de conteúdo</li></ul></div>
+    <div class="blk"><h3>Padrões de tela</h3><ul>
+      <li>Formulários e validação</li><li>Navegação: abas, lateral, voltar</li><li>Tabelas de dados</li><li>Telas vazias, erro e carregamento</li><li>Notificações e primeira abertura do app</li></ul></div>
+    <div class="blk"><h3>Movimento, som e vibração</h3><ul>
+      <li><b>Coreografia:</b> como as coisas entram e saem, em que ordem e de onde vêm</li>
+      <li><b>Arquivos de som</b> e padrões de vibração por plataforma</li>
+      <li><b>Regras de movimento reduzido</b> pra cada animação, inclusive os fundos</li></ul></div>
+    <div class="blk"><h3>Conteúdo e dados</h3><ul>
+      <li><b>Guia de escrita:</b> tom de voz, textos de botão e de erro, datas e números em PT-BR e EN</li>
+      <li><b>Cores pra gráficos</b>, derivadas da paleta</li></ul></div>
+    <div class="blk"><h3>Qualidade</h3><ul>
+      <li><b>Teste automático de contraste</b> pra cada paleta e cor principal</li>
+      <li><b>Prints de comparação</b> de cada componente por plataforma</li>
+      <li><b>Lista de acessibilidade</b> pra conferir antes de lançar versão</li></ul></div>
+    <div class="blk"><h3>Marca</h3><ul>
+      <li><b>Logo do Maktub</b> e ícone do app</li>
+      <li><b>Papéis de parede</b> e ilustrações com bolhas e lava</li>
+      <li><b>Licenças em ordem:</b> Ubuntu Sans é OFL, Phosphor e Catppuccin são MIT</li></ul></div>
+    <div class="blk"><h3>Entrega</h3><ul>
+      <li><b>Biblioteca no FigCraft</b> espelhando os tokens</li>
+      <li><b>Site em Astro:</b> documentação, escolhedor, amostra, changelog e downloads</li>
+      <li><b>Versão 0.1</b> com tokens + 8 componentes antes de fazer o resto</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:20px"><p><b>Ordem que eu seguiria:</b> fechar a escolha do fundo → gerar o JSON de tokens → corrigir contraste e área de toque → montar os 8 primeiros componentes no FigCraft e na web → só então as plataformas nativas.</p></div>
+</section>
+</main>
+<footer class="wrap">Maktub · respostas v2 · feito a partir do escolhedor e da amostra</footer>
+
+<script>
+{
+const G=[
+["11. Entrega e manutenção",[
+[1,"k","Onde ficam os tokens","Num <b>JSON no padrão W3C</b> no repositório. O FigCraft só espelha."],
+[2,"k","Formatos gerados","CSS, Tailwind, Swift, Kotlin, Rust e JSON."],
+[3,"k","Bibliotecas","SwiftUI, Jetpack Compose, Rust com Slint (mais <code>window-vibrancy</code>, ainda a confirmar) e Web Components com React."],
+[4,"m","Site de documentação","Público, em Astro, com abas de código. <b>Novo:</b> o escolhedor e a amostra entram no site como páginas pra experimentar."],
+[5,"k","Versões","Versionamento semântico com changelog, começando na 0.1."],
+[6,"k","Quem usa","Só você por enquanto."]]],
+["10. Acessibilidade",[
+[7,"m","Contraste","WCAG AA no mínimo, conferido nas 19 paletas: <b>texto 4,5:1</b> contra o fundo e as duas superfícies, <b>cor principal e ícones 3:1</b>. O modo clima confere isso a cada momento do dia, e o texto direto sobre o fundo vivo ganha uma sombra escura atrás."],
+[8,"m","Texto sobre vidro","O vidro Terminal já tem 80 a 94% de opacidade, então passa da regra dos 70% com folga. Texto menor que 14 px continua ganhando um peso a mais."],
+[9,"m","Anel de foco","2 px na cor principal, 2 px de distância e um brilho na mesma lógica da sombra colorida."],
+[10,"m","Toque mínimo","44 px no iOS e 48 px no Android. Como o botão M agora tem 36 px, a área de toque cresce de forma invisível até 48 × 48 px (já aplicado na amostra)."],
+[11,"m","Ajustes do sistema","<b>Reduzir transparência:</b> o vidro vira sólido, e a lava e as bolhas param. <b>Reduzir movimento:</b> a mola vira fade de 150 ms, a lava congela num quadro e as bolhas param. <b>Alto contraste:</b> borda de 1 px com cor cheia, sem linhas de CRT e sem granulado."]]],
+["9. Componentes",[
+[12,"m","Primeira versão","A lista anterior, mais a <b>barra de status</b> e o <b>fundo vivo</b> como componentes."],
+[13,"m","Variações de botão","Primário, secundário, vidro, fantasma e perigo. <b>Decidido:</b> o primário é <b>gel leve</b>, com corte de bala, metade do brilho e sombra pequena."],
+[14,"m","Tamanhos","<b>P 30, M 36, G 44 px</b>, com espaço interno menor (10 a 16 px)."],
+[15,"m","Estados","Os mesmos oito. <b>Mouse em cima:</b> sobe 1 px, clareia 12% e ganha sombra na cor principal. <b>Pressionado:</b> encolhe pra 96% e escurece 5%."],
+[16,"m","Vidro ou sólido","Vidro Terminal em tudo que flutua. Sólido no conteúdo."],
+[17,"m","Exclusivos seus","Prompt, barra de status, bloco de terminal e, agora, os <b>fundos vivos</b>: lava jateada, bolhas subindo e grade."]]],
+["8. Som e vibração",[
+[18,"k","Quando tem som","Switch, sucesso, erro, notificação e abertura opcional."],
+[19,"a","Tipo de som","Cristalino, como proposto. Uma ideia nova: clique de teclado no Prompt, combinando com o vidro Terminal."],
+[20,"k","Vibração","Leve no switch, no sucesso e no erro."],
+[21,"k","Padrão","Desligado, menos a notificação."]]],
+["7. Ícones e imagem",[
+[22,"m","Biblioteca","Phosphor, com o <b>peso escolhido pela equação</b>."],
+[23,"m","Traço ou preenchido","Regra fixa: <b>selecionado fica preenchido</b>. O resto segue a equação."],
+[24,"m","Espessura","Não tem mais traço fixo. Vale <code>t = s × (0,06 + 0,06 × N) + 0,4</code>. Com texto normal, dá negrito até 11 px, regular de 12 a 52 px e leve acima disso. Com texto em negrito, dá sempre negrito."],
+[25,"m","Ícone do app","Proposta nova: <b>vidro Terminal</b> com borda na cor principal, no lugar do vidro brilhante anos 2000."],
+[26,"m","Ilustrações","Os próprios fundos viram a linguagem visual: <b>lava lamp, bolhas de sabão com raios de sol na água e as linhas de CRT</b>."]]],
+["6. Movimento",[
+[27,"m","Mola ou curva","<b>Mola suave</b> <code>cubic-bezier(.34,1.2,.64,1)</code> em tudo que se toca. Curva fixa só no fade."],
+[28,"m","Durações","<b>150 ms seca, 300 ms fluida, 420 ms mola suave</b> (padrão). Nos fundos, as bolhas levam de 10 a 20 s pra subir, e os raios de sol balançam num ciclo de 13 s."],
+[29,"k","Vidro que se transforma","Mantido: um botão vira menu, a aba vira página."],
+[30,"m","Brilho seguindo o cursor","<b>Não.</b> Saiu."],
+[31,"m","Ao clicar","Encolhe pra 96% e escurece um pouco. Sem flash."],
+[32,"k","Movimento reduzido","Só fade de 150 ms."]]],
+["5. Forma e espaço",[
+[33,"k","Grade","4 px."],
+[34,"k","Espaçamentos","0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80."],
+[35,"m","Raios","<b>Suaves:</b> 6 px nos detalhes, <b>8 px de padrão</b> (botões, cards, campos) e 12 px em janelas e painéis. Pílula só em etiquetas."],
+[36,"a","Squircle","Proposto onde a plataforma tem. Virou uma das novas escolhas."],
+[37,"k","Cantos dentro de cantos","Raio de dentro = raio de fora − margem."],
+[38,"m","Profundidade","Vem da <b>borda na cor principal</b>, da sombra colorida e de uma sombra escura suave. O blur ficou baixo."],
+[39,"k","Pontos de quebra","Menos de 600, 600, 840 e 1200 px."],
+[40,"k","Densidade","Confortável no toque e compacto no desktop."]]],
+["4. Tipografia",[
+[41,"m","Fontes","<b>Decidido:</b> Ubuntu Sans + Ubuntu Sans Mono."],
+[42,"k","Tamanhos","12, 14, 16, 18, 22, 28, 36, 48, 64."],
+[43,"k","Pesos","400, 500 e 700."],
+[44,"k","Entrelinha","Corpo 16/24, títulos 1,2, títulos grandes −1% de espaço entre letras."],
+[45,"m","Texto sobre vidro","Texto pequeno ganha um peso a mais. O ícone acompanha pela equação."]]],
+["3. Cor",[
+[46,"m","Cor de marca","<b>Decidido:</b> vem do Catppuccin, que é a paleta oficial. A Brasa saiu."],
+[47,"m","Destaque","<b>Cor do sistema primeiro:</b> se o aparelho tem cor de destaque (Android 12+, Windows, Mac, GNOME e navegadores que mostram <code>AccentColor</code>), ela vira a cor principal e a do fundo, ajustada pra passar de 4,5:1. O iPhone não tem essa cor. <b>Sem ela, Sky</b> (<code>#89DCEB</code> no Mocha, <code>#006EAB</code> no Latte). A pessoa pode trocar: <b>cor principal livre</b>, com atalhos pros 14 tons do Catppuccin, e cada atalho usa a versão certa de cada modo. O texto em cima dela fica claro ou escuro sozinho. <b>Novo:</b> qualquer pessoa cria a própria paleta com 5 cores, e o resto (superfícies, texto suave, bordas) sai sozinho, com aviso de contraste."],
+[48,"m","Cinzas","Vêm da paleta: berinjela no Ubuntu, azulados no Catppuccin."],
+[49,"m","Cores de estado","<b>Vêm da própria paleta:</b> o verde, o vermelho e o amarelo de cada uma (no Catppuccin Mocha, Green, Red e Yellow). Paletas sem esses tons usam #22C55E, #FF3B4E e #FFB020."],
+[50,"m","Claro ou escuro","<b>Segue o sistema:</b> Mocha quando o aparelho está no escuro, Latte quando está no claro, e troca na hora se a pessoa mudar. Macchiato e Frappé ficam como opção."],
+[51,"m","Cor e fundo","O fundo tem uma <b>cor própria</b>, separada da cor principal. Ela pinta a lava (três tons vizinhos), os raios de sol das bolhas e os 4 tons do LCD. Sem escolha, segue a cor principal. Os eventos e o modo clima mudam essa cor por cima, sem mexer nos botões."],
+[52,"k","Nomes dos tokens","<code>mk.surface.glass</code>, que no CSS vira <code>--mk-surface-glass</code>."]]],
+["2. Material",[
+[53,"m","Quantos materiais","<b>Vidro Terminal em três espessuras</b> (fino, regular, grosso) mais o sólido."],
+[54,"m","Ajustes","Blur <b>2, 4 e 8 px</b>. Tom <b>80, 88 e 94%</b>. Saturação 100%. Linhas de CRT de 4% a cada 3 px, mais granulado."],
+[55,"m","Tom","O vidro usa a cor da superfície da paleta. A cor principal aparece <b>só na borda</b>."],
+[56,"m","Borda","Sem reflexo. <b>Borda de 1 px na cor principal a 50%</b> e um brilho de 28 px em volta."],
+[57,"m","Refração","<b>Não.</b> Na Apple também vale o vidro próprio, pra manter a identidade. O Liquid Glass nativo fica só onde o sistema obriga."],
+[58,"m","Camadas","As mesmas, mais uma <b>camada embaixo de tudo: o fundo vivo</b>, coberto por vidro jateado."],
+[59,"k","Sem blur","Fica sólido com o mesmo tom."],
+[60,"k","Vidro que reage","Opacidade fixa."]]],
+["1. Identidade",[
+[61,"k","Nome","Maktub."],
+[62,"k","Prefixo","<code>mk</code>."],
+[63,"m","Princípios","1. Vidro com propósito. 2. Legível antes de bonito. 3. Tudo responde, com mola suave. 4. Mesma cara, comportamento de cada plataforma. 5. <b>Alma de terminal</b>, agora mais forte. 6. <b>Novo:</b> fundo vivo, interface calma."],
+[64,"m","O que não é","Néon cyberpunk, vidro em tudo, corporativo frio, imitação de material real e, <b>novo</b>, brilho exagerado."],
+[65,"m","Personalidade","<b>Sóbrio na interface, vivo no fundo.</b>"],
+[66,"k","Plataformas","iPhone, iPad, Mac, Android (celular e tablet), Windows em Rust e web."],
+[67,"m","Referências","Terminais (Warp, Ghostty) ganharam peso. Catppuccin virou a paleta oficial, e os temas famosos do VS Code entraram como opção. Aero ficou nas bolhas. Ubuntu ficou na fonte. Liquid Glass ficou só na transformação."]]]
+];
+const lab={m:"mudou",a:"em aberto",k:"mantida"};
+document.getElementById("qa").innerHTML=G.map(([t,qs])=>{const c=qs.filter(q=>q[1]==="m").length;return`<div class="grp"><h3>${t}<small>${c} de ${qs.length} mudaram</small></h3><div class="qa">${qs.map(([n,st,h,a])=>`<div class="q ${st}"><span class="n">${n}</span><div class="h">${h}<span class="tag t-${st}">${lab[st]}</span></div><div class="a">${a}</div></div>`).join("")}</div></div>`}).join("");
+}
+</script>
+</body>
+</html>

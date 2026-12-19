@@ -1,0 +1,16 @@
+# dependências e builds
+node_modules/
+dist/
+.astro/
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# segredos
+.env
+.env.*
+
+# config local do Claude
+.claude/settings.local.json

@@ -1,0 +1,78 @@
+---
+layout: ../../layouts/Docs.astro
+title: Barra lateral
+section: Componentes
+lead: "A navegação principal no computador e no tablet deitado. Uma lista em vidro com as seções do app, que recolhe pra só ícones."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import CompWire from "../../components/CompWire.astro";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage" style="gap:20px;align-items:flex-start">
+  <nav class="g side-demo" aria-label="Navegação de exemplo">
+    <ul class="list" style="margin:0;background:none;box-shadow:none">
+      <li class="lh">App</li>
+      <li><a class="li" href="#"><i data-ic="house"></i>Início</a></li>
+      <li><a class="li" href="#" aria-current="true"><i data-ic="folder-simple"></i>Projetos<span class="end">3</span></a></li>
+      <li><a class="li" href="#"><i data-ic="chart-line"></i>Relatórios</a></li>
+      <li class="sep" role="separator"></li>
+      <li><a class="li" href="#"><i data-ic="gear"></i>Ajustes</a></li>
+    </ul>
+  </nav>
+  <nav class="g side-demo mini" aria-label="Navegação recolhida">
+    <ul class="list" style="margin:0;background:none;box-shadow:none">
+      <li><a class="li" href="#" aria-label="Início" data-tip="Início"><i data-ic="house"></i></a></li>
+      <li><a class="li" href="#" aria-label="Projetos" aria-current="true" data-tip="Projetos"><i data-ic="folder-simple"></i></a></li>
+      <li><a class="li" href="#" aria-label="Relatórios" data-tip="Relatórios"><i data-ic="chart-line"></i></a></li>
+    </ul>
+  </nav>
+</div>
+</div>
+
+<style>{`.side-demo{width:230px;padding:6px;border-radius:var(--rb);align-self:stretch}.side-demo.mini{width:auto}.side-demo.mini .li{justify-content:center;padding:0;width:44px}`}</style>
+
+## Quando usar
+
+- Apps com 3 a 8 seções, a partir de 840 px de largura.
+- Abaixo de 840 px, vira a [barra de abas](/componentes/barra-abas/) ou um menu.
+
+## Anatomia e comportamento
+
+- Vidro regular, 240 px de largura; recolhida, 64 px só com ícones e dicas.
+- Itens da [lista](/componentes/lista/): a seção atual com fundo na cor principal e ícone preenchido.
+- Títulos de grupo e separadores organizam; os ajustes ficam no fim.
+- Recolher e abrir anima a largura com a mola suave.
+
+## Código
+
+<CodeTabs id="bl-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `NavigationSplitView {
+  List(Secao.allCases, selection: $secao) { MkRow($0.nome, icon: $0.icone) }
+    .listStyle(.mkSidebar)
+} detail: { ... }` },
+  { label: "Compose", lang: "kotlin", code: `MkNavigationRail(selected = secao, onSelect = { secao = it }, items = Secao.entries, expanded = largura >= 840.dp)` },
+  { label: "Web Components", lang: "html", code: `<mk-sidebar>
+  <mk-row icon="house" href="/">Início</mk-row>
+  <mk-row icon="folder-simple" href="/projetos" current>Projetos</mk-row>
+</mk-sidebar>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `collapsed` | booleano | `false` | Só ícones |
+| `items` | lista | — | As seções |
+
+## Acessibilidade
+
+- É um `nav` com nome; a seção atual tem `aria-current`.
+- Recolhida, cada ícone mantém o nome pro leitor de tela.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Até 8 seções | Barra lateral e barra de abas ao mesmo tempo |
+
+<CompWire />

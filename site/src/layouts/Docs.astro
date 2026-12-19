@@ -1,0 +1,39 @@
+---
+// Páginas de documentação: topo sobre o fundo vivo, barra lateral e "anterior / próxima".
+import Base from "./Base.astro";
+import { NAV, READY } from "../data/nav.js";
+const fm = Astro.props.frontmatter ?? Astro.props;
+const { title, lead, section } = fm;
+const here = Astro.url.pathname;
+const i = READY.findIndex((p) => p.href === here);
+const prev = i > 0 ? READY[i - 1] : null;
+const next = i >= 0 && i < READY.length - 1 ? READY[i + 1] : null;
+---
+<Base title={title} description={lead} section={section}>
+  <header class="pagehead wall" data-bubbles="10">
+    <div class="wrap">
+      <div class="onwall">
+        <span class="crumb">{section}</span>
+        <h1>{title}</h1>
+        {lead && <p>{lead}</p>}
+      </div>
+    </div>
+  </header>
+  <div class="wrap docs">
+    <nav class="side" aria-label="Seções">
+      {NAV.map((s) => (
+        <>
+          <h4><i data-ic={s.ic}></i>{s.t}</h4>
+          {s.items.map((p) => <a href={p.href} class={p.pronto ? undefined : "soon"} aria-current={p.href === here ? "page" : undefined}>{p.t}{!p.pronto && <small>em breve</small>}</a>)}
+        </>
+      ))}
+    </nav>
+    <article>
+      <div class="prose"><slot /></div>
+      <nav class="pn" aria-label="Anterior e próxima">
+        {prev && <a href={prev.href}><small>Anterior</small>{prev.t}</a>}
+        {next && <a class="next" href={next.href}><small>Próxima</small>{next.t}</a>}
+      </nav>
+    </article>
+  </div>
+</Base>

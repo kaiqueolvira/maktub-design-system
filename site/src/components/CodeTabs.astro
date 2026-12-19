@@ -1,0 +1,21 @@
+---
+// Abas de código: uma por linguagem. A escolha vale pro site inteiro (fica salva no navegador).
+import { Code } from "astro:components";
+interface Item { lang: string; label: string; code: string }
+interface Props { items: Item[]; id?: string }
+const { items } = Astro.props;
+const id = Astro.props.id ?? "t" + Math.random().toString(36).slice(2, 8);
+---
+<div class="tabs">
+  <div role="tablist" aria-label="Linguagem">
+    {items.map((it, i) => (
+      <button role="tab" id={`${id}-b${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-lang={it.label}>{it.label}</button>
+    ))}
+    <button class="btn gh p copy" type="button"><i data-ic="copy"></i><span>Copiar</span></button>
+  </div>
+  {items.map((it, i) => (
+    <div role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-b${i}`} hidden={i !== 0}>
+      <Code code={it.code.trim()} lang={it.lang as any} themes={{ light: "catppuccin-latte", dark: "catppuccin-mocha" }} defaultColor={false} />
+    </div>
+  ))}
+</div>

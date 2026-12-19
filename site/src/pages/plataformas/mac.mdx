@@ -1,0 +1,65 @@
+---
+layout: ../../layouts/Docs.astro
+title: Mac
+section: Plataformas
+lead: O mesmo pacote Swift do iPhone, com o jeito do Mac. Janelas, barra de menus, atalhos e a cor de destaque do sistema.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+## Instalar
+
+<CodeTabs id="mac-install" items={[
+  { label: "Swift Package", lang: "swift", code: `// Package.swift
+.package(url: "https://github.com/maktub/maktub-swift", from: "0.1.0")` },
+]} />
+
+Funciona a partir do macOS 14.
+
+## O que muda no comportamento
+
+| Assunto | No Mac |
+|---|---|
+| Navegação | Barra lateral (`NavigationSplitView`) e barra de ferramentas da janela |
+| Menus | Barra de menus do sistema; cada comando do Prompt também está num menu |
+| Prompt | ⌘K abre em qualquer janela |
+| Ponteiro | Botões sobem um pouco com o mouse em cima; cards ganham borda na cor principal |
+| Tamanho | Controles com 28 a 32 pt de altura, área de clique mínima de 24 pt |
+| Teclado | Tab anda por todos os controles; Esc fecha diálogos e o Prompt |
+
+## Vidro e Liquid Glass
+
+- Vidro Terminal do Maktub nas barras, menus próprios, diálogos e toasts.
+- Liquid Glass nativo só onde o sistema obriga: barra de título, barra de ferramentas padrão e controles do sistema.
+- **Reduzir transparência** (`NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency`): vidro sólido e fundo parado.
+- **Aumentar contraste**: borda cheia, sem CRT e sem granulado.
+
+## Cor do sistema
+
+A cor de destaque escolhida em Ajustes do Sistema vira a cor principal e a cor do fundo padrão.
+
+- Vem de `NSColor.controlAccentColor`.
+- Muda sozinha: o Maktub escuta `NSSystemColorsDidChangeNotification`.
+- É ajustada pra passar de 4,5:1: clareia no Mocha e escurece no Latte, e o texto em cima dela também passa.
+- Com a cor "Multicolorida", o Mac devolve azul. O Maktub aceita esse azul como a escolha da pessoa.
+
+## Fundo vivo e bateria
+
+- Lava e bolhas em Metal; pausam com a janela minimizada, escondida ou totalmente coberta.
+- **Modo Pouca Energia** (`ProcessInfo.processInfo.isLowPowerModeEnabled`): o fundo vira o LCD.
+- **Reduzir movimento**: o fundo fica parado no lugar.
+
+## No código
+
+<CodeTabs id="mac-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `import AppKit
+import Maktub
+
+// a cor do sistema (o Maktub já faz isso sozinho)
+var cor = NSColor.controlAccentColor
+NotificationCenter.default.addObserver(
+    forName: NSColor.systemColorsDidChangeNotification, object: nil, queue: .main
+) { _ in cor = NSColor.controlAccentColor }
+
+WindowGroup { ContentView().maktub() }
+    .commands { MkPromptCommands() }   // ⌘K na barra de menus` },
+]} />

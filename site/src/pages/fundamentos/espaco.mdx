@@ -1,0 +1,51 @@
+---
+layout: ../../layouts/Docs.astro
+title: Espaço e grade
+section: Fundamentos
+lead: Tudo anda de 4 em 4 px. Treze espaçamentos e quatro quebras de tela cobrem do relógio ao monitor grande.
+---
+import THEME from "../../generated/theme.json";
+
+## A escala
+
+<div class="spscale">
+  {[2,4,8,12,16,20,24,32,40,48,64,80].map((n) => (
+    <div><code>space.{n}</code><span style={`width:${n * 3}px`}></span><small>{n} px</small></div>
+  ))}
+</div>
+
+<style>{`
+.spscale{border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);padding:8px 16px}
+.spscale>div{display:grid;grid-template-columns:90px minmax(0,1fr) 56px;gap:12px;align-items:center;padding:6px 0}
+.spscale span{display:block;height:14px;border-radius:3px;background:color-mix(in srgb,var(--accent) 55%,transparent);max-width:100%}
+.spscale small{font:12px var(--mono);color:var(--mute);text-align:right}
+`}</style>
+
+## Como usar
+
+| Espaço | Onde |
+|---|---|
+| 2 e 4 | Entre ícone e texto, dentro de etiquetas |
+| 8 | Entre botões lado a lado, entre itens de lista |
+| 12 e 16 | Dentro de cards e campos, entre um rótulo e seu campo |
+| 20 e 24 | Entre grupos dentro de um painel |
+| 32 a 48 | Entre seções de uma tela |
+| 64 e 80 | Respiro de página, topo e rodapé |
+
+- O espaço interno nunca é menor que o espaço entre o componente e o vizinho: isso faz o olho agrupar certo.
+- Sem valores fora da escala. Se 12 é pouco e 16 é muito, escolhe um e ajusta o resto.
+
+## Quebras de tela
+
+| Nome | A partir de | O que é | Layout |
+|---|---|---|---|
+| Compacto | 0 | Celular | Uma coluna, navegação embaixo |
+| Médio | 600 px | Celular grande, tablet em pé | Duas colunas, barra lateral recolhida |
+| Expandido | 840 px | Tablet deitado, janela média | Barra lateral aberta |
+| Grande | 1200 px | Computador | Conteúdo com largura máxima, até três colunas |
+
+As quebras são as mesmas do Material 3 e das size classes da Apple, então o layout bate com o que cada sistema já espera.
+
+## Área de toque
+
+No toque, todo controle tem pelo menos **48 × 48 px** (44 no iPhone e iPad). Quando o desenho é menor, a área cresce de forma invisível, sem mudar o visual.

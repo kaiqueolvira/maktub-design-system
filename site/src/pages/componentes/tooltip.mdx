@@ -1,0 +1,56 @@
+---
+layout: ../../layouts/Docs.astro
+title: Tooltip
+section: Componentes
+lead: "Uma dica curta que aparece com o mouse em cima ou com o foco do teclado. Diz o nome de algo, nunca uma instrução importante."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import CompWire from "../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="gap:14px;padding-top:56px">
+  <button class="btn sec ico" aria-label="Copiar" data-tip="Copiar"><i data-ic="copy"></i></button>
+  <button class="btn sec ico" aria-label="Compartilhar" data-tip="Compartilhar"><i data-ic="share-network"></i></button>
+  <button class="btn sec" data-tip="Ctrl S">Salvar</button>
+  <span class="tag sq" tabindex="0" data-tip="Publicada em 19 de dezembro">v0.2.0</span>
+</div>
+</div>
+
+## Quando usar
+
+- Nome de um botão de ícone.
+- Atalho de teclado de uma ação.
+- Detalhe extra que não faz falta (data completa, caminho inteiro).
+- Se a informação é necessária, ela fica na tela, não numa dica.
+
+## Anatomia e comportamento
+
+- Fundo na cor do texto e letra na cor do fundo: sempre o maior contraste da paleta.
+- 12 px, peso 500, uma linha só, 8 px acima do alvo.
+- Aparece depois de 0,4 s no mouse e na hora com o teclado; sobe 4 px com a mola suave.
+- No toque não existe: o nome tem que estar no botão ou num rótulo.
+
+## Código
+
+<CodeTabs id="tt-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkIconButton(.copy, label: "Copiar") { copiar() }
+  .help("Copiar")   // vira tooltip no Mac e no iPad com ponteiro` },
+  { label: "Compose", lang: "kotlin", code: `MkTooltip("Copiar") { MkIconButton(Ph.Copy, label = "Copiar", onClick = ::copiar) }` },
+  { label: "Web Components", lang: "html", code: `<mk-button icon="copy" label="Copiar" tooltip></mk-button>
+<mk-tooltip for="salvar">Ctrl S</mk-tooltip>` },
+  { label: "CSS", lang: "html", code: `<button class="btn sec ico" aria-label="Copiar" data-tip="Copiar">...</button>` }
+]} />
+
+## Acessibilidade
+
+- O alvo tem seu próprio nome; a dica não substitui o `aria-label`.
+- Esc esconde a dica sem tirar o foco.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Uma ou poucas palavras | Parágrafo dentro de tooltip |
+| Repetir o nome do ícone | Esconder informação que só existe ali |
+
+<CompWire />

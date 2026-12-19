@@ -1,0 +1,17 @@
+---
+layout: ../../layouts/Docs.astro
+title: Escolhedor de tema
+section: Ferramentas
+lead: Monta o tema e vê na hora numa tela de app de verdade. O que você escolhe aqui vale pro site inteiro, e dá pra mandar o link pra alguém.
+---
+import ThemeChooser from "../../components/ThemeChooser.astro";
+
+<ThemeChooser />
+
+## Como funciona
+
+- O **padrão** é o Automático (Mocha no escuro, Latte no claro), com a cor do sistema ou o Sky, e a lava no fundo.
+- A **cor principal** é ajustada sozinha pra passar de 4,5:1: os tons do Catppuccin usam a versão Latte no tema claro, e a cor do sistema clareia ou escurece até ficar legível.
+- Os quatro testes embaixo da prévia mostram o contraste do tema escolhido. Vermelho quer dizer que aquela combinação não serve pra texto.
+- **Copiar link** guarda o tema no endereço (`#p=mocha&a=sky&w=lava`). Quem abrir vê o mesmo tema.
+- O tema fica salvo neste navegador. "Voltar pro padrão", no painel de tema da barra de cima, desfaz tudo.

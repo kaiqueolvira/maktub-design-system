@@ -1,0 +1,69 @@
+---
+layout: ../../layouts/Docs.astro
+title: Card
+section: Componentes
+lead: "Agrupa uma coisa só: um projeto, um arquivo, uma pessoa. Fica numa superfície sólida e sobe um pouco quando dá pra clicar."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+<div class="preview"><div class="stage" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:stretch">
+  <a class="card" href="#"><div class="ic" style="background:linear-gradient(rgba(255,255,255,.3),transparent 55%),var(--accent);color:var(--on-accent)"><i data-ic="wallet"></i></div><h3>App Financeiro</h3><div class="chips"><span class="chip">iOS</span><span class="chip">Android</span></div><div class="pbar"><b style="width:72%"></b></div><div class="meta"><span>72% pronto</span><span>há 2 h</span></div></a>
+  <a class="card" href="#"><div class="ic" style="background:linear-gradient(rgba(255,255,255,.3),transparent 55%),var(--acc2);color:#1A1625"><i data-ic="globe"></i></div><h3>Site Maktub</h3><div class="chips"><span class="chip">Web</span></div><div class="pbar"><b style="width:45%"></b></div><div class="meta"><span>45% pronto</span><span>ontem</span></div></a>
+  <div class="card"><h3>Card parado</h3><p>Sem link, não sobe no mouse. Serve pra mostrar informação.</p></div>
+</div></div>
+
+## Quando usar
+
+- Itens de uma coleção que a pessoa vai comparar ou escolher.
+- Um resumo que leva pra uma página com mais detalhes.
+- Pra uma lista longa de coisas parecidas, uma lista é mais leve.
+
+## Anatomia
+
+1. **Ícone** opcional, 40 px, canto de 6 px, com o gel leve.
+2. **Título** em 18 px, peso 500.
+3. **Conteúdo:** etiquetas, texto, progresso.
+4. **Rodapé** com metadados em 13 px.
+
+- Fundo: superfície 2, sólido. Canto de 8 px. Espaço interno de 16 px e 10 px entre as partes.
+- **Clicável:** o card inteiro é o link. Sobe 2 px e ganha borda e sombra na cor principal.
+
+## Código
+
+<CodeTabs id="card-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkCard(action: { abrir(projeto) }) {
+  MkCardIcon(.wallet)
+  Text(projeto.nome).font(.maktub(.headline))
+  MkProgress(value: 0.72)
+}` },
+  { label: "Compose", lang: "kotlin", code: `MkCard(onClick = { abrir(projeto) }) {
+    MkCardIcon(Ph.Wallet)
+    Text(projeto.nome, style = MkType.headline)
+    MkProgress(0.72f)
+}` },
+  { label: "Web Components", lang: "html", code: `<mk-card href="/projetos/financeiro" icon="wallet">
+  <h3 slot="title">App Financeiro</h3>
+  <mk-progress value="72"></mk-progress>
+</mk-card>` },
+  { label: "React", lang: "tsx", code: `<Card href="/projetos/financeiro" icon="wallet" title="App Financeiro">
+  <Progress value={72} />
+</Card>` },
+  { label: "CSS", lang: "html", code: `<a class="card" href="/projetos/financeiro">
+  <h3>App Financeiro</h3>
+  <div class="pbar"><b style="width:72%"></b></div>
+</a>` },
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `href` ou `onClick` | link ou função | — | Deixa o card clicável |
+| `icon` | nome do Phosphor | — | Ícone no topo |
+| `title` | texto | — | Título |
+
+## Acessibilidade
+
+- Card clicável tem um link só (o card inteiro). Nada de botões dentro de um card que já é link.
+- O nome do link é o título do card.
+- Não use card só pra enfeitar texto corrido.

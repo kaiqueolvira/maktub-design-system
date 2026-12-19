@@ -1,0 +1,91 @@
+---
+layout: ../../layouts/Docs.astro
+title: Fundo vivo
+section: Fundamentos
+lead: O movimento do Maktub mora atrás da interface. A lava é o padrão, as bolhas e o LCD são opção, e o fundo reage ao que acontece no app.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import WallSeg from "../../components/WallSeg.astro";
+
+<div class="preview wall fv" data-bubbles="12">
+  <div class="stage" style="min-height:300px;flex-direction:column">
+    <div class="g fino fv-card"><b>Interface calma na frente</b><span>O vidro jateado cobre o fundo e o texto continua legível.</span></div>
+  </div>
+  <div class="bar">
+    <WallSeg id="fvWall" />
+    <button class="btn sec p" data-ev="ok">Deu certo</button>
+    <button class="btn sec p" data-ev="err">Deu errado</button>
+    <button class="btn sec p" data-ev="warn">Atenção</button>
+  </div>
+</div>
+
+<style>{`
+.fv-card{display:grid;gap:4px;padding:16px 20px;border-radius:var(--rb);max-width:360px;text-align:center}
+.fv-card span{font-size:14px;color:var(--mute)}
+`}</style>
+
+O fundo que você escolhe aqui vale pro site inteiro, igual ao painel de tema.
+
+## Os três fundos
+
+| Fundo | O que é | Quando |
+|---|---|---|
+| **Lava** | Metaballs em WebGL com até 3 cores vizinhas e vibrantes, atrás de vidro jateado | O padrão |
+| **Bolhas** | Bolhas de sabão subindo na água, com raios de sol que balançam e luz tremendo na superfície | Opção |
+| **LCD** | Só linhas de CRT sobre um degradê da cor do fundo, sem desenho e sem animação | Opção e modo economia |
+
+- A lava e as bolhas usam a **cor do fundo**, que segue a cor principal até a pessoa escolher outra.
+- O fundo fica atrás de tudo. Só aparece de verdade em telas de entrada, telas vazias e atrás de barras e diálogos de vidro.
+
+## Eventos
+
+| Evento | Cor | Exemplo |
+|---|---|---|
+| Deu certo | O verde da paleta | Salvou, enviou, publicou |
+| Deu errado | O vermelho da paleta | Falhou, sem conexão |
+| Atenção | O amarelo da paleta | Bateria baixa, falta pouco espaço |
+
+- A cor entra com um brilho, dura cerca de **2,4 s** e volta sozinha.
+- Nas bolhas, quem muda de cor são os raios de sol.
+- O evento nunca é o único aviso: vem sempre com um [toast](/componentes/toast/) ou uma mensagem na tela.
+
+## Modo economia
+
+- Com a bateria em **20% ou menos e fora da tomada**, o fundo vira o LCD, que não anima. Volta quando carrega.
+- Nos apps, também entra com o modo economia do sistema: Low Power no iPhone, iPad e Mac, Economia de bateria no Android e Economizador de energia no Windows.
+- Com **Reduzir movimento**, a lava e as bolhas ficam paradas. Com **Reduzir transparência**, o vidro vira sólido e o fundo some atrás dele.
+
+## Custo
+
+| Fundo | GPU | Por quê |
+|---|---|---|
+| Lava | Baixa | Desenhada em baixa resolução e esticada; o vidro jateado esconde o serrilhado |
+| Bolhas | Média | Raios em shader e até 12 bolhas em CSS |
+| LCD | Quase zero | Só degradê e linhas, desenhados uma vez |
+
+O fundo para sozinho quando a janela ou a aba não está visível.
+
+## No código
+
+<CodeTabs id="wall-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `ZStack {
+  MkWall()          // lava; vira LCD no Low Power e para com Reduzir movimento
+  ConteudoView()
+}
+mk.event(.success)  // o fundo fica verde por 2,4 s` },
+  { label: "Compose", lang: "kotlin", code: `Box {
+    MkWall(style = MkWallStyle.Lava)
+    Conteudo()
+}
+Mk.event(MkEvent.Success)` },
+  { label: "Rust", lang: "rust", code: `MkWall { style: lava; }   // Slint
+mk::event(Event::Success);` },
+  { label: "Web Components", lang: "html", code: `<mk-wall style-name="bolhas" bubbles="12"></mk-wall>
+<script type="module">
+  import { event } from "@maktub/web";
+  event("ok");   // "ok", "err" ou "warn"
+</script>` },
+  { label: "CSS", lang: "html", code: `<div class="wall" data-bubbles="12">...</div>
+<!-- o fundo escolhido sai da classe w-lava, w-bolhas ou w-crt no <html> -->` },
+]} />
+

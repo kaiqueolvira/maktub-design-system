@@ -1,0 +1,82 @@
+---
+layout: ../../layouts/Docs.astro
+title: Android
+section: Plataformas
+lead: Jetpack Compose por baixo. O voltar, os gestos e o Material You são do Android; o vidro, a lava e as cores são do Maktub.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+## Instalar
+
+<CodeTabs id="and-install" items={[
+  { label: "Gradle", lang: "kotlin", code: `// build.gradle.kts
+dependencies {
+    implementation("dev.maktub:ui-compose:0.1.0")
+}` },
+]} />
+
+Funciona a partir do Android 8 (API 26). Algumas partes melhoram no Android 12 ou mais novo.
+
+## O que muda no comportamento
+
+| Assunto | No Android |
+|---|---|
+| Voltar | Gesto e botão de voltar do sistema (`BackHandler`), com a prévia do voltar preditivo |
+| Navegação | Barra de abas embaixo no celular; trilho de navegação no tablet e em telas dobráveis abertas |
+| Menus | `DropdownMenu` com o vidro do Maktub |
+| Prompt | Ctrl K com teclado físico; sem teclado, pelo botão de busca, em tela cheia |
+| Toque mínimo | **48 × 48 dp** |
+| Vibração | `HapticFeedbackConstants` leves no switch, no sucesso e no erro |
+
+## Componentes nativos por baixo
+
+Os componentes são do Compose com o visual do Maktub, então TalkBack, foco e tamanho de fonte funcionam direto.
+
+| Maktub | Compose |
+|---|---|
+| Botão | `MkButton`, feito em cima de `Button` |
+| Switch | `MkSwitch`, em cima de `Switch` |
+| Campo de texto | `MkTextField`, em cima de `TextField` |
+| Lista | `LazyColumn` com `MkRow` |
+
+## Vidro
+
+- No **Android 12 ou mais novo**, o blur do vidro usa `RenderEffect`.
+- **Antes do 12**, não tem blur: o vidro vira uma superfície sólida a 94%, com a borda e as linhas de CRT.
+- Com **Remover animações** ligado, ou **Texto em alto contraste**, o vidro vira sólido e o fundo para.
+
+## Cor do sistema
+
+No **Android 12 ou mais novo**, a cor do Material You vira a cor principal e a cor do fundo padrão.
+
+- Vem de `dynamicDarkColorScheme(context).primary` no tema escuro e `dynamicLightColorScheme(context).primary` no claro.
+- Muda sozinha quando a pessoa troca o papel de parede ou a cor.
+- É ajustada pra passar de 4,5:1 contra o fundo e as superfícies.
+- **Android 11 ou mais velho:** Sky.
+
+## Fundo vivo e bateria
+
+- A lava e as bolhas rodam com shaders (`RuntimeShader` no Android 13 ou mais novo; antes disso, uma versão mais simples).
+- Pausa quando o app vai pro fundo (ciclo de vida `ON_STOP`).
+- **Economia de bateria** (`PowerManager.isPowerSaveMode`): o fundo vira o LCD, que não anima.
+
+## No código
+
+<CodeTabs id="and-code" items={[
+  { label: "Compose", lang: "kotlin", code: `@Composable
+fun App() {
+    val ctx = LocalContext.current
+    val escuro = isSystemInDarkTheme()
+    // cor do sistema no Android 12+; antes disso, null = Sky
+    val sistema = if (Build.VERSION.SDK_INT >= 31)
+        (if (escuro) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)).primary
+    else null
+
+    val power = ctx.getSystemService(PowerManager::class.java)
+    MaktubTheme(systemAccent = sistema, saver = power.isPowerSaveMode) {
+        MkWall { Telas() }
+    }
+}` },
+]} />
+
+Pra acompanhar a economia de bateria mudando com o app aberto, escute `PowerManager.ACTION_POWER_SAVE_MODE_CHANGED`. O `MaktubTheme` já faz isso.

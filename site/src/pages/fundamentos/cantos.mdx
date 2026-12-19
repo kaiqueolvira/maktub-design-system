@@ -1,0 +1,51 @@
+---
+layout: ../../layouts/Docs.astro
+title: Cantos
+section: Fundamentos
+lead: Cantos suaves. Três raios e uma regra pra quando um canto fica dentro do outro.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+## Os três raios
+
+<div class="corners">
+  <div><span style="border-radius:var(--rs)"></span><b>6 px</b><small>Detalhes: etiquetas quadradas, kbd, ícone de card, botão pequeno</small></div>
+  <div><span style="border-radius:var(--r)"></span><b>8 px</b><small>O padrão: botões, cards, campos, toasts</small></div>
+  <div><span style="border-radius:var(--rb)"></span><b>12 px</b><small>Janelas, painéis, diálogos, a barra superior</small></div>
+  <div><span style="border-radius:999px;height:40px;margin-block:30px"></span><b>Pílula</b><small>Só em etiquetas e no switch</small></div>
+</div>
+
+<style>{`
+.corners{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.corners>div{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line)}
+.corners span{display:block;height:100px;margin-bottom:10px;background:color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.corners small{color:var(--mute);font-size:13px;line-height:1.4}
+.nest{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.nest .o{padding:12px;border-radius:20px;background:color-mix(in srgb,var(--accent) 18%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.nest .i{width:140px;height:80px;background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-size:13px;color:var(--mute)}
+`}</style>
+
+## Canto dentro de canto
+
+> raio de dentro = raio de fora − margem
+
+Quando um elemento arredondado fica dentro de outro, o de dentro usa um raio menor. Senão a curva fica grossa nos cantos e fina nas laterais.
+
+<div class="nest">
+  <div class="o"><div class="i" style="border-radius:8px">20 − 12 = 8 ✓</div></div>
+  <div class="o"><div class="i" style="border-radius:20px">20 dentro de 20 ✗</div></div>
+</div>
+
+## Squircle
+
+O canto contínuo (squircle) ainda está **em aberto**. Onde a plataforma tem de graça (`.continuous` no SwiftUI), dá pra usar sem mudar o raio.
+
+## No código
+
+<CodeTabs id="rad-code" items={[
+  { label: "CSS", lang: "css", code: `.botao { border-radius: var(--r); }    /* 8 */
+.painel { border-radius: var(--rb); }  /* 12 */
+.etiqueta { border-radius: var(--rs); } /* 6 */` },
+  { label: "SwiftUI", lang: "swift", code: `RoundedRectangle(cornerRadius: Mk.radius.m, style: .continuous)` },
+  { label: "Compose", lang: "kotlin", code: `Modifier.clip(RoundedCornerShape(Mk.radius.m))` },
+]} />

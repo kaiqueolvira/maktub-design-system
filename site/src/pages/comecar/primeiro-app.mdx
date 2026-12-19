@@ -1,0 +1,152 @@
+---
+layout: ../../layouts/Docs.astro
+title: Primeiro app
+section: Começar
+lead: Uma tela com fundo vivo, barra de vidro, uma lista e um botão. Quatro passos, na sua linguagem.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+## O que vai sair
+
+<div class="preview wall" data-bubbles="8"><div class="stage" style="min-height:340px">
+  <div class="pa g">
+    <div class="pa-bar"><b>Tarefas</b><button class="btn pri p"><i data-ic="plus"></i>Nova</button></div>
+    <ul class="list pa-list">
+      <li><label class="li"><input type="checkbox" class="ck" checked />Escolher o tema</label></li>
+      <li><label class="li"><input type="checkbox" class="ck" />Montar a primeira tela</label></li>
+      <li><label class="li"><input type="checkbox" class="ck" />Publicar</label></li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<style>{`
+.pa{width:min(380px,100%);border-radius:var(--rb);overflow:hidden}
+.pa-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.pa-list{margin:0;border-radius:0;box-shadow:none}
+`}</style>
+
+## 1. Instalar
+
+Se ainda não instalou, veja [Instalar](/comecar/). Escolhe a aba da sua plataforma: ela fica lembrada em todos os passos.
+
+## 2. Ligar o tema
+
+Um só ponto liga tudo: Mocha ou Latte seguindo o sistema, a cor do sistema ou o Sky, a fonte e os ícones.
+
+<CodeTabs id="pa-1" items={[
+  { label: "SwiftUI", lang: "swift", code: `import SwiftUI
+import Maktub
+
+@main
+struct TarefasApp: App {
+  var body: some Scene {
+    WindowGroup { ContentView().maktub() }   // tema, cor, fonte e ícones
+  }
+}` },
+  { label: "Compose", lang: "kotlin", code: `class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent { MaktubTheme { Tarefas() } }   // Material You vira a cor principal
+    }
+}` },
+  { label: "Rust", lang: "rust", code: `// main.rs (Slint)
+slint::include_modules!();
+fn main() -> Result<(), slint::PlatformError> {
+    let app = Tarefas::new()?;
+    maktub::follow_system(&app);   // tema e cor de destaque do Windows
+    app.run()
+}` },
+  { label: "Web Components", lang: "html", code: `<link rel="stylesheet" href="/tokens/maktub.css">
+<script type="module" src="https://esm.sh/@maktub/web"></script>
+<!-- o tema segue o sistema sozinho; nada mais a fazer -->` },
+  { label: "React", lang: "tsx", code: `import { MaktubProvider } from "@maktub/react";
+createRoot(app).render(<MaktubProvider><Tarefas /></MaktubProvider>);` },
+]} />
+
+## 3. Montar a tela
+
+Fundo vivo atrás, vidro no que flutua (a barra) e sólido no conteúdo (a lista).
+
+<CodeTabs id="pa-2" items={[
+  { label: "SwiftUI", lang: "swift", code: `struct ContentView: View {
+  @State var tarefas = Tarefa.exemplos
+  var body: some View {
+    ZStack {
+      MkWall()
+      VStack(spacing: 0) {
+        MkBar(title: "Tarefas") {
+          MkButton("Nova", icon: .plus, style: .primary) { nova() }
+        }
+        List($tarefas) { $t in Toggle(t.nome, isOn: $t.feita).toggleStyle(.mkCheckbox) }
+          .listStyle(.maktub)
+      }
+      .mkGlass(.regular)
+    }
+  }
+}` },
+  { label: "Compose", lang: "kotlin", code: `@Composable
+fun Tarefas(vm: TarefasVM = viewModel()) {
+    Box {
+        MkWall()
+        Column(Modifier.mkGlass(MkGlass.Regular)) {
+            MkBar("Tarefas") { MkButton("Nova", icon = Ph.Plus, style = MkButtonStyle.Primary, onClick = vm::nova) }
+            MkList { vm.tarefas.forEach { t -> MkCheckbox(t.feita, { vm.marcar(t) }, label = t.nome) } }
+        }
+    }
+}` },
+  { label: "Rust", lang: "rust", code: `// tarefas.slint
+import { MkWall, MkBar, MkButton, MkList, MkCheckbox } from "@maktub/slint.slint";
+export component Tarefas inherits Window {
+    MkWall {}
+    VerticalLayout {
+        MkBar { title: "Tarefas"; MkButton { text: "Nova"; icon: "plus"; kind: primary; } }
+        MkList { for t in tarefas: MkCheckbox { text: t.nome; checked: t.feita; } }
+    }
+}` },
+  { label: "Web Components", lang: "html", code: `<mk-wall></mk-wall>
+<section class="g">
+  <mk-bar title="Tarefas"><mk-button kind="primary" icon="plus">Nova</mk-button></mk-bar>
+  <mk-list>
+    <mk-checkbox checked>Escolher o tema</mk-checkbox>
+    <mk-checkbox>Montar a primeira tela</mk-checkbox>
+  </mk-list>
+</section>` },
+  { label: "React", lang: "tsx", code: `export function Tarefas() {
+  const [tarefas, setTarefas] = useState(EXEMPLOS);
+  return (
+    <>
+      <Wall />
+      <Glass>
+        <Bar title="Tarefas"><Button kind="primary" icon="plus" onClick={nova}>Nova</Button></Bar>
+        <List>{tarefas.map((t) => <Checkbox key={t.id} checked={t.feita} onChange={() => marcar(t)}>{t.nome}</Checkbox>)}</List>
+      </Glass>
+    </>
+  );
+}` },
+]} />
+
+## 4. Reagir
+
+Quando a tarefa é criada, um toast avisa e o fundo fica verde por um instante.
+
+<div class="demo-row"><button class="btn pri" data-ev="ok"><i data-ic="plus"></i>Criar tarefa</button><span class="mute">Clica e olha o fundo do topo.</span></div>
+
+<CodeTabs id="pa-3" items={[
+  { label: "SwiftUI", lang: "swift", code: `func nova() {
+  tarefas.append(.init(nome: "Nova tarefa"))
+  mk.toast(.success, "Tarefa criada")   // e o fundo fica verde
+}` },
+  { label: "Compose", lang: "kotlin", code: `fun nova() { tarefas += Tarefa("Nova tarefa"); mk.toast(MkEvent.Success, "Tarefa criada") }` },
+  { label: "Rust", lang: "rust", code: `app.on_nova(|| { /* ... */ mk::toast(Event::Success, "Tarefa criada"); });` },
+  { label: "Web Components", lang: "js", code: `import { toast } from "@maktub/web";
+document.querySelector("mk-button").addEventListener("click", () => toast("ok", "Tarefa criada"));` },
+  { label: "React", lang: "tsx", code: `const toast = useToast();
+const nova = () => { setTarefas((t) => [...t, criar()]); toast.success("Tarefa criada"); };` },
+]} />
+
+## Daqui pra frente
+
+- [Componentes](/componentes/botao/): todas as peças, uma página cada.
+- [Padrões](/padroes/formulario/): receitas de formulário, telas vazias, confirmação e navegação.
+- [Plataformas](/plataformas/ios/): o que muda em cada sistema.

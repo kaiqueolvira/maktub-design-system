@@ -1,0 +1,69 @@
+---
+layout: ../../layouts/Docs.astro
+title: Botão de ícone
+section: Componentes
+lead: "Um botão só com ícone, pra ações que todo mundo reconhece. Sempre com nome pro leitor de tela e uma dica no mouse."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import CompWire from "../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="gap:12px;padding-top:56px">
+  <button class="btn sec ico" aria-label="Copiar" data-tip="Copiar"><i data-ic="copy"></i></button>
+  <button class="btn gh ico" aria-label="Favoritar" data-tip="Favoritar"><i data-ic="heart"></i></button>
+  <button class="btn pri ico" aria-label="Adicionar" data-tip="Adicionar"><i data-ic="plus"></i></button>
+  <button class="btn dng ico" aria-label="Apagar" data-tip="Apagar"><i data-ic="trash"></i></button>
+  <button class="btn sec ico p" aria-label="Fechar" data-tip="Fechar"><i data-ic="x"></i></button>
+  <button class="btn gh ico" aria-label="Favorito" aria-pressed="true" data-tip="Tirar dos favoritos"><i data-ic="star"></i></button>
+</div>
+</div>
+
+## Quando usar
+
+- Ações conhecidas: copiar, fechar, apagar, favoritar, mais opções.
+- Barras de ferramentas, onde o espaço é curto.
+- Se o ícone não é óbvio, use um botão com texto.
+
+## Anatomia e comportamento
+
+- Mesmas variações do botão: secundário, fantasma, primário, perigo e vidro.
+- 36 px de lado, 30 no pequeno. No toque, a área cresce até 48 px sem mudar o desenho.
+- Ligado (`aria-pressed`): o ícone fica preenchido, como manda a regra dos ícones.
+- A dica aparece depois de 0,4 s com o mouse em cima, ou na hora com o foco do teclado.
+
+## Código
+
+<CodeTabs id="bi-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkIconButton(.copy, label: "Copiar") { copiar() }
+MkIconButton(.star, label: "Favorito", isOn: $favorito)` },
+  { label: "Compose", lang: "kotlin", code: `MkIconButton(Ph.Copy, label = "Copiar", onClick = ::copiar)
+MkIconToggle(Ph.Star, label = "Favorito", checked = favorito, onCheckedChange = { favorito = it })` },
+  { label: "Web Components", lang: "html", code: `<mk-button icon="copy" label="Copiar"></mk-button>
+<mk-button icon="star" label="Favorito" toggle pressed></mk-button>` },
+  { label: "React", lang: "tsx", code: `<IconButton icon="copy" label="Copiar" onClick={copiar} />` },
+  { label: "CSS", lang: "html", code: `<button class="btn sec ico" aria-label="Copiar" data-tip="Copiar"><i class="ph ph-copy"></i></button>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `icon` | nome do Phosphor | — | O ícone |
+| `label` | texto | — | Nome pro leitor de tela e texto da dica; obrigatório |
+| `variant` | `sec` · `gh` · `pri` · `dng` · `glass` | `sec` | Aparência |
+| `pressed` | booleano | — | Vira um botão de ligar e desligar |
+
+## Acessibilidade
+
+- Sem `label`, o botão não tem nome: é erro.
+- A dica repete o nome; não coloque informação que só existe nela.
+- Ligado e desligado são anunciados pelo `aria-pressed`.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Ícone que todo mundo conhece | Ícone inventado sem texto |
+| Dica curta, com verbo | Dica que explica a função inteira |
+
+<CompWire />

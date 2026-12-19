@@ -1,0 +1,78 @@
+---
+layout: ../../layouts/Docs.astro
+title: Som e vibração
+section: Fundamentos
+lead: Sons cristalinos e curtos, desligados por padrão, menos a notificação. A vibração é leve e só aparece onde ajuda a sentir que algo aconteceu.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import SoundWire from "../../components/SoundWire.astro";
+
+## Ouve cada um
+
+<div class="sounds">
+  <button class="snd" data-snd="ligar"><i data-ic="toggle-right"></i><b>Ligar</b><small>Switch ligado, checkbox marcado</small></button>
+  <button class="snd" data-snd="desligar"><i data-ic="toggle-left"></i><b>Desligar</b><small>Switch desligado, checkbox desmarcado</small></button>
+  <button class="snd" data-snd="sucesso" data-ev="ok"><i data-ic="check-circle"></i><b>Sucesso</b><small>Salvou, enviou, terminou</small></button>
+  <button class="snd" data-snd="erro" data-ev="err"><i data-ic="x-circle"></i><b>Erro</b><small>Não deu certo</small></button>
+  <button class="snd" data-snd="notificacao"><i data-ic="bell"></i><b>Notificação</b><small>Chegou algo novo; o único ligado por padrão</small></button>
+</div>
+
+<style>{`
+.sounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.snd{display:grid;gap:4px;justify-items:start;text-align:left;padding:16px;border:0;border-radius:var(--r);background:var(--solid2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);cursor:pointer;font:inherit;transition:transform var(--dur) var(--spring),box-shadow .2s}
+.snd:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent)}
+.snd:active{transform:scale(.97)}
+.snd i{font-size:26px;color:var(--accent)}
+.snd b{font-weight:500}
+.snd small{font-size:13px;color:var(--mute)}
+`}</style>
+
+Sucesso e erro também pintam o fundo, como os [eventos](/fundamentos/fundo-vivo/). No celular, cada botão vibra junto (onde o navegador deixa).
+
+## Quando toca
+
+| Momento | Som | Vibração | Padrão |
+|---|---|---|---|
+| Switch e checkbox | Ligar ou desligar | Leve (8 ms) | Desligado |
+| Sucesso | Sucesso | Duas batidas leves | Desligado |
+| Erro | Erro | Duas batidas mais firmes | Desligado |
+| Notificação | Notificação | Uma batida | **Ligado** |
+| Botões comuns, rolagem, digitação | Nada | Nada | — |
+
+## Regras
+
+- **Desligado por padrão.** A pessoa liga em Ajustes. A notificação é a exceção, porque é o som que avisa de algo que ela não estava olhando.
+- O som segue o volume e o modo silencioso do aparelho. Nada toca no silencioso.
+- Nada passa de 0,6 s, e nunca dois sons ao mesmo tempo.
+- O som nunca é o único aviso: todo som tem um retorno na tela.
+- Vibração só onde o sistema tem retorno tátil, e respeita a opção de desligar vibração do sistema.
+- O clique de teclado no Prompt é uma ideia em aberto.
+
+## Os sons
+
+Todos são feitos na hora, sem arquivo: duas ou três notas senoidais com ataque de 5 ms e queda exponencial.
+
+| Som | Notas |
+|---|---|
+| Ligar | Sol 6 e Ré 7 |
+| Desligar | Ré 6 e Lá 6 |
+| Sucesso | Mi 6, Lá 6 e Mi 7, subindo |
+| Erro | Sol 4 e Fá♯ 4, descendo, em onda triangular |
+| Notificação | Lá 6, Mi 7 e Lá 7 |
+
+## No código
+
+<CodeTabs id="snd-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Toggle("Som da interface", isOn: $som)
+  .sensoryFeedback(.selection, trigger: som)   // vibração leve
+mk.play(.sucesso)   // toca só se o som estiver ligado nos ajustes do app` },
+  { label: "Compose", lang: "kotlin", code: `val haptic = LocalHapticFeedback.current
+haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+Mk.play(MkSound.Sucesso)` },
+  { label: "Rust", lang: "rust", code: `mk::sound::play(Sound::Sucesso); // respeita o volume e o "não perturbe" do Windows` },
+  { label: "Web", lang: "js", code: `import { play } from "@maktub/web/sound";
+play("sucesso");          // som + vibração leve onde existe
+play("ligar", { haptic: false });` },
+]} />
+
+<SoundWire />

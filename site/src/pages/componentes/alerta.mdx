@@ -1,0 +1,72 @@
+---
+layout: ../../layouts/Docs.astro
+title: Alerta
+section: Componentes
+lead: "Uma mensagem que fica na tela até resolver: informação, sucesso, atenção ou erro, presa ao lugar do assunto."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import CompWire from "../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:10px;width:min(560px,100%)">
+    <div class="alert" role="status"><i data-ic="info"></i><div><b>Versão 0.2 disponível</b><p>Tem componentes novos e as Ferramentas.</p></div><button class="btn gh ico p" aria-label="Fechar aviso" onclick="this.closest('.alert').remove()"><i data-ic="x"></i></button></div>
+    <div class="alert ok" role="status"><i data-ic="check-circle"></i><div><b>Pagamento confirmado</b><p>O recibo foi pro seu e-mail.</p></div></div>
+    <div class="alert warn" role="status"><i data-ic="warning"></i><div><b>Seu teste acaba em 3 dias</b><p>Depois disso, os projetos ficam só pra leitura.</p><div class="acts"><button class="btn pri p">Assinar</button><button class="btn gh p">Lembrar depois</button></div></div></div>
+    <div class="alert err" role="alert"><i data-ic="x-circle"></i><div><b>Não deu pra sincronizar</b><p>Confere a conexão e tenta de novo.</p><div class="acts"><button class="btn sec p">Tentar de novo</button></div></div></div>
+  </div>
+</div>
+</div>
+
+## Quando usar
+
+- Algo que vale enquanto não for resolvido: plano vencendo, sincronização parada, erro num formulário.
+- Aviso que passa (salvou, copiou): use um [toast](/componentes/toast/).
+- Algo que exige decisão agora: use um [diálogo](/componentes/dialogo/).
+
+## Anatomia e comportamento
+
+- Superfície misturada com 12% da cor do estado, traço de 3 px à esquerda e ícone na cor cheia.
+- Título em 15 px peso 500 e texto em 14 px; até duas ações.
+- Pode ter X de fechar quando é só informação.
+- Fica no topo da área que ele explica, não no topo da página inteira.
+
+## Código
+
+<CodeTabs id="al-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkAlert(.warning, title: "Seu teste acaba em 3 dias", message: "Depois disso, os projetos ficam só pra leitura.") {
+  MkButton("Assinar", style: .primary) { assinar() }
+}` },
+  { label: "Compose", lang: "kotlin", code: `MkAlert(kind = MkAlertKind.Error, title = "Não deu pra sincronizar", message = "Confere a conexão e tenta de novo.") {
+    MkButton("Tentar de novo", onClick = ::sincronizar)
+}` },
+  { label: "Web Components", lang: "html", code: `<mk-alert kind="warn" title="Seu teste acaba em 3 dias">
+  Depois disso, os projetos ficam só pra leitura.
+  <mk-button slot="actions" kind="primary">Assinar</mk-button>
+</mk-alert>` },
+  { label: "CSS", lang: "html", code: `<div class="alert err" role="alert">
+  <i class="ph ph-x-circle"></i>
+  <div><b>Não deu pra sincronizar</b><p>Confere a conexão.</p></div>
+</div>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `kind` | `info` · `ok` · `warn` · `err` | `info` | Cor e ícone |
+| `title` | texto | — | Uma frase |
+| `dismissible` | booleano | `false` | Mostra o X |
+
+## Acessibilidade
+
+- Erro usa `role="alert"` (lido na hora); o resto, `role="status"`.
+- Ícone e título dizem o tipo; não só a cor.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Dizer o que fazer | "Ocorreu um erro." |
+
+<CompWire />

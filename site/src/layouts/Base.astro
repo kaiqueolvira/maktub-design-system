@@ -1,0 +1,62 @@
+---
+// Base de todas as páginas: cabeça, barra superior, painel de tema, Prompt (Ctrl K) e barra de status.
+import "@fontsource/ubuntu-sans/400.css";
+import "@fontsource/ubuntu-sans/500.css";
+import "@fontsource/ubuntu-sans/700.css";
+import "@fontsource/ubuntu-sans-mono/400.css";
+import "@fontsource/ubuntu-sans-mono/500.css";
+import "@phosphor-icons/web/regular";
+import "@phosphor-icons/web/thin";
+import "@phosphor-icons/web/light";
+import "@phosphor-icons/web/bold";
+import "@phosphor-icons/web/fill";
+import "../styles/tokens.css";
+import "../styles/maktub.css";
+import "../styles/site.css";
+import TopBar from "../components/TopBar.astro";
+import Prompt from "../components/Prompt.astro";
+import StatusBar from "../components/StatusBar.astro";
+
+interface Props { title: string; description?: string; section?: string }
+const { title, description = "Maktub: design system autoral pra iPhone, iPad, Mac, Android, Windows e web.", section } = Astro.props;
+const full = title === "Maktub" ? "Maktub: sóbrio na interface, vivo no fundo" : `${title} · Maktub`;
+---
+<!doctype html>
+<html lang="pt-BR" class="w-lava">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <!-- aplica o último tema antes de desenhar, pra não piscar -->
+  <script is:inline>
+    try {
+      const d = JSON.parse(localStorage.getItem("mk-site-vars") || "null");
+      if (d && !(d.auto && matchMedia("(prefers-color-scheme: dark)").matches !== (d.sc === "dark"))) {
+        const r = document.documentElement;
+        for (const k in d.v) r.style.setProperty(k, d.v[k]);
+        r.style.colorScheme = d.sc; r.dataset.scheme = d.sc;
+        r.className = "w-" + d.w;
+      } else {
+        document.documentElement.dataset.scheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular pro conteúdo</a>
+  <TopBar section={section} />
+  <main id="conteudo">
+    <slot />
+  </main>
+  <StatusBar section={section ?? title} />
+  <Prompt />
+  <script>
+    import "../scripts/theme.js";
+    import "../scripts/walls.js";
+    import "../scripts/icons.js";
+    import "../scripts/ui.js";
+  </script>
+</body>
+</html>

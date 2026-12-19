@@ -1,0 +1,68 @@
+---
+layout: ../../layouts/Docs.astro
+title: Bloco de terminal
+section: Componentes
+lead: "Uma janela de terminal em vidro, pra mostrar comandos e o que eles respondem. A alma de terminal do Maktub, inteira."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import CompWire from "../../components/CompWire.astro";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage">
+  <div class="term g" style="width:min(580px,100%)">
+    <div class="hd"><i class="d"></i><i class="d"></i><i class="d"></i><span>~/projetos/financeiro</span></div>
+    <pre><span class="p">mk&gt;</span> build --all
+<span class="o">compilando iOS, Android, Windows e web…</span>
+<span class="ok">✓</span> ios       12,4 s
+<span class="ok">✓</span> android   18,1 s
+<span class="err">✗</span> windows   falta o crate maktub-slint
+<span class="o">3 de 4 prontas. Rode </span>cargo add maktub-slint<span class="o"> e tente de novo.</span>
+<span class="p">mk&gt;</span> <span class="caret"></span></pre>
+  </div>
+</div>
+</div>
+
+## Quando usar
+
+- Mostrar uma sessão: comando e resposta, passo a passo.
+- Guias de instalação, logs de build, tutoriais.
+- Só código pra copiar: use o [bloco de código](/componentes/codigo/).
+
+## Anatomia e comportamento
+
+- Vidro regular com as três bolinhas na cor dos estados e o caminho no cabeçalho.
+- Prompt `mk>` na cor principal e em peso 500; respostas no texto suave.
+- ✓ em verde e ✗ em vermelho, sempre com texto do lado.
+- Cursor em bloco piscando no fim, quando é uma sessão viva.
+
+## Código
+
+<CodeTabs id="te-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkTerminal(path: "~/projetos/financeiro") {
+  MkTerminalLine(command: "build --all")
+  MkTerminalLine(output: "3 de 4 prontas.", state: .warning)
+}` },
+  { label: "Compose", lang: "kotlin", code: `MkTerminal(path = "~/projetos/financeiro", lines = linhas)` },
+  { label: "Web Components", lang: "html", code: `<mk-terminal path="~/projetos/financeiro">
+  <mk-cmd>build --all</mk-cmd>
+  <mk-out state="ok">ios 12,4 s</mk-out>
+</mk-terminal>` },
+  { label: "CSS", lang: "html", code: `<div class="term g">
+  <div class="hd"><i class="d"></i><i class="d"></i><i class="d"></i><span>~/projetos</span></div>
+  <pre><span class="p">mk&gt;</span> build --all
+<span class="ok">✓</span> ios</pre>
+</div>` }
+]} />
+
+## Acessibilidade
+
+- O conteúdo é texto de verdade, selecionável e lido pelo leitor de tela.
+- ✓ e ✗ têm texto ao lado; o cursor piscando é decorativo e para com movimento reduzido.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Comandos que funcionam de verdade | Print de terminal |
+
+<CompWire />

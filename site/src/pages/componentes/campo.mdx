@@ -1,0 +1,83 @@
+---
+layout: ../../layouts/Docs.astro
+title: Campo de texto
+section: Componentes
+lead: Pra digitar. Fundo sólido, borda fina e um anel na cor principal quando está em foco. Tem a versão de terminal, com o prompt na frente.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+<div class="preview"><div class="stage" style="display:grid;gap:16px;justify-content:stretch;max-width:420px;margin:0 auto">
+  <div class="field"><label for="f1">Nome do projeto</label><div class="inp"><i data-ic="folder-simple"></i><input id="f1" placeholder="App Financeiro" /></div></div>
+  <div class="field"><label for="f2">Comando</label><div class="inp cli"><b>$</b><input id="f2" value="mk build --all" /></div></div>
+  <div class="field err"><label for="f3">E-mail</label><div class="inp"><i data-ic="at"></i><input id="f3" value="nome@" aria-invalid="true" aria-describedby="f3e" /></div><small id="f3e">Falta o domínio depois do @.</small></div>
+</div></div>
+
+## Quando usar
+
+- Uma linha de texto: nomes, e-mails, buscas, comandos.
+- Texto longo: a área de texto, que cresce pra baixo.
+- Pra escolher entre poucas opções, use rádio ou seleção, não um campo.
+
+## Anatomia
+
+1. **Rótulo** acima, sempre visível. O placeholder é exemplo, nunca o rótulo.
+2. **Ícone** opcional à esquerda, na cor do texto suave.
+3. **Caixa** de 44 px, canto de 8 px, fundo na superfície 2.
+4. **Ajuda ou erro** embaixo, em 13 px.
+
+## Variações e estados
+
+<div class="preview"><div class="stage" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:start">
+  <div class="field"><label>Normal</label><div class="inp"><input placeholder="Digite aqui" /></div></div>
+  <div class="field"><label>Busca</label><div class="inp"><i data-ic="magnifying-glass"></i><input placeholder="Buscar" /><kbd>Ctrl K</kbd></div></div>
+  <div class="field"><label>Terminal</label><div class="inp cli"><b>mk&gt;</b><input placeholder="comando" /></div></div>
+  <div class="field"><label>Desativado</label><div class="inp dis"><input value="Não dá pra mudar" disabled /></div></div>
+  <div class="field"><label>Com ajuda</label><div class="inp"><input placeholder="@usuario" /></div><small>Só letras, números e _.</small></div>
+  <div class="field err"><label>Com erro</label><div class="inp"><input value="abc" aria-invalid="true" /></div><small>Mínimo de 4 caracteres.</small></div>
+</div></div>
+
+- **Foco:** anel interno de 2 px na cor principal, com halo de 5 px. O cursor também fica na cor principal.
+- **Erro:** borda vermelha e a mensagem diz o que fazer, não só que deu errado.
+
+## Código
+
+<CodeTabs id="field-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkTextField("Nome do projeto", text: $nome, icon: .folderSimple)
+MkTextField("E-mail", text: $email, error: emailValido ? nil : "Falta o domínio depois do @.")` },
+  { label: "Compose", lang: "kotlin", code: `MkTextField(value = nome, onValueChange = { nome = it }, label = "Nome do projeto", icon = Ph.FolderSimple)
+MkTextField(value = email, onValueChange = { email = it }, label = "E-mail", error = "Falta o domínio depois do @.")` },
+  { label: "Web Components", lang: "html", code: `<mk-field label="Nome do projeto" icon="folder-simple"></mk-field>
+<mk-field label="E-mail" type="email" error="Falta o domínio depois do @."></mk-field>
+<mk-field label="Comando" variant="terminal" prompt="$"></mk-field>` },
+  { label: "React", lang: "tsx", code: `<Field label="Nome do projeto" icon="folder-simple" value={nome} onChange={setNome} />
+<Field label="E-mail" error="Falta o domínio depois do @." value={email} onChange={setEmail} />` },
+  { label: "CSS", lang: "html", code: `<div class="field">
+  <label for="nome">Nome do projeto</label>
+  <div class="inp"><i class="ph ph-folder-simple"></i><input id="nome"></div>
+</div>` },
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `label` | texto | — | Rótulo acima; obrigatório |
+| `icon` | nome do Phosphor | — | Ícone à esquerda |
+| `variant` | `default` · `terminal` | `default` | Terminal usa a Mono e um prompt na frente |
+| `help` | texto | — | Ajuda embaixo |
+| `error` | texto | — | Mensagem de erro; liga o estado de erro |
+| `disabled` | booleano | `false` | Desativa |
+
+## Acessibilidade
+
+- O rótulo é ligado ao campo (`for`/`id`, `accessibilityLabel`, `contentDescription`).
+- O erro é ligado com `aria-describedby` e marcado com `aria-invalid`.
+- A borda do campo passa de 3:1 contra o fundo; o texto, de 4,5:1.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Rótulo sempre visível acima | Usar o placeholder como rótulo |
+| Erro que diz como resolver | "Campo inválido" |
+| Avisar o erro quando sai do campo | Avisar a cada tecla |

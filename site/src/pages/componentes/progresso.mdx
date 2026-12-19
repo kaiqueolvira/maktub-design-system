@@ -1,0 +1,64 @@
+---
+layout: ../../layouts/Docs.astro
+title: Progresso
+section: Componentes
+lead: "Quanto falta, em blocos. A barra é feita de pedaços, como um carregamento de terminal, e pode vir com o texto em █ e ░."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import CompWire from "../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:16px;width:min(420px,100%)">
+    <div style="display:grid;gap:6px"><span style="display:flex;justify-content:space-between;font-size:14px">Enviando arquivos <span class="blocks-txt" data-blocks-txt="pg1"></span></span><div class="blocks" id="pg1" data-blocks="0.62" role="progressbar" aria-label="Enviando arquivos" aria-valuemin="0" aria-valuemax="100"></div></div>
+    <div style="display:grid;gap:6px"><span style="font-size:14px">Espaço usado</span><div class="blocks" id="pg2" data-blocks="0.3" data-n="10" style="height:10px" role="progressbar" aria-label="Espaço usado" aria-valuemin="0" aria-valuemax="100"></div></div>
+  </div>
+</div>
+<div class="bar"><button class="btn pri p" data-blocks-play="pg1"><i data-ic="play"></i>Encher</button></div>
+</div>
+
+## Quando usar
+
+- Tarefa medível que demora mais de 2 s: enviar, baixar, instalar.
+- Quanto de algo já foi usado: espaço, cota, etapas.
+- Sem como medir: use o [carregamento](/componentes/carregamento/).
+
+## Anatomia e comportamento
+
+- 20 blocos (10 no pequeno) com 2 px entre eles; os cheios na cor principal com um brilho em cima.
+- Cada bloco acende de uma vez; não tem barra deslizando.
+- O texto opcional em Mono repete o valor: `██████░░░░ 62%`.
+- Terminou com sucesso: dispara o evento verde no fundo.
+
+## Código
+
+<CodeTabs id="pg-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkProgress(value: 0.62, label: "Enviando arquivos", showsText: true)` },
+  { label: "Compose", lang: "kotlin", code: `MkProgress(progress = 0.62f, label = "Enviando arquivos", blocks = 20)` },
+  { label: "Web Components", lang: "html", code: `<mk-progress value="62" label="Enviando arquivos" text></mk-progress>` },
+  { label: "CSS", lang: "html", code: `<div class="blocks" role="progressbar" aria-label="Enviando arquivos" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100">
+  <i class="on"></i>...<i></i>
+</div>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `value` | 0 a 1 (0 a 100 na web) | — | Quanto já foi |
+| `label` | texto | — | O que está acontecendo; obrigatório |
+| `blocks` | número | `20` | Quantos blocos |
+| `text` | booleano | `false` | Mostra o texto em █ e ░ |
+
+## Acessibilidade
+
+- `role="progressbar"` com valor, mínimo e máximo.
+- O valor é anunciado de 10 em 10%, não a cada bloco.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Dizer o que está carregando | Barra que volta pra trás |
+
+<CompWire />

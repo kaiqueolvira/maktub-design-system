@@ -1,0 +1,76 @@
+---
+layout: ../../layouts/Docs.astro
+title: Grupo de botões
+section: Componentes
+lead: "Botões que andam juntos. Na versão de escolha, um só fica ligado; na versão de ações, eles viram uma peça só."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import CompWire from "../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="gap:24px;flex-wrap:wrap">
+  <div class="bgroup" data-single role="group" aria-label="Visualização">
+    <button class="btn" aria-pressed="true"><i data-ic="list"></i>Lista</button>
+    <button class="btn" aria-pressed="false"><i data-ic="squares-four"></i>Grade</button>
+    <button class="btn" aria-pressed="false"><i data-ic="kanban"></i>Quadro</button>
+  </div>
+  <div class="bgroup join" role="group" aria-label="Formatação">
+    <button class="btn ico" aria-label="Negrito"><i data-ic="text-b"></i></button>
+    <button class="btn ico" aria-label="Itálico"><i data-ic="text-italic"></i></button>
+    <button class="btn ico" aria-label="Sublinhado"><i data-ic="text-underline"></i></button>
+  </div>
+</div>
+</div>
+
+## Quando usar
+
+- **Escolha (segmentado):** trocar a visualização ou um filtro entre 2 a 5 opções.
+- **Ações juntas:** ferramentas da mesma família, como formatação de texto.
+- Mais de 5 opções: use uma seleção.
+
+## Anatomia e comportamento
+
+- Escolha: trilho cinza com o item ligado numa superfície que sobe; troca com a mola suave.
+- Ações: botões colados, com os cantos de fora arredondados e os de dentro retos.
+- Os botões de um grupo têm o mesmo tamanho e o mesmo peso.
+
+## Código
+
+<CodeTabs id="bg-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Picker("Visualização", selection: $modo) {
+  Text("Lista").tag(Modo.lista)
+  Text("Grade").tag(Modo.grade)
+}
+.pickerStyle(.mkSegmented)` },
+  { label: "Compose", lang: "kotlin", code: `MkSegmented(options = Modo.entries, selected = modo, onSelect = { modo = it }) { Text(it.nome) }` },
+  { label: "Web Components", lang: "html", code: `<mk-segmented label="Visualização" value="lista">
+  <mk-option value="lista" icon="list">Lista</mk-option>
+  <mk-option value="grade" icon="squares-four">Grade</mk-option>
+</mk-segmented>` },
+  { label: "CSS", lang: "html", code: `<div class="bgroup" role="group" aria-label="Visualização">
+  <button class="btn" aria-pressed="true">Lista</button>
+  <button class="btn" aria-pressed="false">Grade</button>
+</div>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `value` | texto | — | Opção ligada (escolha) |
+| `options` | lista | — | As opções |
+| `join` | booleano | `false` | Versão de ações coladas |
+
+## Acessibilidade
+
+- O grupo tem nome (`aria-label`) e papel de grupo.
+- Na escolha, cada botão anuncia se está ligado.
+- Setas andam entre as opções quando o grupo tem foco.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Rótulos curtos e do mesmo tamanho | Misturar ações com escolhas no mesmo grupo |
+
+<CompWire />

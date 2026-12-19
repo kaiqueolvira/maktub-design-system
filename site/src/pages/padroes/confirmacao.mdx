@@ -1,0 +1,100 @@
+---
+layout: ../../layouts/Docs.astro
+title: Confirmação
+section: Padrões
+lead: Perguntar antes só quando não tem volta. Pro resto, faz na hora e oferece desfazer.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage" style="flex-direction:column;gap:16px">
+<div class="pc-dlg g grosso" role="dialog" aria-modal="false" aria-labelledby="pcT" aria-describedby="pcD">
+  <span class="pc-ic"><i data-ic="trash"></i></span>
+  <h3 id="pcT">Apagar "App Financeiro"?</h3>
+  <p id="pcD">As 14 telas e o histórico somem pra sempre. Isso não dá pra desfazer.</p>
+  <label class="cr"><input type="checkbox" class="ck" id="pcCk" />Entendi, apagar mesmo assim</label>
+  <div class="pc-act">
+    <button class="btn sec" id="pcNo">Manter projeto</button>
+    <button class="btn dng" id="pcYes" disabled><i data-ic="trash"></i>Apagar projeto</button>
+  </div>
+</div>
+<div class="toast g" id="pcUndo"><i data-ic="archive" style="--c:var(--ok)"></i><span class="tx">Projeto arquivado<small>Some da lista, mas fica guardado</small></span><button class="btn sec p">Desfazer</button></div>
+</div>
+</div>
+
+<style>{`
+.pc-dlg{width:min(420px,100%);padding:24px;border-radius:var(--rb);display:grid;gap:12px}
+.pc-dlg h3{font-size:20px;margin:0}
+.pc-dlg p{margin:0;color:var(--mute)!important}
+.pc-ic{width:44px;height:44px;border-radius:var(--r);display:grid;place-items:center;font-size:24px;color:var(--err);background:color-mix(in srgb,var(--err) 16%,transparent)}
+.pc-act{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:4px}
+`}</style>
+
+## Qual usar
+
+| A ação | Faça assim |
+|---|---|
+| Dá pra desfazer (arquivar, mover, marcar como lido) | Faz na hora e mostra um toast com **Desfazer** por 8 s |
+| Não dá pra desfazer, mas é pequena (apagar um rascunho) | Diálogo simples com os dois botões |
+| Não tem volta e é grande (apagar projeto, conta, dados de outras pessoas) | Diálogo com o que vai sumir e uma caixa "Entendi" ou digitar o nome |
+
+## A receita do diálogo
+
+1. **Título é a pergunta**, com o nome da coisa: "Apagar 'App Financeiro'?".
+2. **Texto diz o que se perde**, com números quando dá: "As 14 telas e o histórico somem pra sempre."
+3. **Botões dizem o que fazem.** "Manter projeto" e "Apagar projeto", nunca "Sim" e "Não".
+4. O botão de perigo fica à direita, mas o **foco começa no botão seguro**.
+5. Vidro grosso, canto de 12 px, 24 px de respiro, no máximo 420 px de largura.
+6. Depois de apagar: o fundo fica vermelho por 2,4 s? **Não.** Apagar de propósito é um sucesso: toast "Projeto apagado" e nenhum evento vermelho. O vermelho é pra quando algo deu errado.
+
+## Desfazer em vez de perguntar
+
+- O toast de desfazer fica 8 s e para de contar com o mouse em cima ou com o foco dentro.
+- Desfazer volta tudo como estava, inclusive a posição na lista.
+- Ctrl Z (⌘Z) também desfaz enquanto o toast está na tela.
+
+## Código
+
+<CodeTabs id="pc-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `.mkConfirm("Apagar \\"\\(projeto.nome)\\"?", isPresented: $confirmar,
+           message: "As \\(projeto.telas) telas e o histórico somem pra sempre.",
+           destructive: "Apagar projeto", cancel: "Manter projeto",
+           requireAcknowledge: true) { apagar(projeto) }
+
+// dá pra desfazer: faz e oferece desfazer
+arquivar(projeto)
+mk.toast(.info, "Projeto arquivado", action: ("Desfazer", { desarquivar(projeto) }))` },
+  { label: "Compose", lang: "kotlin", code: `if (confirmar) MkConfirmDialog(
+    title = "Apagar \\"\${projeto.nome}\\"?",
+    message = "As \${projeto.telas} telas e o histórico somem pra sempre.",
+    confirm = "Apagar projeto", dismiss = "Manter projeto", destructive = true,
+    onConfirm = { apagar(projeto) }, onDismiss = { confirmar = false })
+
+mk.toast(MkEvent.Info, "Projeto arquivado", action = "Desfazer" to { desarquivar(projeto) })` },
+  { label: "React", lang: "tsx", code: `const ok = await confirm({
+  title: \`Apagar "\${projeto.nome}"?\`,
+  message: \`As \${projeto.telas} telas e o histórico somem pra sempre.\`,
+  confirm: "Apagar projeto", cancel: "Manter projeto", destructive: true, acknowledge: true,
+});
+if (ok) apagar(projeto);
+
+toast.info("Projeto arquivado", { action: ["Desfazer", () => desarquivar(projeto)] });` },
+]} />
+
+## Acessibilidade
+
+- O diálogo é `role="alertdialog"`, com título e texto ligados (`aria-labelledby`, `aria-describedby`).
+- Foco preso dentro enquanto aberto, começando no botão seguro; Esc é o mesmo que "Manter".
+- O botão de perigo não depende só do vermelho: tem ícone e verbo.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Desfazer pro que tem volta | Perguntar "Tem certeza?" pra tudo |
+| "Apagar projeto" | "Sim" |
+| Dizer o que se perde | "Esta ação é irreversível" sozinho |
+
+<script>{`
+const ck=document.getElementById("pcCk"),y=document.getElementById("pcYes");ck.addEventListener("change",()=>y.disabled=!ck.checked);
+`}</script>

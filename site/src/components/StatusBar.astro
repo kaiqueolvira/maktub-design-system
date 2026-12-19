@@ -1,0 +1,15 @@
+---
+import THEME from "../generated/theme.json";
+const { section } = Astro.props;
+---
+<footer class="status">
+  <div class="wrap">
+    <span class="seg-s a">MAKTUB</span>
+    <span class="seg-s">v{THEME.version}</span>
+    <span class="seg-s" id="sbTheme">tema</span>
+    <span class="seg-s">{section}</span>
+    <span class="sp"></span>
+    <span>Feito com o próprio Maktub</span>
+    <a href="/tokens/maktub.tokens.json">tokens.json</a>
+  </div>
+</footer>

@@ -1,0 +1,38 @@
+---
+// Mostra as cores do tema que está ativo agora, com o contraste de cada uma. Muda junto com o painel de tema.
+---
+<div class="pl">
+  <div class="pl-head"><b id="plName">Tema</b><span id="plNote" class="mute"></span></div>
+  <div class="pl-grid" id="plGrid"></div>
+</div>
+<style>
+  .pl { border-radius: var(--rb); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line); padding: 16px; max-width: none }
+  .pl-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin-bottom: 12px }
+  .pl-head span { font-size: 14px }
+  .pl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 10px }
+  :global(.pl-c) { display: flex; align-items: center; gap: 10px; font-size: 15px }
+  :global(.pl-c i) { width: 36px; height: 36px; flex: none; border-radius: var(--rs); background: var(--c); box-shadow: inset 0 0 0 1px var(--line) }
+  :global(.pl-c small) { display: block; font: 12px var(--mono); color: var(--mute) }
+</style>
+<script>
+  import { pal, accentFor, contrast, sysOn, accName } from "../scripts/theme.js";
+  const rows: [string, string, string?][] = [
+    ["Fundo", "bg"], ["Superfície", "surf"], ["Superfície 2", "surf2"], ["Texto", "ink", "bg"], ["Texto suave", "mute", "surf"],
+    ["Principal", "accent", "bg"], ["Texto na principal", "on", "accent"], ["Destaque 2", "acc2"], ["Destaque 3", "acc3"],
+    ["Deu certo", "ok", "bg"], ["Deu errado", "err", "bg"], ["Atenção", "warn", "bg"],
+  ];
+  const draw = () => {
+    const p: any = { ...pal() };
+    p.accent = accentFor(p);
+    p.on = getComputedStyle(document.documentElement).getPropertyValue("--on-accent").trim() || p.on;
+    document.getElementById("plName")!.textContent = p.n;
+    const an = accName(p);
+    document.getElementById("plNote")!.textContent = "cor principal: " + (sysOn() ? "a do sistema" : an ? an[0].toUpperCase() + an.slice(1) : "da paleta");
+    document.getElementById("plGrid")!.innerHTML = rows.map(([n, k, vs]) => {
+      const r = vs ? contrast(p[k], p[vs]).toFixed(1).replace(".", ",") + ":1" : "";
+      return `<div class="pl-c"><i style="--c:${p[k]}"></i><div>${n}<small>${p[k]}${r ? " · " + r : ""}</small></div></div>`;
+    }).join("");
+  };
+  window.addEventListener("mk:theme", draw);
+  draw();
+</script>

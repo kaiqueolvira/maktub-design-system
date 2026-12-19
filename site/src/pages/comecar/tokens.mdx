@@ -1,0 +1,59 @@
+---
+layout: ../../layouts/Docs.astro
+title: Tokens
+section: Começar
+lead: Um arquivo JSON no padrão W3C é a fonte de tudo. O site, os pacotes de cada plataforma e o FigCraft saem dele.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+## Baixar
+
+- [maktub.tokens.json](/tokens/maktub.tokens.json): o arquivo fonte, no formato W3C Design Tokens.
+- [maktub.css](/tokens/maktub.css): as variáveis CSS, com Mocha no escuro e Latte no claro.
+
+Swift, Kotlin, Rust e Tailwind entram na versão 0.2.
+
+## Como é organizado
+
+| Grupo | Exemplo | O que é |
+|---|---|---|
+| `palette` | `palette.mocha.bg` | As 19 paletas, cada uma com fundo, superfícies, texto, principal, destaques e eventos |
+| `accent` | `accent.sky.dark` | Os 14 tons do Catppuccin, com a versão do Latte que passa de 4,5:1 |
+| `space` | `space.16` = 16px | Grade de 4 px |
+| `radius` | `radius.l` = 12px | Cantos suaves: 6, 8 e 12 px |
+| `duration` e `easing` | `easing.spring` | Mola suave: 420 ms |
+| `glass` | `glass.regular.blur` = 4px | Vidro Terminal em três espessuras |
+| `type` | `type.title1` | Escala da Ubuntu Sans |
+| `contrast` | `contrast.text` = 4.5 | A régua de acessibilidade |
+
+## Usando
+
+<CodeTabs id="tok-use" items={[
+  { label: "CSS", lang: "css", code: `@import "@maktub/tokens/maktub.css";
+
+.cartao {
+  background: var(--surf);
+  color: var(--ink);
+  border-radius: var(--rb);
+  padding: var(--space-16);
+  transition: transform var(--dur) var(--spring);
+}` },
+  { label: "JSON", lang: "json", code: `{
+  "palette": {
+    "mocha": {
+      "bg": { "$type": "color", "$value": "#11111B" },
+      "accent": { "$type": "color", "$value": "#CBA6F7" }
+    }
+  },
+  "accent": {
+    "sky": {
+      "dark": { "$type": "color", "$value": "#89DCEB" },
+      "light": { "$type": "color", "$value": "#006EAB" }
+    }
+  }
+}` },
+]} />
+
+## Regra
+
+O JSON manda. Ninguém edita cor direto no código de uma plataforma nem no FigCraft: muda o JSON, roda `npm run tokens` e tudo se atualiza junto.

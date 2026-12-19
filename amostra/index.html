@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maktub amostra</title>
+<meta name="claude:search" content="Amostra visual do Maktub com as decisões até agora: vidro estilo terminal com borda na cor principal e linhas de CRT, fonte Ubuntu Sans, cantos suaves, movimento de mola suave, barra de status, granulado e sombra colorida. Dá pra trocar o fundo (tela LCD pixelada, bolhas subindo ou lava lamp atrás de vidro jateado), a paleta (oficiais Catppuccin, extras Ubuntu, Aero e Fósforo, temas famosos do VS Code e um criador de paleta própria) e a cor principal. Mostra janela de app, materiais, tipografia, componentes e movimento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;700&family=Ubuntu+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/thin/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+:root{color-scheme:dark;
+--bg:#1A1625;--surf:#231D30;--surf2:#2A2338;--ink:#ECE6F5;--mute:#A99FBB;--line:rgba(236,230,245,.1);
+--accent:#F28A4B;--on-accent:#1A1625;--acc2:#B4A7F5;--acc3:#8FD9B6;--base:#2B1838;
+--bg2:color-mix(in srgb,var(--bg) 94%,var(--ink));
+--accent-ink:color-mix(in srgb,var(--accent) 82%,var(--ink));
+--solid:var(--surf);--solid2:var(--surf2);--tint:var(--surf);
+--edge-t:rgba(255,255,255,.12);--edge-b:rgba(255,255,255,.05);
+--shadow:0 16px 44px rgba(0,0,0,.4);
+--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+--ok:#7FD49B;--warn:#F2C46B;--err:#F27A8A;--info:#7FB8F0;
+--sans:"Ubuntu Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:"Ubuntu Sans Mono",ui-monospace,"Cascadia Mono",monospace;
+--spring:cubic-bezier(.34,1.2,.64,1);--dur:420ms;--ease:cubic-bezier(.2,.8,.2,1);
+--rs:6px;--r:8px;--rb:12px}
+/* fundos */
+:root.w-crt{--wall:repeating-linear-gradient(180deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 42%,transparent 52%,rgba(0,0,0,.5)),linear-gradient(180deg,color-mix(in srgb,var(--wacc) 36%,color-mix(in srgb,var(--base) 40%,#000)),color-mix(in srgb,var(--wacc) 12%,color-mix(in srgb,var(--base) 40%,#000)))}
+:root.w-bolhas{--wall:linear-gradient(180deg,color-mix(in srgb,var(--wacc) 30%,transparent),transparent 14%),linear-gradient(180deg,var(--base),color-mix(in srgb,var(--base) 40%,#000))}
+:root.w-lava{--wall:radial-gradient(90% 45% at 50% 108%,color-mix(in srgb,var(--wacc) 60%,transparent),transparent 70%),radial-gradient(60% 30% at 50% -5%,color-mix(in srgb,var(--acc2) 30%,transparent),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--base) 50%,#000),var(--base))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700}
+h2{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.01em}
+h3{font-size:18px;font-weight:500;line-height:1.3}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin-top:12px;font-size:17px}
+.note{font-size:13px;color:var(--mute)}
+.mono{font-family:var(--mono)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent)}
+
+/* material: vidro Terminal */
+.g{--b:4px;--op:88%;position:relative;isolation:isolate;border-radius:var(--rb);
+background:color-mix(in srgb,var(--surf) var(--op),transparent);
+-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b));
+box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent),0 0 28px color-mix(in srgb,var(--accent) 14%,transparent),var(--shadow)}
+.g::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:repeating-linear-gradient(rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+.g::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:var(--noise);opacity:.6}
+.fino{--b:2px;--op:80%}.reg{--b:4px;--op:88%}.grosso{--b:8px;--op:94%}
+.solido{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--solid);box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.solido::before{display:none}
+@media (prefers-reduced-transparency:reduce){.g{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--tint) 92%,transparent)}}
+
+/* fundo */
+.wall{position:relative;overflow:hidden;background:var(--wall)}
+.wall::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:var(--noise)}
+.wall>*:not(.lava):not(.bubl):not(.crtl):not(.evf):not(.nav):not(.stripe){position:relative;z-index:1}
+.lava,.bubl{position:absolute;inset:0;overflow:hidden;display:none;pointer-events:none;container-type:size;z-index:0}
+.lava-on .lava,.bub-on .bubl{display:block}
+/* eventos: o fundo puxa pra cor do evento e volta sozinho */
+@property --wacc{syntax:"<color>";inherits:true;initial-value:#F28A4B}
+:root{--wacc:var(--wxacc,var(--wcol,var(--accent)));transition:--wacc .8s ease}
+.evf{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(60% 60% at 50% 50%,var(--evc,transparent),transparent 70%)}
+.evbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.evbar>span{font-size:14px;color:var(--mute);margin-right:2px}
+.evbar button{border:0;cursor:pointer;height:34px;padding:0 11px;border-radius:var(--rs,6px);display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--c) 14%,var(--surf));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,var(--surf));transition:transform .42s cubic-bezier(.34,1.2,.64,1),background-color .2s}
+.evbar button:hover{background:color-mix(in srgb,var(--c) 24%,var(--surf));transform:translateY(-1px)}
+.evbar button:active{transform:scale(.96)}
+.evbar button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+[hidden]{display:none!important}
+
+/* LCD: só linhas de CRT, sem desenho e sem animação. Também é o fundo do modo economia */
+.crtl{position:absolute;inset:0;overflow:hidden;display:none;pointer-events:none;z-index:0;box-shadow:inset 0 2px 10px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.4)}
+.crt-on .crtl,.crtl.always{display:block}
+
+.lava canvas{display:block;width:100%;height:100%}
+.lava::after{content:"";position:absolute;inset:0;-webkit-backdrop-filter:blur(clamp(4px,3cqh,22px)) saturate(150%);backdrop-filter:blur(clamp(4px,3cqh,22px)) saturate(150%);background:linear-gradient(100deg,transparent 22%,rgba(255,255,255,.07) 34%,transparent 48%),linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.02))}
+.bubl::after{content:"";position:absolute;inset:0;z-index:2;-webkit-backdrop-filter:blur(clamp(2px,1.6cqh,11px)) saturate(150%);backdrop-filter:blur(clamp(2px,1.6cqh,11px)) saturate(150%);background:linear-gradient(100deg,transparent 22%,rgba(255,255,255,.06) 34%,transparent 48%)}
+.bub{position:absolute;left:var(--x);top:100%;width:calc(var(--s) * 1cqh);max-width:150px;aspect-ratio:1;animation:rise var(--d) linear var(--dl) infinite}
+.bub i{display:block;width:100%;height:100%;border-radius:50%;position:relative;animation:sway calc(var(--d) / 3) ease-in-out var(--dl) infinite alternate;
+background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.95) 0 4%,rgba(255,255,255,.4) 10%,transparent 24%),radial-gradient(circle at 70% 80%,rgba(255,255,255,.35) 0 3%,transparent 12%),radial-gradient(circle,transparent 60%,rgba(255,255,255,.22) 76%,rgba(255,255,255,.5) 96%,transparent 100%)}
+.bub i::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from var(--r),#ff6ad5,#ffd36a,#6affb0,#6ad8ff,#b06aff,#ff6ad5);-webkit-mask:radial-gradient(circle,transparent 66%,#000 84%,transparent 99%);mask:radial-gradient(circle,transparent 66%,#000 84%,transparent 99%);opacity:.55;mix-blend-mode:screen;animation:spin calc(var(--d) / 2) linear infinite}
+@keyframes rise{to{transform:translate(var(--wdx,0px),calc(-100cqh - 110%))}}
+@keyframes sway{from{transform:translateX(calc(var(--sw) * -1 * var(--wsw,1))) scale(1,.96)}to{transform:translateX(calc(var(--sw) * var(--wsw,1))) scale(.96,1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bubl>.raycv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+
+.wsw{display:inline-flex;gap:4px;padding:4px;margin-top:18px;border-radius:var(--r)}
+.wsw button{border:0;cursor:pointer;height:34px;padding:0 12px;border-radius:var(--rs);background:none;color:var(--ink);font-size:15px;display:inline-flex;align-items:center;gap:6px;transition:background-color .2s}
+.wsw button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.wsw button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+/* nav */
+.nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 auto;max-width:1240px;padding:6px 8px;border-radius:999px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;padding:6px 12px 6px 6px}
+.mark{width:28px;height:28px;border-radius:var(--rs);background:linear-gradient(160deg,#fff5 0 40%,transparent 41%),linear-gradient(135deg,var(--accent),var(--acc2));box-shadow:inset 0 1px 0 #fff9,0 2px 8px rgba(0,0,0,.25)}
+.nav a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px}
+.nav a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.links{display:flex;flex-wrap:wrap;gap:2px}
+
+/* hero */
+.hero{padding-top:12px}
+.hero-t{max-width:1240px;margin:clamp(28px,5vw,56px) auto 28px}
+.hero h1{font-size:clamp(40px,7vw,64px);letter-spacing:-.02em}
+.hero-t{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.35)}.hero .lead{color:rgba(255,255,255,.9)}
+/* proteção do texto: uma sombra escura e borrada atrás do texto que fica direto sobre o fundo vivo, pra passar de 4,5:1 em qualquer paleta */
+.hero-t,.hero .note{position:relative;isolation:isolate}
+.hero-t::before,.hero .note::before{content:"";position:absolute;inset:-28px -48px;z-index:-1;border-radius:48px;background:color-mix(in srgb,var(--base) 22%,#06060B);opacity:.86;filter:blur(26px);pointer-events:none}
+.hero .note::before{inset:-14px -28px;opacity:.82}
+.savernote{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.9)}
+.win{max-width:1100px;margin:0 auto;border-radius:24px;padding:0}
+.tb{display:flex;align-items:center;gap:12px;padding:12px 14px 10px}
+.ctl{display:flex;gap:6px}.ctl i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 1px 0 #fff8,inset 0 -1px 1px rgba(0,0,0,.2)}
+.tb .ttl{font-weight:500;font-size:14px;flex:1;text-align:center;color:var(--mute)}
+.srch{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.wbody{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0;padding:0 8px 8px}
+.side{display:flex;flex-direction:column;gap:2px;padding:6px 6px 6px 2px}
+.si{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:15px;color:var(--ink);background:none;border:0;text-align:left;cursor:pointer}
+.si i{font-size:19px;color:var(--mute)}
+.si.on{background:color-mix(in srgb,var(--accent) 18%,transparent)}.si.on i{color:var(--accent-ink)}
+.si small{margin-left:auto;font-family:var(--mono);color:var(--mute);font-size:13px}
+.sh{font-size:13px;color:var(--mute);padding:14px 10px 4px}
+.main{border-radius:16px;padding:20px;min-height:340px;background:var(--solid)}
+.mh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.mh h3{font-size:24px;font-weight:700;flex:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+.card{border-radius:14px;padding:16px;background:var(--solid2);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;color:#1A1625;box-shadow:inset 0 1px 0 #fffa,inset 0 -2px 4px rgba(0,0,0,.12)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:13px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute)}
+.bar{height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:inherit;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 75%,#000));box-shadow:inset 0 1px 0 #fff8}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:13px/1 var(--mono);padding:10px 16px 12px;color:var(--mute)}
+.status .seg{padding:5px 9px;border-radius:7px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.status .seg.a{background:var(--accent);color:var(--on-accent);font-weight:500}
+.status .sp{flex:1}
+.stage{position:relative;max-width:1100px;margin:0 auto}
+.cmd{position:absolute;right:-18px;bottom:52px;width:min(360px,80%);border-radius:18px;padding:8px;z-index:3}
+.prompt{display:flex;align-items:center;gap:8px;font:16px var(--mono);padding:10px 10px 12px;border-bottom:1px solid var(--line)}
+.prompt .p{color:var(--accent-ink);font-weight:500}
+.caret{display:inline-block;width:.6em;height:1.1em;background:var(--accent);vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:15px}
+.opt i{font-size:18px;color:var(--mute)}
+.opt.on{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.opt kbd{margin-left:auto}
+kbd{font:12px/1 var(--mono);padding:4px 6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 -1px 0 var(--line);color:var(--mute)}
+.toast{position:absolute;top:-24px;right:36px;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:14px;font-size:15px;z-index:3}
+.toast i{font-size:22px;color:var(--ok)}
+.hero .note{max-width:1100px;margin:14px auto 0;color:rgba(255,255,255,.88);text-shadow:0 1px 10px rgba(0,0,0,.4)}
+
+/* materials */
+.mats{position:relative;margin-top:28px;border-radius:28px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
+.mats .stripe{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:0}
+.mats .stripe span{position:absolute;font:700 clamp(80px,16vw,180px)/1 var(--sans);color:rgba(255,255,255,.55);letter-spacing:-.03em;white-space:nowrap;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-6deg)}
+.mat{position:relative;z-index:1;min-height:200px;padding:18px;display:flex;flex-direction:column;gap:6px;border-radius:20px}
+.mat h3{font-size:22px;font-weight:700}
+.mat .v{margin-top:auto;font:14px/1.6 var(--mono);color:var(--mute)}
+.mat p{font-size:15px;color:var(--mute)}
+
+/* colours */
+.acc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:12px;margin-top:24px}
+.ogrp{grid-column:1/-1;font-size:13px;font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 -4px}
+.maker{margin-top:16px;padding:16px;border-radius:var(--rb);background:var(--solid);box-shadow:0 0 0 1px var(--line);display:grid;gap:12px}
+.maker h3{font-size:20px}.maker>p{font-size:15px;color:var(--mute)}
+.mk-in{display:flex;flex-wrap:wrap;gap:10px}
+.mk-in label{display:flex;align-items:center;gap:8px;font-size:15px;padding:6px 10px 6px 6px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent);cursor:pointer}
+.mk-in input{width:34px;height:28px;border:0;padding:0;background:none;cursor:pointer}
+.mk-in input::-webkit-color-swatch-wrapper{padding:0}.mk-in input::-webkit-color-swatch{border:0;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line)}
+.mk-ck{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.mk-ck span{padding:3px 8px;border-radius:6px;font-family:var(--mono)}
+.mk-ck .ok{background:color-mix(in srgb,#3FB950 20%,transparent)}.mk-ck .no{background:color-mix(in srgb,#FF3B4E 22%,transparent)}
+.mk-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.accrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding:12px;border-radius:var(--rb);background:var(--solid);box-shadow:0 0 0 1px var(--line)}
+.accrow>b{font-weight:500;margin-right:4px}
+.accrow input[type=color]{width:40px;height:32px;border:0;padding:0;background:none;cursor:pointer}
+.accrow input[type=color]::-webkit-color-swatch-wrapper{padding:0}.accrow input[type=color]::-webkit-color-swatch{border:0;border-radius:var(--rs);box-shadow:inset 0 0 0 1px var(--line)}
+.accrow .dot{width:26px;height:26px;border:0;border-radius:50%;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);transition:transform var(--dur) var(--spring)}
+.accrow .dot:hover{transform:scale(1.15)}
+.accrow .sysdot{display:inline-grid;place-items:center;font-size:15px}.accrow .sysdot[hidden]{display:none}
+.accrow .dot[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
+.accrow .btn{margin-left:auto}
+.accrow small{width:100%;font-size:13px;color:var(--mute)}
+.toks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tok{display:flex;align-items:center;gap:10px;font-size:15px}
+.tok i{width:28px;height:28px;flex:none;border-radius:var(--rs);background:var(--c);box-shadow:inset 0 0 0 1px var(--line)}
+.tok span{margin-left:auto;font:13px var(--mono);color:var(--mute)}
+.sw{border:0;cursor:pointer;text-align:left;border-radius:18px;padding:0;overflow:hidden;background:var(--solid);box-shadow:0 0 0 1px var(--line);transition:transform var(--dur) var(--spring)}
+.sw:active{transform:scale(.97)}
+.sw .c{height:84px;background:var(--c);box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)}
+.sw{transition:transform var(--dur) var(--spring),box-shadow .2s}.sw:hover{transform:translateY(-2px)}
+.sw .t{padding:10px 12px;display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.sw .t span{font-family:var(--mono);color:var(--mute);font-size:13px}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--accent),0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px;margin-top:16px}
+.panel{border-radius:20px;padding:20px;background:var(--solid);box-shadow:0 0 0 1px var(--line)}
+.panel h3{margin-bottom:14px}
+.bases{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.base{border-radius:14px;padding:14px;min-height:110px;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px}
+.base span{font:13px var(--mono);opacity:.75}
+.neu{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-radius:12px;overflow:hidden;height:56px;margin-top:10px}
+.states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.st{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,transparent);font-size:15px}
+.st i{font-size:20px;color:var(--c);filter:brightness(light-dark(.7,1))}
+.st span{margin-left:auto;font:13px var(--mono);color:var(--mute)}
+
+/* type */
+.type{margin-top:24px;display:grid;gap:0;border-radius:20px;background:var(--solid);box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.ty{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 20px;border-top:1px solid var(--line)}
+.ty:first-child{border-top:0}
+.ty small{font:13px var(--mono);color:var(--mute)}
+.ty div{overflow-wrap:anywhere}
+
+/* ícones */
+.eq{margin-top:24px;border-radius:var(--rb);padding:20px;background:var(--solid);box-shadow:0 0 0 1px var(--line);display:grid;gap:10px}
+.eq code{font:clamp(16px,2.2vw,22px)/1.4 var(--mono);color:var(--accent-ink);overflow-wrap:anywhere}
+.eq p{color:var(--mute);font-size:15px}
+.eq b{color:var(--ink);font-weight:500}
+.itab{margin-top:16px;border-radius:var(--rb);background:var(--solid);box-shadow:0 0 0 1px var(--line);overflow-x:auto}
+.itab table{width:100%;border-collapse:collapse;font-size:15px}
+.itab th,.itab td{padding:10px 16px;text-align:left;border-top:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.itab thead th{border-top:0;font-size:13px;font-weight:500;color:var(--mute)}
+.itab td small{font:13px var(--mono);color:var(--mute);margin-left:10px}
+.ismp{display:inline-flex;align-items:center;gap:.25em;line-height:1}
+.ismp i{font-size:1.25em}
+.selrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.selrow button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:0;border-radius:var(--r);cursor:pointer;font-size:15px;background:color-mix(in srgb,var(--ink) 9%,transparent);transition:transform var(--dur) var(--spring),background-color .2s}
+.selrow button:hover{background:color-mix(in srgb,var(--ink) 16%,transparent);transform:translateY(-1px)}
+.selrow button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink)}
+.selrow button[aria-pressed=true] i{color:var(--accent-ink)}
+.selrow i{font-size:20px}
+
+/* components */
+.comps{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
+.comps .panel{display:flex;flex-direction:column;gap:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;font-weight:500;font-size:15px;transition:transform var(--dur) var(--spring),filter .2s,background-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.96)}
+.btn i{font-size:18px}
+.pri{background:linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.03) 50%,transparent 53%),var(--accent);color:var(--on-accent);border-color:color-mix(in srgb,var(--accent) 92%,#000);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 1px 3px rgba(0,0,0,.14)}
+.pri:hover{filter:brightness(1.12) saturate(1.08) drop-shadow(0 4px 10px color-mix(in srgb,var(--accent) 40%,transparent))}
+.pri:active{filter:brightness(.95)}
+.sec:hover{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.gh:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.dng:hover{background:color-mix(in srgb,var(--err) 28%,transparent)}
+.glassbtn:hover{filter:brightness(1.15)}
+.sec{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);box-shadow:inset 0 1px 0 var(--edge-b)}
+.gh{background:none;color:var(--accent-ink)}
+.dng{background:color-mix(in srgb,var(--err) 18%,transparent);color:light-dark(#B23A4D,#F7A1AD)}
+.glassbtn{border-radius:12px}
+.onwall{border-radius:16px;padding:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sizes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sizes .btn.p{height:30px;padding:0 10px;font-size:14px;border-radius:var(--rs)}.sizes .btn.gg{height:44px;padding:0 16px;font-size:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;color:var(--mute)}
+.inp{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:12px;background:var(--solid2);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 2px rgba(0,0,0,.06);transition:box-shadow .2s}
+.inp:focus-within{box-shadow:inset 0 0 0 2px var(--accent),0 0 0 5px color-mix(in srgb,var(--accent) 20%,transparent)}
+.inp i{color:var(--mute);font-size:18px}
+.inp input{flex:1;border:0;background:none;outline:none;font:16px var(--sans);color:var(--ink);caret-color:var(--accent)}
+.inp.cli input{font-family:var(--mono)}
+.inp.cli b{font:500 16px var(--mono);color:var(--accent-ink)}
+.err .inp{box-shadow:inset 0 0 0 1px var(--err)}
+.err small{color:light-dark(#B23A4D,#F7A1AD);font-size:13px}
+.ctrls{display:grid;gap:12px}
+.cr{display:flex;align-items:center;gap:12px;font-size:15px;cursor:pointer;min-height:32px}
+.sw2{appearance:none;flex:none;width:48px;height:28px;border-radius:99px;position:relative;cursor:pointer;margin:0;background:color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:inset 0 1px 2px rgba(0,0,0,.18);transition:background .25s}
+.sw2::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:linear-gradient(#fff,#f1ecf3);box-shadow:0 2px 6px rgba(0,0,0,.25),inset 0 -1px 0 rgba(0,0,0,.08);transition:transform var(--dur) var(--spring)}
+.sw2:checked{background:var(--accent)}.sw2:checked::after{transform:translateX(20px)}
+.ck{appearance:none;flex:none;width:22px;height:22px;margin:0;border-radius:7px;cursor:pointer;display:grid;place-items:center;background:var(--solid2);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 30%,transparent);transition:background .2s,transform var(--dur) var(--spring)}
+.ck:checked{background:var(--accent);box-shadow:inset 0 1px 0 #fff8}
+.ck:checked::after{content:"";width:6px;height:11px;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.ck:active{transform:scale(.9)}
+.rd{border-radius:50%}.rd:checked::after{width:8px;height:8px;border:0;border-radius:50%;background:var(--on-accent);transform:none}
+.sld{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;appearance:none;height:6px;border-radius:9px;background:linear-gradient(var(--accent),var(--accent)) 0/var(--v,60%) 100% no-repeat,color-mix(in srgb,var(--ink) 14%,transparent);cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(#fff,#f1ecf3);box-shadow:0 2px 8px rgba(0,0,0,.3);border:0}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);border:0}
+.sld output{font:14px var(--mono);color:var(--mute);width:3.5ch;text-align:right}
+.seg-c{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.seg-c .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:10px;background:var(--solid);box-shadow:0 2px 8px rgba(0,0,0,.15),inset 0 1px 0 var(--edge-t);transition:transform var(--dur) var(--spring)}
+.seg-c button{position:relative;z-index:1;border:0;background:none;height:36px;cursor:pointer;font-size:15px;font-weight:500;color:var(--mute)}
+.seg-c button[aria-selected=true]{color:var(--ink)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.bd{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.bd::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.spin{display:flex;align-items:center;gap:12px;font:14px var(--mono);color:var(--mute)}
+.spin b{color:var(--accent-ink);font-weight:500}
+.term{border-radius:16px;overflow:hidden;background:light-dark(#2A2236,#120F1A);color:#ECE6F5;font:14px/1.7 var(--mono)}
+.term .th{display:flex;align-items:center;gap:6px;padding:10px 12px;background:rgba(255,255,255,.05)}
+.term .th span{margin-left:8px;font-size:13px;color:#A99FBB}
+.term pre{margin:0;padding:12px 16px 16px;overflow-x:auto}
+.term .k{color:#F6A06B}.term .s{color:#A6E3C6}.term .c{color:#8A7F96}.term .f{color:#C7BDF8}
+
+/* motion */
+.motion{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
+.mstage{border-radius:20px;min-height:300px;display:grid;place-items:center;padding:20px}
+.morph{overflow:hidden;width:180px;height:48px;border-radius:24px;cursor:pointer;border:0;padding:0;text-align:left;transition:width var(--dur) var(--spring),height var(--dur) var(--spring),border-radius var(--dur) var(--spring)}
+.morph .lbl{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;font-weight:500;transition:opacity .2s}
+.morph .menu{opacity:0;padding:6px;transition:opacity .2s;display:grid;gap:2px;margin-top:-48px}
+.morph.open{width:260px;height:236px;border-radius:20px}
+.morph.open .lbl{opacity:0}
+.morph.open .menu{opacity:1;transition-delay:.15s}
+.durs{display:grid;gap:10px}
+.dur{display:grid;grid-template-columns:80px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:15px}
+.dur span{font:13px var(--mono);color:var(--mute)}
+.dur .track{height:28px;border-radius:9px;background:color-mix(in srgb,var(--ink) 7%,transparent);position:relative;overflow:hidden}
+.dur .dot{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:7px;background:var(--accent);box-shadow:inset 0 1px 0 #fff9}
+.durs.go .dot{left:calc(100% - 25px);transition:left var(--d) var(--e)}
+.foot{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:14px;color:var(--mute)}
+
+/* área de toque: no toque, todo controle tem pelo menos 48 x 48 px, sem mudar o desenho */
+@media (pointer:coarse){
+.btn,.si,.seg-c button,.wsw button,.selrow button,.accrow .dot,.nav a{position:relative}
+.btn::before,.si::before,.seg-c button::before,.wsw button::before,.selrow button::before,.accrow .dot::before,.nav a::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%)}
+.cr{min-height:48px}
+.sw2,.ck{position:relative}
+}
+/* decididos: cantos suaves e sombra colorida */
+.nav{border-radius:var(--rb)}.nav a,.si,.srch,.opt{border-radius:var(--rs)}
+.win,.cmd,.mats,.mat,.sw,.panel,.type,.onwall,.term,.mstage{border-radius:var(--rb)}
+.main,.card,.toast,.st,.inp,.seg-c,.morph{border-radius:var(--r)}
+.card .ic,.seg-c .ind,.dur .track,kbd{border-radius:var(--rs)}
+.status .seg,.ck,.dur .dot{border-radius:4px}.rd{border-radius:50%}
+.morph.open{border-radius:var(--rb)}
+.win{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 50%,transparent),0 0 70px color-mix(in srgb,var(--accent) 45%,transparent),var(--shadow)}
+@media (max-width:760px){
+.wbody{grid-template-columns:minmax(0,1fr)}.side{display:none}
+.cmd{position:relative;right:auto;bottom:auto;width:auto;margin:12px 0 0}
+.toast{top:auto;bottom:auto;position:relative;right:auto;margin:12px 0 0;width:max-content;max-width:100%}
+.tb .srch{display:none}.ty{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media (prefers-reduced-motion:reduce){.bub{top:var(--y)}*,*::before,*::after{animation:none!important;transition-duration:.15s!important;transition-timing-function:ease!important}}
+</style>
+</head>
+<body>
+
+<header class="wall band hero" id="top">
+  <nav class="nav g fino" aria-label="Seções">
+    <span class="logo"><span class="mark"></span>Maktub</span>
+    <div class="links">
+      <a href="#material">Material</a><a href="#cor">Cor</a><a href="#tipo">Tipo</a><a href="#icones">Ícones</a><a href="#componentes">Componentes</a><a href="#movimento">Movimento</a>
+    </div>
+  </nav>
+
+  <div class="hero-t">
+    <h1>Maktub</h1>
+    <p class="lead">Amostra com o que já foi decidido: vidro Terminal, Ubuntu Sans, cantos suaves, mola suave, botão gel leve, barra de status, granulado e sombra colorida. A lava lamp é o fundo padrão; bolhas e LCD são opção, e o LCD também entra sozinho com bateria baixa. Testa os eventos: o fundo reage quando algo dá certo, dá errado ou pede atenção.</p>
+    <div class="wsw g fino" role="group" aria-label="Fundo"><button data-w="lava"><i class="ph ph-lamp"></i>Lava lamp</button><button data-w="bolhas"><i class="ph ph-circles-three"></i>Bolhas</button><button data-w="crt"><i class="ph ph-monitor"></i>LCD</button></div>
+    <p class="savernote" id="saver" hidden><i class="ph ph-battery-low"></i>Bateria baixa: o fundo virou o LCD pra economizar.</p>
+    <div class="evbar" id="evbar"><span style="color:rgba(255,255,255,.85)">Evento:</span><button data-ev="ok" style="--c:#22C55E"><i class="ph ph-check"></i>Deu certo</button><button data-ev="err" style="--c:#FF3B4E"><i class="ph ph-x"></i>Deu errado</button><button data-ev="warn" style="--c:#FFB020"><i class="ph ph-warning"></i>Atenção</button></div>
+  </div>
+
+  <div class="stage">
+    <div class="win g grosso">
+      <div class="tb">
+        <div class="ctl"><i style="--c:#F27A8A"></i><i style="--c:#F2C46B"></i><i style="--c:#8FD9B6"></i></div>
+        <div class="ttl">Projetos</div>
+        <div class="srch"><i class="ph ph-magnifying-glass"></i>Buscar <kbd>Ctrl K</kbd></div>
+      </div>
+      <div class="wbody">
+        <nav class="side" aria-label="App de exemplo">
+          <button class="si"><i class="ph ph-house"></i>Início</button>
+          <button class="si on"><i class="ph-fill ph-folder-simple"></i>Projetos<small>3</small></button>
+          <button class="si"><i class="ph ph-terminal-window"></i>Terminal</button>
+          <button class="si"><i class="ph ph-palette"></i>Temas</button>
+          <div class="sh">Plataformas</div>
+          <button class="si"><i class="ph ph-device-mobile"></i>iPhone e iPad</button>
+          <button class="si"><i class="ph ph-android-logo"></i>Android</button>
+          <button class="si"><i class="ph ph-windows-logo"></i>Windows</button>
+          <button class="si"><i class="ph ph-globe"></i>Web</button>
+        </nav>
+        <section class="main">
+          <div class="mh"><h3>Projetos</h3><button class="btn pri"><i class="ph ph-plus"></i>Novo</button></div>
+          <div class="cards" id="cards"></div>
+        </section>
+      </div>
+      <div class="status">
+        <span class="seg a" id="pname">BRASA</span><span class="seg">~/maktub/projetos</span><span class="seg"><i class="ph ph-git-branch"></i> main</span><span class="sp"></span><span>3 projetos</span><span>UTF-8</span><span>12:04</span>
+      </div>
+    </div>
+    <div class="cmd g reg" aria-hidden="true">
+      <div class="prompt"><span class="p">&gt;</span>nova tela</div>
+      <div class="opt on"><i class="ph ph-plus-square"></i>Nova tela<kbd>Ctrl N</kbd></div>
+      <div class="opt"><i class="ph ph-terminal"></i>Abrir terminal<kbd>Ctrl T</kbd></div>
+      <div class="opt"><i class="ph ph-drop"></i>Trocar cor de destaque</div>
+    </div>
+    <div class="toast g fino" id="toast" aria-hidden="true"><i class="ph-fill ph-check-circle"></i>Projeto salvo</div>
+  </div>
+  <p class="note">Fundo, paleta e cor principal ainda estão em aberto: troca nos botões acima e na seção Paleta. A janela usa o vidro grosso, a paleta de comandos o regular e o aviso o fino.</p>
+</header>
+
+<section class="band" id="material">
+  <div class="in">
+    <h2>Vidro Terminal</h2>
+    <p class="lead">Vidro só no que flutua. Pouco blur, borda fina na cor principal com um brilho em volta e linhas de CRT bem leves. Três espessuras, mais o sólido pro conteúdo.</p>
+    <div class="mats wall">
+      <div class="stripe"><span>maktub</span></div>
+      <div class="mat g fino"><h3>Fino</h3><p>Barras, tooltips e avisos.</p><div class="v">blur 2 · tom 80%</div></div>
+      <div class="mat g reg"><h3>Regular</h3><p>Menus, popovers e cards flutuantes.</p><div class="v">blur 4 · tom 88%</div></div>
+      <div class="mat g grosso"><h3>Grosso</h3><p>Janelas, modais e barra lateral.</p><div class="v">blur 8 · tom 94%</div></div>
+      <div class="mat g solido"><h3>Sólido</h3><p>Conteúdo, listas e campos. Também é o plano B sem blur.</p><div class="v">sem blur · 100%</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cor" style="background:var(--bg2)">
+  <div class="in">
+    <h2>Paleta e cor principal</h2>
+    <p class="lead">As oficiais são as 4 do Catppuccin. Ubuntu, Aero e Fósforo ficam como extras, os temas mais famosos do VS Code também, e qualquer pessoa pode criar a própria lá embaixo. Dá pra trocar a cor principal por cima de qualquer uma. A página inteira muda junto, inclusive o fundo.</p>
+    <div class="acc" id="pals"></div>
+    <div class="accrow"><b>Cor principal</b><input type="color" id="accpick" aria-label="Escolher a cor principal"><button class="dot sysdot" id="sysdot" title="Cor do sistema" aria-label="Cor do sistema" aria-pressed="false" hidden><i class="ph ph-device-mobile"></i></button><span id="dots" style="display:contents"></span><button class="btn sec" id="accreset"><i class="ph ph-arrow-counter-clockwise"></i>Padrão</button><small id="sysnote">A primeira bolinha é a cor do sistema; as outras são os tons do Catppuccin.</small></div>
+    <div class="accrow"><b>Cor do fundo</b><input type="color" id="wcpick" aria-label="Escolher a cor do fundo"><button class="dot sysdot" id="wsysdot" title="Cor do sistema" aria-label="Fundo na cor do sistema" aria-pressed="false" hidden><i class="ph ph-device-mobile"></i></button><span id="wdots" style="display:contents"></span><button class="btn sec" id="wcreset"><i class="ph ph-link"></i>Igual à principal</button><small>Pinta a lava, os raios das bolhas e o LCD, sem mexer nos botões. Os eventos continuam por cima.</small></div>
+    <div class="maker" id="maker"><h3>Criar sua paleta</h3><p>Escolhe 5 cores e o resto sai sozinho: superfícies, texto suave, bordas, fundo e o texto em cima da cor principal. Os selos mostram se o contraste passa.</p><div class="mk-in"><label><input type="color" data-k="bg">Fundo</label><label><input type="color" data-k="ink">Texto</label><label><input type="color" data-k="accent">Cor principal</label><label><input type="color" data-k="acc2">Destaque 2</label><label><input type="color" data-k="acc3">Destaque 3</label></div><div class="mk-ck" id="mkck"></div><div class="mk-acts"><button class="btn sec" id="mkfrom"><i class="ph ph-copy-simple"></i>Começar da paleta atual</button><button class="btn sec" id="mkcopy"><i class="ph ph-brackets-curly"></i>Copiar tokens</button><span id="mkok" aria-live="polite" style="color:var(--mute);font-size:14px"></span></div></div>
+    <div class="row2">
+      <div class="panel">
+        <h3>Tokens da paleta</h3>
+        <div class="toks" id="toks"></div>
+      </div>
+      <div class="panel">
+        <h3>Estados</h3>
+        <div class="states">
+          <div class="st" style="--c:#7FD49B"><i class="ph-fill ph-check-circle"></i>Sucesso<span>#7FD49B</span></div>
+          <div class="st" style="--c:#F2C46B"><i class="ph-fill ph-warning"></i>Aviso<span>#F2C46B</span></div>
+          <div class="st" style="--c:#F27A8A"><i class="ph-fill ph-x-circle"></i>Erro<span>#F27A8A</span></div>
+          <div class="st" style="--c:#7FB8F0"><i class="ph-fill ph-info"></i>Info<span>#7FB8F0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tipo">
+  <div class="in">
+    <h2>Ubuntu Sans com voz de terminal</h2>
+    <p class="lead">Sans pra interface, mono pra dado, comando e código.</p>
+    <div class="type" id="type"></div>
+  </div>
+</section>
+
+<section class="band" id="icones" style="background:var(--bg2)">
+  <div class="in">
+    <h2>Ícones pela equação</h2>
+    <p class="lead">O traço do ícone acompanha o texto do lado. Uma conta só, usada em todo lugar: sai o peso do Phosphor mais perto do traço calculado. Selecionado fica preenchido.</p>
+    <div class="eq">
+      <code>t = s × (0,06 + 0,06 × N) + 0,4</code>
+      <p><b>t</b> é o traço desejado em px · <b>s</b> é o tamanho da fonte do texto ao lado, em px · <b>N</b> vale 1 se o texto está em negrito e 0 se não.</p>
+      <p>Cada peso do Phosphor tem traço <b>I × k ÷ 256</b>, com I o tamanho do ícone e k = 8 fino, 12 leve, 16 regular, 24 negrito. Vence o peso com menor <b>|ln(traço ÷ t)|</b>. O 0,4 deixa texto pequeno com traço mais firme, e a parte proporcional afina os ícones grandes.</p>
+    </div>
+    <div class="itab"><table><thead><tr><th>Fonte</th><th>Normal</th><th>Negrito</th></tr></thead><tbody id="itab"></tbody></table></div>
+    <div class="selrow" id="selrow" role="group" aria-label="Exemplo de seleção">
+      <button aria-pressed="true"><i data-ic="house"></i>Início</button><button aria-pressed="false"><i data-ic="star"></i>Favoritos</button><button aria-pressed="false"><i data-ic="bell"></i>Avisos</button><button aria-pressed="false"><i data-ic="gear-six"></i>Ajustes</button>
+    </div>
+    <p class="note" style="margin-top:8px">Clica nos botões: o selecionado troca pra versão preenchida.</p>
+  </div>
+</section>
+
+<section class="band" id="componentes">
+  <div class="in">
+    <h2>Componentes</h2>
+    <p class="lead">Botão principal no estilo gel leve. Passa o mouse: os botões sobem um pouco e acendem. Clica pra sentir a mola suave.</p>
+    <div class="comps">
+      <div class="panel">
+        <h3>Botões</h3>
+        <div class="btns">
+          <button class="btn pri"><i class="ph ph-rocket-launch"></i>Primário</button>
+          <button class="btn sec">Secundário</button>
+          <button class="btn gh">Fantasma</button>
+          <button class="btn dng"><i class="ph ph-trash"></i>Excluir</button>
+        </div>
+        <div class="onwall wall">
+          <button class="btn g fino glassbtn"><i class="ph ph-share-network"></i>Vidro</button>
+          <button class="btn g fino glassbtn" aria-label="Favoritar"><i class="ph ph-heart"></i></button>
+          <button class="btn g fino glassbtn" aria-label="Mais opções"><i class="ph ph-dots-three"></i></button>
+        </div>
+        <div class="sizes">
+          <button class="btn pri p">P 30</button><button class="btn pri">M 36</button><button class="btn pri gg">G 44</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Campos</h3>
+        <div class="field"><label for="f-nome">Nome do projeto</label><div class="inp"><i class="ph ph-folder-simple"></i><input id="f-nome" value="Site Maktub"></div></div>
+        <div class="field"><label for="f-cmd">Comando</label><div class="inp cli"><b>&gt;</b><input id="f-cmd" placeholder="digite um comando" value="build --all"></div></div>
+        <div class="field err"><label for="f-mail">E-mail</label><div class="inp"><i class="ph ph-at"></i><input id="f-mail" value="ana@"></div><small>Falta o domínio depois do @.</small></div>
+      </div>
+
+      <div class="panel">
+        <h3>Seleção</h3>
+        <div class="ctrls">
+          <label class="cr"><input type="checkbox" class="sw2" id="c-blur" checked>Blur nas superfícies</label>
+          <label class="cr"><input type="checkbox" class="sw2" id="c-som">Som da interface</label>
+          <label class="cr"><input type="checkbox" class="ck" id="c-ios" checked>iPhone, iPad e Mac</label>
+          <label class="cr"><input type="checkbox" class="ck" id="c-and" checked>Android</label>
+          <label class="cr"><input type="radio" name="dens" class="ck rd" id="r-conf" checked>Confortável</label>
+          <label class="cr"><input type="radio" name="dens" class="ck rd" id="r-comp">Compacto</label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Ajuste, abas e status</h3>
+        <div class="sld"><i class="ph ph-sun-dim"></i><input type="range" id="s-tom" min="0" max="100" value="65" aria-label="Opacidade do vidro"><output id="o-tom">65%</output></div>
+        <div class="seg-c" role="tablist" id="tabs"><span class="ind"></span><button role="tab" aria-selected="true">Dia</button><button role="tab" aria-selected="false">Semana</button><button role="tab" aria-selected="false">Mês</button></div>
+        <div class="badges"><span class="bd" style="--c:#7FD49B">No ar</span><span class="bd" style="--c:#F2C46B">Revisão</span><span class="bd" style="--c:#F27A8A">Falhou</span><span class="bd" style="--c:#B4A7F5">Rascunho</span></div>
+        <div class="spin"><b id="spin">⠋</b>compilando componentes<span id="pct">42%</span></div>
+        <div class="bar"><b id="pbar" style="width:42%"></b></div>
+      </div>
+
+      <div class="panel" style="grid-column:1/-1">
+        <h3>Bloco de terminal</h3>
+        <div class="term">
+          <div class="th"><div class="ctl"><i style="--c:#F27A8A"></i><i style="--c:#F2C46B"></i><i style="--c:#8FD9B6"></i></div><span>Button.swift</span></div>
+<pre><span class="c">// o mesmo botão em SwiftUI, Compose, Rust e web</span>
+<span class="k">MkButton</span>(<span class="s">"Publicar"</span>, icon: .<span class="f">rocket</span>, style: .<span class="f">primary</span>) {
+    publish()
+}
+.<span class="f">mkMaterial</span>(.<span class="f">fino</span>)</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="movimento">
+  <div class="in">
+    <h2>Mola suave</h2>
+    <p class="lead">Leve balanço em 420 ms. O vidro se transforma de um formato no outro: clica no botão pra ele virar menu.</p>
+    <div class="motion">
+      <div class="mstage wall">
+        <button class="morph g reg" id="morph" aria-expanded="false">
+          <div class="lbl"><i class="ph ph-share-network"></i>Compartilhar</div>
+          <div class="menu">
+            <div class="opt"><i class="ph ph-link"></i>Copiar link</div>
+            <div class="opt"><i class="ph ph-envelope-simple"></i>Enviar por e-mail</div>
+            <div class="opt"><i class="ph ph-export"></i>Exportar</div>
+            <div class="opt"><i class="ph ph-terminal"></i>Copiar comando</div>
+          </div>
+        </button>
+      </div>
+      <div class="panel">
+        <h3>Durações e curvas</h3>
+        <div class="durs" id="durs"></div>
+        <button class="btn sec" id="play" style="align-self:flex-start;margin-top:16px"><i class="ph ph-play"></i>Rodar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <span>Maktub · amostra v0.2</span>
+  <span>Fonte Ubuntu Sans (OFL) · Ícones Phosphor (MIT), peso pela equação</span>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const root=document.documentElement;
+/* Maktub: traço do ícone pela equação t = s·(0,06 + 0,06·N) + 0,4 (s = fonte em px, N = 1 se negrito)
+   o peso Phosphor escolhido é o que tem o traço (I·k/256) mais perto de t; selecionado fica preenchido */
+const MK_K=[["ph-thin",8],["ph-light",12],["ph",16],["ph-bold",24]];
+const mkStroke=(s,N)=>s*(.06+.06*N)+.4;
+const mkWeight=(s,N,I)=>{const t=mkStroke(s,N);let b="ph",d=1e9;for(const[c,k]of MK_K){const x=Math.abs(Math.log(I*k/256/t));if(x<d){d=x;b=c}}return b};
+const MK_SEL='.on,[aria-pressed="true"],[aria-selected="true"]';
+function mkIcons(scope){(scope||document).querySelectorAll("i[data-ic]").forEach(i=>{const cs=getComputedStyle(i.parentElement);const I=parseFloat(getComputedStyle(i).fontSize),txt=[...i.parentElement.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()),s=txt?parseFloat(cs.fontSize):I/1.25,N=+(txt&&parseInt(cs.fontWeight)>=600);const w=i.closest(MK_SEL)?"ph-fill":mkWeight(s,N,I);const c=`${w} ph-${i.dataset.ic}`;if(i.className!==c)i.className=c})}
+
+const WEIGHTS=["ph","ph-thin","ph-light","ph-bold","ph-fill","ph-duotone"];
+document.querySelectorAll('i[class*="ph-"]').forEach(i=>{const n=[...i.classList].find(c=>c.startsWith("ph-")&&!WEIGHTS.includes(c));if(n)i.dataset.ic=n.slice(3)});
+const NOME={"ph":"regular","ph-thin":"fino","ph-light":"leve","ph-bold":"negrito"};
+$("#itab").innerHTML=[11,12,14,16,20,24,32,48,64].map(z=>`<tr><th style="font-weight:500">${z} px</th>${[0,1].map(N=>`<td><span class="ismp" style="font-size:${z}px;font-weight:${N?700:400}"><i data-ic="folder-simple"></i>Aa</span><small>${NOME[mkWeight(z,N,z*1.25)]} · t ${mkStroke(z,N).toFixed(2).replace(".",",")}</small></td>`).join("")}</tr>`).join("");
+$("#selrow").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#selrow").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));chime(1)});
+let mkq=0;new MutationObserver(()=>{if(!mkq)mkq=requestAnimationFrame(()=>{mkq=0;mkIcons()})}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["class","aria-pressed","aria-selected"]});
+
+
+const projects=[
+  {n:"App Financeiro",ic:"ph-wallet",c:"accent",p:72,tags:["iOS","Android"],t:"há 2 h"},
+  {n:"Site Maktub",ic:"ph-globe",c:"acc2",p:45,tags:["Web"],t:"ontem"},
+  {n:"Ferramenta CLI",ic:"ph-terminal-window",c:"acc3",p:88,tags:["Windows","Rust"],t:"há 3 dias"}
+];
+const PALS=[
+ {"n": "Catppuccin Mocha", "grp": "Oficiais · Catppuccin", "sc": "dark", "bg": "#11111B", "surf": "#181825", "surf2": "#1E1E2E", "ink": "#CDD6F4", "mute": "#A6ADC8", "accent": "#CBA6F7", "on": "#0B0B0B", "acc2": "#F5C2E7", "acc3": "#94E2D5", "base": "#11111B", "line": "rgba(205,214,244,0.09)"},
+ {"n": "Catppuccin Macchiato", "grp": "Oficiais · Catppuccin", "sc": "dark", "bg": "#181926", "surf": "#1E2030", "surf2": "#24273A", "ink": "#CAD3F5", "mute": "#A5ADCB", "accent": "#C6A0F6", "on": "#0B0B0B", "acc2": "#F5BDE6", "acc3": "#8BD5CA", "base": "#181926", "line": "rgba(202,211,245,0.09)"},
+ {"n": "Catppuccin Frappé", "grp": "Oficiais · Catppuccin", "sc": "dark", "bg": "#232634", "surf": "#292C3C", "surf2": "#303446", "ink": "#C6D0F5", "mute": "#A5ADCE", "accent": "#CA9EE6", "on": "#0B0B0B", "acc2": "#F4B8E4", "acc3": "#81C8BE", "base": "#232634", "line": "rgba(198,208,245,0.09)"},
+ {"n": "Catppuccin Latte", "grp": "Oficiais · Catppuccin", "sc": "light", "bg": "#EFF1F5", "surf": "#FFFFFF", "surf2": "#E6E9EF", "ink": "#4C4F69", "mute": "#63667B", "accent": "#8839EF", "on": "#FFFFFF", "acc2": "#D361B5", "acc3": "#179299", "base": "#BCC0CC", "line": "rgba(76,79,105,0.12)"},
+ {"n": "Ubuntu", "grp": "Extras", "sc": "dark", "bg": "#2A0F22", "surf": "#35192C", "surf2": "#402236", "ink": "#F7EDF3", "mute": "#C6AEBE", "accent": "#EE6A2F", "on": "#0B0B0B", "acc2": "#F2A65A", "acc3": "#C79BC0", "base": "#4A1239", "line": "rgba(247,237,243,0.09)"},
+ {"n": "Aero claro", "grp": "Extras", "sc": "light", "bg": "#EAF3F9", "surf": "#FFFFFF", "surf2": "#F1F7FB", "ink": "#10324A", "mute": "#4F6E85", "accent": "#0F6FA8", "on": "#FFFFFF", "acc2": "#2FA033", "acc3": "#3D96B1", "base": "#3FA4DC", "line": "rgba(16,50,74,0.12)"},
+ {"n": "Fósforo", "grp": "Extras", "sc": "dark", "bg": "#0E1210", "surf": "#151B17", "surf2": "#1B231E", "ink": "#D7F5DF", "mute": "#7FA08A", "accent": "#5BE38A", "on": "#0B0B0B", "acc2": "#F2C46B", "acc3": "#6CC7D9", "base": "#0B2416", "line": "rgba(215,245,223,0.09)"},
+ {"n": "Dracula", "grp": "Temas do VS Code", "sc": "dark", "bg": "#21222C", "surf": "#282A36", "surf2": "#343746", "ink": "#F8F8F2", "mute": "#A9B1D6", "accent": "#BD93F9", "on": "#0B0B0B", "acc2": "#FF79C6", "acc3": "#50FA7B", "base": "#191A21", "line": "rgba(248,248,242,0.09)"},
+ {"n": "One Dark Pro", "grp": "Temas do VS Code", "sc": "dark", "bg": "#21252B", "surf": "#282C34", "surf2": "#2C313A", "ink": "#D7DAE0", "mute": "#9DA5B4", "accent": "#61AFEF", "on": "#0B0B0B", "acc2": "#C678DD", "acc3": "#98C379", "base": "#1B1F24", "line": "rgba(215,218,224,0.09)"},
+ {"n": "Nord", "grp": "Temas do VS Code", "sc": "dark", "bg": "#2E3440", "surf": "#3B4252", "surf2": "#434C5E", "ink": "#ECEFF4", "mute": "#C0C8D6", "accent": "#88C0D0", "on": "#0B0B0B", "acc2": "#B48EAD", "acc3": "#A3BE8C", "base": "#242933", "line": "rgba(236,239,244,0.09)"},
+ {"n": "Gruvbox", "grp": "Temas do VS Code", "sc": "dark", "bg": "#1D2021", "surf": "#282828", "surf2": "#32302F", "ink": "#EBDBB2", "mute": "#BDAE93", "accent": "#FE8019", "on": "#0B0B0B", "acc2": "#D3869B", "acc3": "#8EC07C", "base": "#1D2021", "line": "rgba(235,219,178,0.09)"},
+ {"n": "Tokyo Night", "grp": "Temas do VS Code", "sc": "dark", "bg": "#16161E", "surf": "#1A1B26", "surf2": "#24283B", "ink": "#C0CAF5", "mute": "#9AA5CE", "accent": "#7AA2F7", "on": "#0B0B0B", "acc2": "#BB9AF7", "acc3": "#7DCFFF", "base": "#16161E", "line": "rgba(192,202,245,0.09)"},
+ {"n": "Solarized Dark", "grp": "Temas do VS Code", "sc": "dark", "bg": "#002B36", "surf": "#073642", "surf2": "#0A4250", "ink": "#EEE8D5", "mute": "#9DABAB", "accent": "#BE9218", "on": "#0B0B0B", "acc2": "#268BD2", "acc3": "#2AA198", "base": "#00212B", "line": "rgba(238,232,213,0.09)"},
+ {"n": "Solarized Light", "grp": "Temas do VS Code", "sc": "light", "bg": "#FDF6E3", "surf": "#FFFCF2", "surf2": "#EEE8D5", "ink": "#073642", "mute": "#546970", "accent": "#B03C0F", "on": "#FFFFFF", "acc2": "#268BD2", "acc3": "#269F96", "base": "#D9CFB0", "line": "rgba(7,54,66,0.12)"},
+ {"n": "GitHub Dark", "grp": "Temas do VS Code", "sc": "dark", "bg": "#010409", "surf": "#0D1117", "surf2": "#161B22", "ink": "#E6EDF3", "mute": "#9198A1", "accent": "#4493F8", "on": "#010409", "acc2": "#A371F7", "acc3": "#3FB950", "base": "#010409", "line": "rgba(230,237,243,0.09)"},
+ {"n": "GitHub Light", "grp": "Temas do VS Code", "sc": "light", "bg": "#F6F8FA", "surf": "#FFFFFF", "surf2": "#EAEEF2", "ink": "#1F2328", "mute": "#59636E", "accent": "#0969DA", "on": "#FFFFFF", "acc2": "#8250DF", "acc3": "#1A7F37", "base": "#D0D7DE", "line": "rgba(31,35,40,0.12)"},
+ {"n": "Monokai", "grp": "Temas do VS Code", "sc": "dark", "bg": "#1E1F1C", "surf": "#272822", "surf2": "#3E3D32", "ink": "#F8F8F2", "mute": "#B9B8AB", "accent": "#FF4384", "on": "#0B0B0B", "acc2": "#66D9EF", "acc3": "#A6E22E", "base": "#1A1A17", "line": "rgba(248,248,242,0.09)"},
+ {"n": "Night Owl", "grp": "Temas do VS Code", "sc": "dark", "bg": "#011627", "surf": "#0B2942", "surf2": "#13344F", "ink": "#D6DEEB", "mute": "#9DB1C8", "accent": "#82AAFF", "on": "#0B0B0B", "acc2": "#C792EA", "acc3": "#7FDBCA", "base": "#010E1A", "line": "rgba(214,222,235,0.09)"},
+ {"n": "Rosé Pine", "grp": "Temas do VS Code", "sc": "dark", "bg": "#191724", "surf": "#1F1D2E", "surf2": "#26233A", "ink": "#E0DEF4", "mute": "#A5A1C2", "accent": "#C4A7E7", "on": "#0B0B0B", "acc2": "#EBBCBA", "acc3": "#9CCFD8", "base": "#191724", "line": "rgba(224,222,244,0.09)"},
+ {"n":"Sua paleta","grp":"Sua paleta","custom":1}
+];
+const CTP=[["Rosewater","#F5E0DC"],["Flamingo","#F2CDCD"],["Pink","#F5C2E7"],["Mauve","#CBA6F7"],["Red","#F38BA8"],["Maroon","#EBA0AC"],["Peach","#FAB387"],["Yellow","#F9E2AF"],["Green","#A6E3A1"],["Teal","#94E2D5"],["Sky","#89DCEB"],["Sapphire","#74C7EC"],["Blue","#89B4FA"],["Lavender","#B4BEFE"]];
+const hex=h=>{h=(h||"").trim();const m=h.match(/^rgba?\(([^)]+)\)/);if(m){const v=m[1].split(/[ ,\/]+/).map(parseFloat);return[v[0]/255,v[1]/255,v[2]/255]}h=h.replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");const n=parseInt(h,16);return isNaN(n)?null:[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};
+const onFor=h=>{const c=hex(h);if(!c)return"#fff";const L=c.map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);const Y=.2126*L[0]+.7152*L[1]+.0722*L[2];/* o que tiver mais contraste: branco ou quase preto */return 1.05/(Y+.05)>=(Y+.05)/.0595?"#FFFFFF":"#1A1625"};
+/* padrão: Mocha ou Latte seguindo o tema do sistema, cor principal Sky; o resto é opção */
+let st={w:"lava",p:-1,acc:null,accN:null,wc:null};
+const CTPN=Object.fromEntries(CTP),CTPL={"Rosewater":"#9F5343","Flamingo":"#AA4B4D","Pink":"#AC3C91","Mauve":"#8738EE","Red":"#D10C38","Maroon":"#C9253C","Peach":"#C72D00","Yellow":"#A15500","Green":"#0D7A00","Teal":"#00757C","Sky":"#006EAB","Sapphire":"#007388","Blue":"#145DEB","Lavender":"#4E5ED0"};
+/* cor do sistema: Android (Material You), Windows e Mac deixam a pessoa escolher uma cor de destaque.
+   No navegador ela chega pela cor CSS AccentColor (quando o navegador mostra); nos apps, pela API de cada sistema.
+   Com cor do sistema, ela vira a cor principal e a do fundo padrão; sem ela, o padrão é o Sky. */
+const SYS=(()=>{const lin=v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4;
+ const rgb=h=>{h=h.replace("#","");return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255)};
+ const L=h=>{const c=rgb(h).map(lin);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ const cr=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ const hx=c=>"#"+c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,"0")).join("").toUpperCase();
+ const mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return hx(x.map((v,i)=>v+(y[i]-v)*t))};
+ const read=()=>{if(!window.CSS?.supports?.("color","AccentColor"))return null;const e=document.createElement("i");e.style.cssText="color:AccentColor;display:none";document.body.appendChild(e);const m=getComputedStyle(e).color.match(/[\d.]+/g);e.remove();if(!m||m.length<3)return null;const c=hx(m.slice(0,3).map(v=>v/255));
+  /* #0075FF é o azul fixo do Chrome quando ele esconde a cor de verdade: aí conta como "sem cor do sistema" */
+  return c==="#0075FF"?null:c};
+ /* deixa a cor do sistema legível na paleta: clareia no tema escuro e escurece no claro até 4,5:1 */
+ const ok=(o,bgs)=>Math.min(...bgs.map(b=>cr(o,b)))>=4.5&&Math.max(cr(o,"#FFFFFF"),cr(o,"#1A1625"))>=4.5;
+ /* e o texto em cima dela (branco ou quase preto) também passa de 4,5:1 */
+ const fit=(c,bgs)=>{const pole=cr("#FFFFFF",bgs[0])>cr("#000000",bgs[0])?"#FFFFFF":"#000000";let o=c;for(let t=.04;t<=1.001&&!ok(o,bgs);t+=.04)o=mix(c,pole,t);return o};
+ const S={read,fit,color:read(),watch(f){const u=()=>{const c=read();if(c!==S.color){S.color=c;f()}};addEventListener("focus",u);document.addEventListener("visibilitychange",u)}};return S})();
+const mqDark=matchMedia("(prefers-color-scheme: dark)");
+const curI=()=>st.p<0?(mqDark.matches?0:3):st.p;
+const palName=()=>PALS[curI()].n;
+const sysOn=()=>!st.acc&&!st.accN&&!!SYS.color;
+const accName=p=>st.acc||sysOn()?null:(st.accN||(p.n.startsWith("Catppuccin")?"Sky":null));
+const accFor=p=>{if(st.acc)return st.acc;if(sysOn())return SYS.fit(SYS.color,[p.bg,p.surf]);const n=accName(p);if(!n)return p.accent;return p.sc==="light"?CTPL[n]:CTPN[n]};
+const wallCol=()=>st.wc==="sys"?SYS.color:st.wc;
+let saver=false;
+/* criador de paleta: 5 cores viram a paleta inteira */
+const CUST=PALS.length-1;
+const toH=c=>"#"+c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,"0")).join("").toUpperCase();
+const mixH=(a,b,t)=>{const x=hex(a),y=hex(b);return toH(x.map((v,i)=>v+(y[i]-v)*t))};
+const lum=h=>{const c=hex(h).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const crat=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+let MK={bg:"#1E1E2E",ink:"#CDD6F4",accent:"#FAB387",acc2:"#F38BA8",acc3:"#A6E3A1"};
+try{const d=JSON.parse(localStorage.getItem("mk-paleta")||"null");if(d&&["bg","ink","accent","acc2","acc3"].every(k=>/^#[0-9a-f]{6}$/i.test(d[k]||"")))MK=d}catch(e){}
+function derive(m){const dark=lum(m.bg)<.4,c=hex(m.ink).map(v=>Math.round(v*255));
+ return{n:"Sua paleta",grp:"Sua paleta",custom:1,sc:dark?"dark":"light",bg:m.bg,surf:dark?mixH(m.bg,m.ink,.05):mixH(m.bg,"#FFFFFF",.7),surf2:dark?mixH(m.bg,m.ink,.1):mixH(m.bg,m.ink,.05),ink:m.ink,mute:mixH(m.ink,m.bg,.32),accent:m.accent,on:[m.bg,"#FFFFFF","#0B0B0B"].sort((x,y)=>crat(y,m.accent)-crat(x,m.accent))[0],acc2:m.acc2,acc3:m.acc3,base:dark?mixH(m.bg,"#000000",.25):mixH(m.bg,m.accent,.35),line:`rgba(${c.join(",")},${dark?.09:.12})`}}
+PALS[CUST]=derive(MK);
+const swGrad=p=>`linear-gradient(90deg,${p.bg} 0 34%,${p.surf2} 34% 52%,${p.accent} 52% 70%,${p.acc2} 70% 85%,${p.acc3} 85%)`;
+function mkSync(){PALS[CUST]=derive(MK);const v=PALS[CUST];const card=document.querySelector(`#pals .sw[data-p="${CUST}"]`);if(card)card.style.setProperty("--c",swGrad(v));
+ document.querySelectorAll("#maker input[data-k]").forEach(i=>i.value=MK[i.dataset.k].toLowerCase());
+ const ck=(n,a,b)=>{const r=crat(a,b);return`<span class="${r>=4.5?"ok":"no"}">${n} ${r.toFixed(1).replace(".",",")}:1 ${r>=4.5?"✓":"✗"}</span>`};
+ $("#mkck").innerHTML=ck("texto/fundo",v.ink,v.bg)+ck("texto suave/superfície",v.mute,v.surf)+ck("texto/cor principal",v.on,v.accent);
+ try{localStorage.setItem("mk-paleta",JSON.stringify(MK))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem("mk-amostra5")||"null");if(d){if(["crt","bolhas","lava"].includes(d.w))st.w=d.w;if(d.p===-1||PALS[d.p])st.p=d.p;if(CTPN[d.accN])st.accN=d.accN;if(/^#[0-9a-f]{6}$/i.test(d.acc||""))st.acc=d.acc;if(/^#[0-9a-f]{6}$/i.test(d.wc||"")||d.wc==="sys")st.wc=d.wc}}catch(e){}
+$("#pals").innerHTML=`<h3 class="ogrp">Padrão</h3><button class="sw" data-p="-1" aria-pressed="false" style="--c:linear-gradient(90deg,#11111B 0 50%,#EFF1F5 50%)"><div class="c"></div><div class="t">Automático<span>Mocha no escuro, Latte no claro: segue o sistema</span></div></button>`+PALS.map((p,k)=>(!k||PALS[k-1].grp!==p.grp?`<h3 class="ogrp">${p.grp}</h3>`:"")+`<button class="sw" data-p="${k}" aria-pressed="false" style="--c:${swGrad(p)}"><div class="c"></div><div class="t">${p.n}<span>${p.sc==="light"?"claro":"escuro"}</span></div></button>`).join("");
+$("#wdots").innerHTML=CTP.map(([n,c])=>`<button class="dot" data-wc="${c}" style="--c:${c}" title="${n}" aria-label="Fundo ${n}" aria-pressed="false"></button>`).join("");
+$("#dots").innerHTML=CTP.map(([n,c])=>`<button class="dot" data-n="${n}" data-acc="${c}" style="--c:${c}" title="${n}" aria-label="${n}" aria-pressed="false"></button>`).join("");
+/* fundos: lava e bolhas em cada área com papel de parede */
+const bubs=n=>{let o="";for(let i=0;i<n;i++){const r=Math.random;o+=`<span class="bub" style="--x:${(r()*94).toFixed(1)}%;--y:${(10+r()*75).toFixed(0)}%;--s:${(5+r()*r()*18).toFixed(1)};--d:${(10+r()*10).toFixed(1)}s;--dl:-${(r()*20).toFixed(1)}s;--sw:${(4+r()*14).toFixed(0)}px;--r:${(r()*360).toFixed(0)}deg"><i></i></span>`}return o};
+document.querySelectorAll(".wall").forEach((w,k)=>w.insertAdjacentHTML("afterbegin",`<div class="lava"><canvas class="${k?"lavacopy":""}" ${k?"":'id="lavacv"'}></canvas></div><div class="bubl">${bubs(k?8:18)}</div><div class="crtl"></div>`));
+const tokRow=(n,c)=>`<div class="tok"><i style="--c:${c}"></i>${n}<span>${c.toUpperCase()}</span></div>`;
+function apply(){
+ const p=PALS[curI()];
+ ["bg","surf","surf2","ink","mute","line","base","acc2","acc3"].forEach(k=>root.style.setProperty("--"+k,p[k]));
+ const a=accFor(p);root.style.setProperty("--accent",a);root.style.setProperty("--on-accent",a===p.accent?p.on:onFor(a));
+ root.style.colorScheme=p.sc;
+ const w=saver?"crt":st.w;$("#saver").hidden=!saver;
+ root.classList.remove("w-crt","w-bolhas","w-lava");root.classList.add("w-"+w);
+ root.classList.toggle("lava-on",w==="lava");root.classList.toggle("bub-on",w==="bolhas");root.classList.toggle("crt-on",w==="crt");
+ document.querySelectorAll(".wsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===st.w));
+ document.querySelectorAll("#pals .sw").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===st.p));
+ const an=accName(p);document.querySelectorAll("#dots .dot").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n===an));
+ $("#accpick").value=a.toLowerCase();
+ const wcv=wallCol();
+ if(wcv)root.style.setProperty("--wcol",wcv);else root.style.removeProperty("--wcol");
+ $("#wcpick").value=(wcv||a).toLowerCase();$("#wcreset").disabled=!st.wc;
+ document.querySelectorAll("#wdots .dot").forEach(b=>b.setAttribute("aria-pressed",!!wcv&&st.wc!=="sys"&&b.dataset.wc.toLowerCase()===wcv.toLowerCase()));
+ for(const [id,on] of [["#sysdot",sysOn()],["#wsysdot",st.wc==="sys"&&!!SYS.color]]){const b=$(id);b.hidden=!SYS.color;if(SYS.color){b.style.setProperty("--c",SYS.color);b.style.color=onFor(SYS.color)}b.setAttribute("aria-pressed",on)}
+ $("#sysnote").textContent=SYS.color?"A primeira bolinha é a cor do sistema, que é o padrão; as outras são os tons do Catppuccin.":"Este navegador não mostra a cor do sistema, então o padrão é o Sky. As bolinhas são os tons do Catppuccin.";
+ $("#pname").textContent=p.n.toUpperCase();
+ const col={accent:a,acc2:p.acc2,acc3:p.acc3};
+ $("#cards").innerHTML=projects.map(q=>`<div class="card"><div class="ic" style="background:linear-gradient(rgba(255,255,255,.3),transparent 55%),${col[q.c]};color:${onFor(col[q.c])}"><i data-ic="${q.ic.slice(3)}"></i></div><h3>${q.n}</h3><div class="chips">${q.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div><div class="bar"><b style="width:${q.p}%"></b></div><div class="meta"><span>${q.p}% pronto</span><span>${q.t}</span></div></div>`).join("");
+ $("#toks").innerHTML=tokRow("Fundo",p.bg)+tokRow("Superfície",p.surf)+tokRow("Superfície 2",p.surf2)+tokRow("Texto",p.ink)+tokRow("Texto suave",p.mute)+tokRow("Principal",a)+tokRow("Destaque 2",p.acc2)+tokRow("Destaque 3",p.acc3);
+ window.lavaColors?.();
+ window.evPaint?.();
+ try{localStorage.setItem("mk-amostra5",JSON.stringify(st))}catch(e){}
+}
+document.addEventListener("click",e=>{
+ const w=e.target.closest(".wsw button");if(w){st.w=w.dataset.w;apply();chime(1);return}
+ const p=e.target.closest("#pals .sw");if(p){st.p=+p.dataset.p;apply();chime(1);return}
+ const d=e.target.closest("#dots .dot");if(d){st.accN=d.dataset.n;st.acc=null;apply();chime(1);return}
+ if(e.target.closest("#accreset")){st.acc=null;st.accN=null;apply()}
+ if(e.target.closest("#sysdot")){st.acc=null;st.accN=null;apply();chime(1);return}
+ if(e.target.closest("#wsysdot")){st.wc="sys";apply();chime(1);return}
+ const wd=e.target.closest("#wdots .dot");if(wd){st.wc=wd.dataset.wc;apply();chime(1);return}
+ if(e.target.closest("#wcreset")){st.wc=null;apply()}
+});
+
+/* eventos: deu certo (azul), deu errado (vermelho), atenção (amarelo) */
+const EV={ok:["#22C55E","Deu certo","check-circle"],err:["#FF3B4E","Deu errado","x-circle"],warn:["#FFB020","Atenção","warning"]};
+let evT;window.lavaEvent=0;
+const EVP={"Catppuccin Mocha":["#A6E3A1","#F38BA8","#F9E2AF"],"Catppuccin Macchiato":["#A6DA95","#ED8796","#EED49F"],"Catppuccin Frappé":["#A6D189","#E78284","#E5C890"],"Catppuccin Latte":["#3D9D28","#D20F39","#C77800"],"Ubuntu":["#3CC453","#F0453E","#F99B11"],"Aero claro":["#2E9E44","#D9363E","#C07D00"],"Fósforo":["#B4F06C","#FF6B6B","#F2C46B"],"Dracula":["#50FA7B","#FF5555","#F1FA8C"],"One Dark Pro":["#98C379","#E06C75","#E5C07B"],"Nord":["#A3BE8C","#D17179","#EBCB8B"],"Gruvbox":["#B8BB26","#FB4934","#FABD2F"],"Tokyo Night":["#9ECE6A","#F7768E","#E0AF68"],"Solarized Dark":["#859900","#E23934","#B58900"],"Solarized Light":["#849800","#DC322F","#B48800"],"GitHub Dark":["#3FB950","#F85149","#D29922"],"GitHub Light":["#1A7F37","#CF222E","#9A6700"],"Monokai":["#A6E22E","#F92672","#E6DB74"],"Night Owl":["#ADDB67","#EF5350","#ECC48D"],"Rosé Pine":["#9CCFD8","#EB6F92","#F6C177"]};
+/* cada paleta usa o próprio verde, vermelho e amarelo nos eventos */
+const evCols=()=>{const v=EVP[palName()]||["#22C55E","#FF3B4E","#FFB020"];return{ok:v[0],err:v[1],warn:v[2]}};
+window.evPaint=()=>{const c=evCols();document.querySelectorAll("#evbar [data-ev]").forEach(b=>b.style.setProperty("--c",c[b.dataset.ev]))};
+function mkEvent(k,scope,toast){let[c,t,ic]=EV[k];c=evCols()[k]||c;root.style.setProperty("--wacc",c);window.lavaEvent=performance.now()+3600;clearTimeout(evT);evT=setTimeout(()=>root.style.removeProperty("--wacc"),2400);
+ if(toast){const i=toast.querySelector("i");i.dataset.ic=ic;i.style.color=c;toast.lastChild.textContent=t;if(typeof mkIcons==="function")mkIcons(toast)}
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(scope).forEach(w=>{let f=w.querySelector(":scope>.evf");if(!f){f=document.createElement("div");f.className="evf";w.prepend(f)}f.style.setProperty("--evc",c+"66");f.animate([{opacity:0},{opacity:1,offset:.15},{opacity:0}],{duration:1600,easing:"ease-out"})})}
+$("#evbar").addEventListener("click",e=>{const b=e.target.closest("[data-ev]");if(b){mkEvent(b.dataset.ev,".wall",$("#toast"));chime(b.dataset.ev==="ok"?1:0)}});
+$("#maker").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;MK[k]=e.target.value.toUpperCase();mkSync();st.p=CUST;st.acc=null;apply()});
+$("#mkfrom").addEventListener("click",()=>{const o=PALS[curI()];if(o.custom)return;MK={bg:o.bg,ink:o.ink,accent:accFor(o),acc2:o.acc2,acc3:o.acc3};mkSync();st.p=CUST;st.acc=null;apply()});
+$("#mkcopy").addEventListener("click",async()=>{const v=PALS[CUST],t={};for(const k of ["bg","surf","surf2","ink","mute","accent","on","acc2","acc3","base","line"])t["mk.color."+k]=v[k];try{await navigator.clipboard.writeText(JSON.stringify(t,null,2));$("#mkok").textContent="Tokens copiados."}catch(e){$("#mkok").textContent="Não deu pra copiar."}});
+mkSync();
+
+$("#accpick").addEventListener("input",e=>{st.acc=e.target.value;st.accN=null;apply()});
+mqDark.addEventListener("change",()=>{if(st.p<0)apply()});
+SYS.watch(apply);
+/* modo economia: com bateria baixa e fora da tomada, o fundo vira o LCD, que não anima */
+navigator.getBattery?.().then(b=>{const u=()=>{const v=!b.charging&&b.level<=.2;if(v!==saver){saver=v;apply()}};u();b.addEventListener("levelchange",u);b.addEventListener("chargingchange",u)}).catch(()=>{});
+$("#wcpick").addEventListener("input",e=>{st.wc=e.target.value;apply()});
+
+const types=[
+  ["Display 64","Vidro que flutua",'font-size:clamp(40px,7vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.02em'],
+  ["Título 36","Projetos recentes",'font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-.01em'],
+  ["Título 28","Configurações da janela",'font-size:28px;font-weight:700;line-height:1.15'],
+  ["Título 22","Material e camadas",'font-size:22px;font-weight:500;line-height:1.2'],
+  ["Corpo 16","O vidro aparece só no que flutua sobre o conteúdo. Tudo que é leitura fica numa superfície sólida.",'font-size:16px;line-height:1.5'],
+  ["Legenda 13","Atualizado há 2 horas · 3 projetos",'font-size:13px;color:var(--mute)'],
+  ["Mono 14","$ mk build --platform ios,android,windows",'font:14px/1.5 var(--mono);color:var(--accent-ink)']
+];
+$("#type").innerHTML=types.map(t=>`<div class="ty"><small>${t[0]}</small><div style="${t[2]}">${t[1]}</div></div>`).join("");
+
+
+const s=$("#s-tom"),o=$("#o-tom");
+const upd=()=>{s.style.setProperty("--v",s.value+"%");o.textContent=s.value+"%";document.querySelectorAll(".mat.reg,.cmd").forEach(m=>m.style.setProperty("--op",s.value+"%"))};
+s.addEventListener("input",upd);upd();
+
+$("#c-blur").addEventListener("change",e=>{document.querySelectorAll(".g").forEach(g=>{g.style.backdropFilter=e.target.checked?"":"none";g.style.webkitBackdropFilter=e.target.checked?"":"none"})});
+
+const tabs=$("#tabs");
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const bs=[...tabs.querySelectorAll("button")];const k=bs.indexOf(b);bs.forEach(x=>x.setAttribute("aria-selected",x===b));tabs.querySelector(".ind").style.transform=`translateX(${k*100}%)`;chime(0)});
+
+const frames="⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏";let f=0,pct=42;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!reduce)setInterval(()=>{f=(f+1)%frames.length;$("#spin").textContent=frames[f];if(f===0){pct=pct>=100?8:pct+3;$("#pct").textContent=pct+"%";$("#pbar").style.width=pct+"%"}},90);
+
+const m=$("#morph");
+m.addEventListener("click",()=>{const on=m.classList.toggle("open");m.setAttribute("aria-expanded",on);chime(on?1:0)});
+
+const durs=[["Rápida",150,"cubic-bezier(.4,0,.2,1)","seca"],["Média",300,"cubic-bezier(.2,.8,.2,1)","fluida"],["Padrão",420,"cubic-bezier(.34,1.2,.64,1)","mola suave"]];
+const D=$("#durs");
+D.innerHTML=durs.map(d=>`<div class="dur" style="--d:${d[1]}ms;--e:${d[2]}"><b style="font-weight:500">${d[0]}</b><div class="track"><span class="dot"></span></div><span>${d[1]} ms ${d[3]}</span></div>`).join("");
+$("#play").addEventListener("click",()=>{if(D.classList.contains("go")){D.classList.remove("go")}else{D.classList.add("go")}chime(0)});
+
+let ac=null;
+function chime(hi){
+  if(!$("#c-som").checked)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+  [hi?1568:1175,hi?2349:1760].forEach((fr,i)=>{const os=ac.createOscillator(),g=ac.createGain();os.type="sine";os.frequency.value=fr;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(i?.04:.08,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.35);os.connect(g).connect(ac.destination);os.start(t);os.stop(t+.4)})}catch(e){}
+}
+document.querySelectorAll(".sw2,.ck").forEach(i=>i.addEventListener("change",e=>chime(e.target.checked?1:0)));
+document.querySelectorAll(".btn").forEach(b=>{if(b.id!=="play")b.addEventListener("click",()=>chime(0))});
+
+/* bolhas: raios de sol entrando na água, num shader WebGL. Os raios e a luz da superfície tomam a cor do fundo e mudam com os eventos */
+(()=>{
+ const off=document.createElement("canvas"),g=off.getContext("webgl",{antialias:false,preserveDrawingBuffer:true});if(!g)return;
+ const VS="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+ const FS=`precision highp float;
+uniform vec2 R;uniform float T,W;uniform vec3 C,BG;
+float hs(float n){return fract(sin(n)*43758.5453);}
+float ns(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hs(i),hs(i+1.),f);}
+float caus(vec2 p,float t){vec2 i=p;float c=1.,k=.005;for(int n=0;n<4;n++){float tt=t*(1.-3.5/float(n+1));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));c+=1./length(vec2(p.x/(sin(i.x+tt)/k),p.y/(cos(i.y+tt)/k)));}c/=4.;c=1.17-pow(c,1.4);return pow(abs(c),8.);}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R;float as=R.x/R.y;vec2 p=vec2(uv.x*as,uv.y);
+ vec2 src=vec2(as*(.38+W*.35),1.55);vec2 d=p-src;
+ float an=atan(d.x,-d.y),dist=length(d);
+ float wv=sin(T*.21)*.035+sin(T*.13+1.7)*.02;
+ float a=an+wv*(1.-uv.y);
+ float r=pow(ns(a*24.+T*.32),3.)*.85;
+ r+=pow(ns(a*47.-T*.47+3.1),4.)*.75;
+ r+=pow(ns(a*11.+T*.17+7.3),2.)*.45;
+ r*=.7+.3*ns(a*17.+T*1.1+dist*2.);
+ float fade=pow(smoothstep(-.15,1.,uv.y),1.6);
+ r*=fade;
+ float c=caus(p*5.5+vec2(T*.05,0.),T*.35+23.);
+ float band=smoothstep(.6,1.,uv.y);
+ vec3 deep=BG*.32,shal=mix(BG,C,.08);
+ vec3 col=mix(deep,shal,pow(uv.y,1.3));
+ col+=C*r*.5;
+ col+=mix(C,vec3(1.),.35)*min(c,1.2)*.16*band;
+ col+=C*.1*pow(uv.y,8.);
+ col+=C*.05*ns(uv.x*60.+uv.y*90.+floor(T*2.));
+ gl_FragColor=vec4(col,1.);
+}`;
+ const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o};
+ const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,VS));g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);g.useProgram(pr);
+ const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+ const al=g.getAttribLocation(pr,"a");g.enableVertexAttribArray(al);g.vertexAttribPointer(al,2,g.FLOAT,false,0,0);
+ const U={};["R","T","W","C","BG"].forEach(k=>U[k]=g.getUniformLocation(pr,k));
+ const P=s=>{s=(s||"").trim();const m=s.match(/rgba?\(([^)]+)\)/);if(m)return m[1].split(/[ ,\/]+/).slice(0,3).map(v=>parseFloat(v)/255);s=s.replace("#","");if(s.length===3)s=[...s].map(c=>c+c).join("");const n=parseInt(s,16);return isNaN(n)?null:[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};
+ const sat=(c,S)=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return c.map(v=>Math.max(0,Math.min(1,l+(v-l)*S)))};
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches,R0=document.documentElement;
+ let C=[.6,.8,1],BG=[.1,.1,.2],lastC=0,t=0,last=0,lastStill=0;
+ const frame=now=>{
+  requestAnimationFrame(frame);if(document.hidden)return;
+  const cvs=[];document.querySelectorAll(".bubl").forEach(bl=>{if(!bl.offsetParent)return;const r=bl.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width)return;let c=bl.querySelector(":scope>canvas.raycv");if(!c){c=document.createElement("canvas");c.className="raycv";bl.prepend(c)}cvs.push([c,r])});
+  if(!cvs.length){last=now;return}
+  if(still&&now-lastStill<400)return;lastStill=now;
+  if(now-lastC>90){lastC=now;const cs=getComputedStyle(R0),a=P(cs.getPropertyValue("--wacc")),bg=P(cs.getPropertyValue("--base"));const S=window.lavaEvent>now?1.15:(window.wxSat??1);if(a)C=sat(a,S);if(bg)BG=bg}
+  const dt=last?Math.min(.1,(now-last)/1000):0;last=now;t+=dt*(1+.6*Math.min(1,(window.wxWind||0)/40));
+  const big=cvs.reduce((m,[,r])=>r.width*r.height>m.width*m.height?r:m,cvs[0][1]);
+  const w=Math.max(200,Math.min(520,Math.round(big.width*.4))),h=Math.max(140,Math.round(w*big.height/big.width));
+  if(off.width!==w||off.height!==h){off.width=w;off.height=h}
+  g.viewport(0,0,w,h);g.uniform2f(U.R,w,h);g.uniform1f(U.T,still?40:t+40);g.uniform1f(U.W,Math.max(-1,Math.min(1,(window.wxWind||0)/60)));g.uniform3fv(U.C,C);g.uniform3fv(U.BG,BG);
+  g.drawArrays(g.TRIANGLES,0,3);
+  cvs.forEach(([c,r])=>{const W=Math.round(r.width/2),H=Math.round(r.height/2);if(c.width!==W||c.height!==H){c.width=W;c.height=H}const s=Math.max(W/w,H/h),sw=W/s,sh2=H/s,x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(off,(w-sw)/2,0,sw,sh2,0,0,W,H)});
+ };
+ requestAnimationFrame(frame);
+})();
+/* lava lamp: metaballs em WebGL, copiada pras outras áreas com fundo */
+const cv=$("#lavacv"),hero=$("#top");
+const gl=cv&&cv.getContext("webgl",{preserveDrawingBuffer:true,antialias:false});
+const copies=[...document.querySelectorAll(".lavacopy")];
+let U={},cols={C1:[1,.5,.3],C2:[1,.3,.3],C3:[1,.7,.3],BG:[.17,.1,.22]};
+const toHue=([r,g,b])=>{const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 0;let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return(h*60+360)%360};
+const hsl=(h,s2,l)=>{h=((h%360)+360)%360;const c=(1-Math.abs(2*l-1))*s2,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;const[r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return[r+m,g+m,b+m]};
+window.lavaColors=q=>{const cs=getComputedStyle(root);const a=hex(cs.getPropertyValue("--wacc"));const bg=hex(cs.getPropertyValue("--base"));
+ if(a){const H=toHue(a);const S=window.lavaEvent>performance.now()?1:(window.wxSat??1);cols.C1=hsl(H,S,.52);cols.C2=hsl(H-24,S,.5);cols.C3=hsl(H+24,S,.55)}
+ if(bg)cols.BG=bg;if(!q)window.lavaDraw?.()};
+/* lava que esquenta: no calor as gotas sobem mais rápido e se juntam mais; no frio ficam lentas e pesadas */
+let lvT=20,lvLast=0;window.wxHeat=0;
+const lavaT=now=>{const dt=lvLast?Math.min(.1,(now-lvLast)/1000):0,hh=window.wxHeat||0;lvLast=now;lvT+=dt*(1+(hh>0?.8:.6)*hh);return lvT};
+if(gl){
+ const VS="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+ const FS=`precision highp float;
+uniform vec2 R;uniform float T,K;uniform vec3 C1,C2,C3,BG;
+float h(float n){return fract(sin(n)*43758.5453);}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R;float a=R.x/R.y;vec2 p=vec2(uv.x*a,uv.y);
+ float f=0.;vec3 col=vec3(0.);vec2 g=vec2(0.);
+ for(int i=0;i<11;i++){
+  float fi=float(i);
+  float sp=.16+.15*h(fi*7.13+1.);
+  float ph=h(fi*3.31+2.)*6.2831;
+  float y=.5+.62*sin(T*sp+ph);
+  float x=(.08+.84*h(fi*1.77+3.))*a+.05*sin(T*sp*1.6+ph*1.3);
+  float r=(.05+.05*h(fi*5.93+4.))*K;
+  vec2 d=p-vec2(x,y);d.y*=.8+.25*cos(T*sp+ph);
+  float dd=max(dot(d,d),1e-5);
+  float k=r*r/dd;
+  f+=k;
+  float m=mod(fi,3.);
+  col+=(m<.5?C1:(m<1.5?C2:C3))*k;
+  g+=-2.*k*d/dd;
+ }
+ float yb=uv.y+.035;float pb=.05/yb;f+=pb;col+=C1*pb;g.y+=-.05/(yb*yb);
+ float yt=1.02-uv.y;float pt=.012/yt;f+=pt;col+=C2*pt;g.y+=.012/(yt*yt);
+ vec3 base=col/f;
+ float inside=smoothstep(.96,1.04,f);
+ vec3 n=normalize(vec3(-(g/(f*f))*.09,1.));
+ vec3 L=normalize(vec3(-.35,.55,.75));
+ float df=max(dot(n,L),0.);
+ float sp2=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),40.);
+ float rim=pow(1.-n.z,1.5);
+ vec3 blob=base*(.45+.75*df)+vec3(sp2*.55)+base*rim*.6;
+ vec3 bg=BG*.55+C1*.35*pow(1.-uv.y,3.)+base*.28*smoothstep(.25,.95,f)+vec3(.035)*(1.-abs(uv.x*2.-1.));
+ gl_FragColor=vec4(mix(bg,blob,inside),1.);
+}`;
+ const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const al=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+ ["R","T","K","C1","C2","C3","BG"].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+ const t0=performance.now();
+ const draw=now=>{
+  if(!root.classList.contains("lava-on"))return;
+  if(window.lavaEvent>now)window.lavaColors(1);
+  const pw=hero.clientWidth||1000,ph=hero.clientHeight||800;
+  const w=Math.max(240,Math.round(Math.min(pw,1600)*.45)),hh=Math.max(180,Math.round(w*ph/pw));
+  if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh}
+  gl.viewport(0,0,w,hh);
+  gl.uniform2f(U.R,w,hh);gl.uniform1f(U.T,reduce?20:lavaT(now));gl.uniform1f(U.K,1+.28*(window.wxHeat||0));
+  ["C1","C2","C3","BG"].forEach(k=>gl.uniform3fv(U[k],cols[k]));
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  copies.forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;if(c.width!==W||c.height!==H){c.width=W;c.height=H}const s2=Math.max(W/w,H/hh),sw=W/s2,sh2=H/s2;c.getContext("2d").drawImage(cv,(w-sw)/2,(hh-sh2)/2,sw,sh2,0,0,W,H)});
+ };
+ window.lavaDraw=()=>draw(performance.now());
+ const loop=now=>{if(!document.hidden)draw(now);requestAnimationFrame(loop)};
+ if(reduce)setTimeout(window.lavaDraw,50);else requestAnimationFrame(loop);
+}
+apply();mkIcons();
+}
+</script>
+<!--
+=====================================================================================
+NOTA: CLIMA E HORA + LCD DESENHADO (fora da versão final do Maktub)
+=====================================================================================
+O que era:
+- Um modo liga e desliga em que o tema ia do claro (dia) ao escuro (noite) devagar,
+  seguindo o sol de verdade do lugar (cálculo de posição do sol no aparelho).
+- Com Catppuccin usava os 4 sabores (Latte, Frappé, Macchiato, Mocha); com outras
+  paletas gerava 4 tons sozinho. Mistura em OKLab, contraste conferido a cada momento
+  (texto 4,5:1 contra fundo e superfícies, cor principal 3:1), opção de contraste alto.
+- Nuvens e chuva tiravam a saturação do fundo; calor esquentava e saturava, frio esfriava.
+- A lava andava mais rápido no calor; o vento entortava as bolhas e inclinava os raios.
+- O LCD de bolso desenhava uma cena em pixel art (160x96, 4 tons) pra cada hora:
+  sol e lua de verdade, 6 climas, estações (árvore pelada no inverno) e datas
+  (fogos no Ano Novo, luzes no Natal, lua cheia grande, balões no aniversário).
+- Nos apps, a previsão viria do Open-Meteo (grátis, sem chave), com localização
+  aproximada (1 casa decimal, ~10 km), a cada 30 minutos; sem internet, só o sol.
+  Frase de privacidade: "O Maktub usa sua localização aproximada, de uns 10 km, pra
+  saber o clima. Ela vai só pro serviço de previsão, a cada 30 minutos, e não é guardada."
+
+Por que saiu:
+- Decisão de escopo: a versão final fica com lava lamp de padrão, bolhas e LCD (só
+  linhas de CRT) como opção, e Mocha/Latte seguindo o tema do sistema.
+
+Como voltar com ele:
+1. Copiar o CSS e o HTML guardados abaixo de volta pro lugar (o painel #amb fica logo
+   depois do #evbar no topo; as seções #lcd e #clima depois de #material).
+2. Trocar o type="text/plain" do script abaixo por um <script> normal, depois do
+   script principal, e chamar window.ambHook?.() no fim do apply().
+3. Na CSS do LCD, voltar a usar var(--lcdimg) e var(--lcdbot) no --wall.
+=====================================================================================
+-->
+<script type="text/plain" id="nota-clima-e-hora">
+/* ---------- CSS guardado ---------- */
+/* clima e hora */
+.amb{margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--surf) 90%,transparent);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px;color:var(--ink);font-size:14px;max-width:620px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.amb-top{display:flex;align-items:center;gap:10px}
+.amb-top label{cursor:pointer;font-size:16px}
+.amb p{color:var(--mute);margin:0;font-size:14px;line-height:1.45}
+.tgl{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:99px;background:color-mix(in srgb,var(--ink) 22%,transparent);position:relative;cursor:pointer;transition:background-color .2s;flex:none;margin:0}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .42s cubic-bezier(.34,1.2,.64,1)}
+.tgl:checked{background:var(--accent)}.tgl:checked::after{transform:translateX(18px)}
+.tgl:disabled{opacity:.4;cursor:not-allowed}
+.tgl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.amb-sim{display:grid;grid-template-columns:auto minmax(0,1fr) 7.5em;gap:6px 12px;align-items:center}
+.amb-sim input{width:100%;accent-color:var(--accent);height:24px;margin:0}
+.amb-sim output{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.amb-read{display:flex;flex-wrap:wrap;gap:6px}
+.amb-read span{padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:13px}
+.amb-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.amb-hc{display:flex;align-items:center;gap:6px;margin-right:auto;cursor:pointer;min-height:44px}.amb-hc input{width:18px;height:18px;accent-color:var(--accent)}
+.amb.off .amb-sim,.amb.off .amb-read,.amb.off .amb-acts{display:none}
+@media (pointer:coarse){.amb-sim input{height:44px}}
+
+.wxplan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:20px}
+.wxplan>div{padding:14px;border-radius:var(--rb);background:var(--solid);box-shadow:0 0 0 1px var(--line)}
+.wxplan b{font-size:17px}.wxplan p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.codebox{margin-top:16px;border-radius:var(--rb);background:var(--solid);box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.codehead{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 14px;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line)}
+.codebox pre{margin:0;padding:14px;overflow-x:auto;font:14px/1.55 var(--mono);color:var(--ink)}
+.lcdtabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.lcdtabs button{border:0;cursor:pointer;height:36px;padding:0 12px;border-radius:var(--rs);font:inherit;font-size:15px;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);transition:background-color .2s}
+.lcdtabs button:hover{background:color-mix(in srgb,var(--ink) 13%,transparent)}
+.lcdtabs button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.lcdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(132px,100%),1fr));gap:10px;margin-top:14px}
+.lcdgrid button{border:0;padding:0;cursor:pointer;background:none;color:var(--ink);font:inherit;font-size:13px;text-align:left;display:grid;gap:4px;border-radius:8px;transition:transform var(--dur) var(--spring)}
+.lcdgrid button:hover{transform:translateY(-2px)}
+.lcdgrid canvas{width:100%;aspect-ratio:5/3;image-rendering:pixelated;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line),0 0 0 1px var(--line)}
+.lcdgrid button[aria-pressed=true] canvas{box-shadow:0 0 0 2px var(--accent)}
+.lcdgrid span{font-family:var(--mono);color:var(--mute)}
+.lcddate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px;font-size:15px;color:var(--mute)}
+.lcddate label{display:flex;align-items:center;gap:8px}
+.lcddate input{font:inherit;font-size:16px;color:var(--ink);background:var(--solid);border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:var(--rs);height:40px;padding:0 10px;color-scheme:inherit}
+.lcdq{display:flex;flex-wrap:wrap;gap:6px}
+.lcdq button{border:0;cursor:pointer;height:34px;padding:0 10px;border-radius:var(--rs);font:inherit;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.lcdq button:hover{background:color-mix(in srgb,var(--ink) 13%,transparent)}
+.lcdbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;color:var(--mute);font-size:15px}
+
+/* ---------- HTML guardado ---------- */
+<div class="amb off" id="amb"><div class="amb-top"><input type="checkbox" class="tgl" id="ambon" aria-describedby="ambnote"><label for="ambon"><b>Clima e hora</b></label></div><p id="ambnote"></p><div class="amb-sim"><label for="ambh">Hora</label><input type="range" id="ambh" min="0" max="24" step="0.25"><output id="ambho"></output><label for="ambc">Céu</label><input type="range" id="ambc" min="0" max="100" step="1"><output id="ambco"></output><label for="ambt">Temperatura</label><input type="range" id="ambt" min="0" max="40" step="1"><output id="ambto"></output><label for="ambw">Vento</label><input type="range" id="ambw" min="0" max="60" step="1"><output id="ambwo"></output></div><div class="amb-read" id="ambread"></div><div class="amb-acts"><label class="amb-hc"><input type="checkbox" id="ambhc">Contraste alto</label><button class="btn sec" id="ambplay"><i class="ph ph-sun-horizon"></i>Passar o dia</button><button class="btn sec" id="ambnow" hidden><i class="ph ph-clock"></i>Voltar pra agora</button></div></div>
+<section class="band" id="lcd" style="background:var(--bg2)">
+  <div class="in">
+    <h2>LCD de bolso: uma tela pra cada hora</h2>
+    <p class="lead">O sol nasce e se põe na hora de verdade do lugar, e fica mais baixo no inverno. De noite a lua faz o mesmo arco, na fase certa, e aparecem estrelas. A árvore muda com a estação, e datas especiais ganham detalhe: fogos no Ano Novo, luzes no Natal, lua cheia grande e balões no seu aniversário. Cada clima é um galho com o próprio desenho. Clica numa tela pra ver ela no fundo.</p>
+    <div class="lcdtabs" role="group" aria-label="Clima do LCD" id="lcdtabs"></div>
+    <div class="lcddate"><label>Dia <input type="date" id="lcdday"></label><div class="lcdq" id="lcdq"></div><label>Seu aniversário <input type="date" id="lcdbd"></label></div>
+    <div class="lcdgrid" id="lcdgrid"></div>
+    <div class="lcdbar"><span id="lcdnow"></span><button class="btn sec" id="lcdback" hidden><i class="ph ph-clock"></i>Voltar pra agora</button></div>
+  </div>
+</section>
+<section class="band" id="clima">
+  <div class="in">
+    <h2>Clima de verdade nos apps</h2>
+    <p class="lead">Aqui na página o navegador bloqueia localização e previsão, então o clima é simulado. Nos apps funciona assim:</p>
+    <div class="wxplan">
+      <div><b>Previsão grátis</b><p>Open-Meteo: sem chave e sem cadastro. Traz nuvens, chuva, temperatura e vento.</p></div>
+      <div><b>Só a localização aproximada</b><p>Arredondada pra 1 casa decimal (cerca de 10 km). Atualiza a cada 30 minutos.</p></div>
+      <div><b>Sem internet</b><p>Usa só o sol, que é calculado no aparelho. O tema continua mudando com a hora.</p></div>
+      <div><b>Uma frase na privacidade</b><p>“O Maktub usa sua localização aproximada, de uns 10 km, pra saber o clima. Ela vai só pro serviço de previsão, a cada 30 minutos, e não é guardada.”</p></div>
+    </div>
+    <div class="codebox"><div class="codehead"><span>TypeScript</span><button class="btn sec" id="wxcopy"><i class="ph ph-copy"></i>Copiar</button></div><pre id="wxcode"><code>// clima do Maktub: previsão a cada 30 min, sol sempre
+const r1 = (n: number) =&gt; Math.round(n * 10) / 10;   // ~10 km
+
+async function clima(lat: number, lon: number) {
+  const url = "https://api.open-meteo.com/v1/forecast"
+    + `?latitude=${r1(lat)}&amp;longitude=${r1(lon)}`
+    + "&amp;current=temperature_2m,cloud_cover,precipitation,wind_speed_10m";
+  try {
+    const c = (await (await fetch(url)).json()).current;
+    return {
+      cloud: c.cloud_cover / 100,               // 0 a 1
+      rain: Math.min(1, c.precipitation / 4),   // mm/h → 0 a 1
+      temp: c.temperature_2m,                   // °C
+      wind: c.wind_speed_10m,                   // km/h
+    };
+  } catch {
+    return null;                                // sem internet: só o sol
+  }
+}
+
+setInterval(async () =&gt; {
+  const tempo = await clima(lat, lon);
+  maktub.ambient({ time: Date.now(), lat, lon, ...(tempo ?? {}) });
+}, 30 * 60 * 1000);</code></pre></div>
+  </div>
+</section>
+
+/* ---------- JS guardado ---------- */
+const FLN=["Catppuccin Mocha","Catppuccin Macchiato","Catppuccin Frappé","Catppuccin Latte"];
+const ambOK=()=>true;
+const palName=()=>PALS[st.p].n;
+const ambWall=()=>["lava","bolhas","crt"].includes(st.w);
+const ambFl=()=>FLN.includes(palName())?FLN.map(n=>PALS.find(p=>p.n===n)):AMB.genFl(PALS[st.p]);
+const ambAcc=()=>st.wc||st.acc;
+const ambSet=(k,v)=>{if(st.acc&&(k==="accent"||k==="on"))return;root.style.setProperty(k==="accent"?"--accent":k==="on"?"--on-accent":"--"+k,v)};
+const ambUnset=()=>apply();
+/* clima e hora: o tema vai do Latte (dia) ao Mocha (noite) e o fundo acompanha o sol, as nuvens e a temperatura */
+const AMB=(()=>{
+ const R=Math.PI/180,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sm=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
+ const sunAlt=(t,lat,lon)=>{const d=(t-Date.UTC(2000,0,1,12))/864e5,g=(357.529+.98560028*d)*R,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-3.6e-7*d)*R,ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L)),gm=((18.697374558+24.06570982441908*d)%24+24)%24,ha=(gm*15+lon)*R-ra;return Math.asin(Math.sin(lat*R)*Math.sin(dec)+Math.cos(lat*R)*Math.cos(dec)*Math.cos(ha))/R};
+ const TZ={"America/Sao_Paulo":[-23.55,-46.63],"America/Bahia":[-12.97,-38.5],"America/Fortaleza":[-3.73,-38.52],"America/Recife":[-8.05,-34.9],"America/Maceio":[-9.67,-35.74],"America/Belem":[-1.46,-48.5],"America/Manaus":[-3.1,-60.02],"America/Cuiaba":[-15.6,-56.1],"America/Campo_Grande":[-20.47,-54.62],"America/Porto_Velho":[-8.76,-63.9],"America/Rio_Branco":[-9.97,-67.8],"America/Noronha":[-3.85,-32.42],"Europe/Lisbon":[38.72,-9.14],"America/New_York":[40.71,-74],"America/Chicago":[41.88,-87.63],"America/Los_Angeles":[34.05,-118.24],"Europe/London":[51.5,-.12],"Europe/Madrid":[40.42,-3.7],"Europe/Paris":[48.86,2.35],"Asia/Tokyo":[35.68,139.7]};
+ const where=()=>{let z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}return TZ[z]||[0,-new Date().getTimezoneOffset()/4]};
+ const H2=h=>{h=h.replace("#","");return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255)};
+ const toH=c=>"#"+c.map(v=>Math.round(cl(v)*255).toString(16).padStart(2,"0")).join("").toUpperCase();
+ const mix=(a,b,t)=>{const x=H2(a),y=H2(b);return toH(x.map((v,i)=>v+(y[i]-v)*t))};
+ const toHsl=([r,g,b])=>{const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(!d)return[0,0,l];const s=d/(1-Math.abs(2*l-1));const h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return[(h*60+360)%360,s,l]};
+ const fromHsl=(h,s,l)=>{h=((h%360)+360)%360;const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;const[r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return[r+m,g+m,b+m]};
+ const toward=(h,t,a)=>h+((((t-h)%360)+540)%360-180)*a;
+
+ /* mistura em OKLab: os cinzas do meio saem limpos, sem ficar sujos */
+ const lin=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+ const unl2=v=>v<=.0031308?12.92*v:1.055*Math.pow(Math.max(v,0),1/2.4)-.055;
+ const toOk=h=>{const[r,g,b]=H2(h).map(lin),l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
+ const fromOk=([L,a,b])=>{const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;return toH([4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(unl2))};
+ const mixOk=(a,b,t)=>{const x=toOk(a),y=toOk(b);return fromOk(x.map((v,i)=>v+(y[i]-v)*t))};
+ /* qualquer paleta vira quatro tons: noite, noite clara, fim de tarde e dia */
+ const setL=(h,L,c=1)=>{const[,a,b]=toOk(h);return fromOk([L,a*c,b*c])};
+ function genFl(p){const lum=h=>{const c=H2(h).map(lin);return .2126*c[0]+.7152*c[1]+.0722*c[2]},dark=lum(p.bg)<.18;
+  const pk=o=>Object.fromEntries(KEYS.map(k=>[k,o[k]]));
+  const N=dark?pk(p):{bg:setL(p.bg,.2,.8),surf:setL(p.bg,.23,.8),surf2:setL(p.bg,.26,.8),ink:setL(p.ink,.93,.5),mute:setL(p.mute,.76,.5),accent:setL(p.accent,.76),on:p.on,acc2:setL(p.acc2,.78),acc3:setL(p.acc3,.78),base:setL(p.base,.17)};
+  const D=!dark?pk(p):{bg:setL(p.bg,.965,.45),surf:setL(p.bg,.99,.25),surf2:setL(p.bg,.93,.45),ink:setL(p.ink,.34,.8),mute:setL(p.mute,.5,.8),accent:setL(p.accent,.55),on:p.on,acc2:setL(p.acc2,.56),acc3:setL(p.acc3,.56),base:setL(p.base,.8,.6)};
+  const M=t=>{const o={};for(const k of KEYS)o[k]=mixOk(N[k],D[k],t);return o};
+  return[{...N,nm:"noite"},{...M(.04),nm:"noite clara"},{...M(.1),nm:"fim de tarde"},{...D,nm:"dia"}]}
+ const KEYS=["bg","surf","surf2","ink","mute","accent","on","acc2","acc3","base"];
+ /* fl: [Mocha, Macchiato, Frappé, Latte]; i: {t, lat, lon, cloud 0-1, rain 0-1, temp °C} */
+ function compute(fl,i,accOver){
+  const alt=sunAlt(i.t,i.lat,i.lon),day=sm(-8,12,alt),gold=Math.exp(-(((alt-2)/7)**2)),gloom=cl(i.cloud*.75+i.rain*.6);
+  /* claro acompanha o sol o dia inteiro, de hora em hora: noite fechada abaixo de −12°, branco total perto do meio-dia */
+  const d0=new Date(i.t);d0.setHours(0,0,0,0);let top=1;for(let m=0;m<48;m++)top=Math.max(top,sunAlt(d0.getTime()+m*18e5,i.lat,i.lon));
+  const x=cl((alt+12)/(top*.8+12)),Ls=x*x*(3-2*x)*.15+x*.85;
+  const L=Ls*(1-.3*gloom)+.24*gloom*(1-Ls);
+  /* corrente contínua: Mocha → Macchiato → Frappé → Latte acinzentado → Latte. Nada pula: cada minuto muda um pouco */
+  const gray={...fl[3]};["bg","surf","surf2","base"].forEach(n=>gray[n]=mixOk(fl[3][n],fl[2][n],.32));const nm=k=>fl[k].nm||["Mocha","Macchiato","Frappé","Latte"][k];
+  const CH=[[0,fl[0],nm(0)],[.08,fl[1],nm(1)],[.2,fl[2],nm(2)],[.72,gray,nm(3)+" acinzentado"],[1,fl[3],nm(3)]];
+  /* contraste alto: passa pelos cinzas do meio bem rápido */
+  const Lc=i.hc?(L<.5?L*.4:.72+(L-.5)*.56):L;
+  let k=0;while(k<CH.length-2&&Lc>CH[k+1][0])k++;
+  const f=cl((Lc-CH[k][0])/(CH[k+1][0]-CH[k][0])),A=CH[k][1],B=CH[k+1][1],pal={};
+  KEYS.forEach(n=>pal[n]=mixOk(A[n],B[n],f));
+  /* o texto nunca perde a leitura: escolhe o lado com mais contraste e empurra até passar */
+  const lum=h=>{const c=H2(h).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+  const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+  const fit=(c,bg,min,to)=>{let t=0,o=c;while(cr(o,bg)<min&&t<1){t+=.05;o=mix(c,to,t)}return o};
+  const dark=lum(pal.bg)<.18,inkD=fl[3].ink,inkL=fl[0].ink,muD=fl[3].mute,muL=fl[0].mute;
+  /* contraste conferido contra o fundo e as duas superfícies, não só uma */
+  let BGS=[pal.bg,pal.surf,pal.surf2];const wst=(c,bs)=>Math.min(...bs.map(x=>cr(c,x)));
+  const fitA=(c,bs,min,to)=>{let t=0,o=c;while(wst(o,bs)<min&&t<1){t=Math.min(1,t+.04);o=mixOk(c,to,t)}return o};
+  pal.ink=dark?fitA(inkL,BGS,7,"#FFFFFF"):fitA(inkD,BGS,7,"#000000");
+  /* no meio dos cinzas nem branco nem preto passam em todas as superfícies: elas chegam perto do fundo até o texto passar */
+  const s0=pal.surf,s20=pal.surf2;for(let k=.1;wst(pal.ink,BGS)<4.6&&k<=1.001;k+=.1){pal.surf=mixOk(s0,pal.bg,k);pal.surf2=mixOk(s20,pal.bg,k);BGS=[pal.bg,pal.surf,pal.surf2];pal.ink=dark?fitA(inkL,BGS,7,"#FFFFFF"):fitA(inkD,BGS,7,"#000000")}
+  const mt=i.hc?7:4.6;pal.mute=dark?fitA(muL,BGS,mt,"#FFFFFF"):fitA(muD,BGS,mt,"#000000");if(wst(pal.mute,BGS)<4.5)pal.mute=pal.ink;
+  /* cor principal: nunca some no fundo (3:1, ou 4,5:1 no contraste alto) e o texto em cima dela passa de 4,5:1 */
+  const pole=cr("#FFFFFF",pal.bg)>cr("#000000",pal.bg)?"#FFFFFF":"#000000";
+  pal.accent=fitA(pal.accent,[pal.bg,pal.surf],i.hc?4.5:3,pole);
+  pal.on=cr("#FFFFFF",pal.accent)>cr("#11111B",pal.accent)?"#FFFFFF":"#11111B";pal.accent=fitA(pal.accent,[pal.on],4.5,pal.on==="#FFFFFF"?"#000000":"#FFFFFF");
+  const flv=f<.12?CH[k][2]:f>.88?CH[k+1][2]:`entre ${CH[k][2]} e ${CH[k+1][2]}`;
+  const temp=cl((i.temp-22)/12,-1,1),clear=1-gloom;
+  let[h,s,l]=toHsl(H2(accOver||pal.accent));
+  h=temp>0?toward(h,28,.5*temp):toward(h,215,-.5*temp);
+  h=toward(h,22,.55*gold*clear);
+  /* 22 °C fica em 75%: o calor sobe até 100% e o frio desce até uns 35% */
+  const sat=cl((1-.85*gloom)*(.75+(temp>0?.25:.4)*temp)+.2*gold*clear,.08,1);
+  const wacc=toH(fromHsl(h,cl(s*sat),l));
+  let[bh,bs,bl]=toHsl(H2(pal.base));bh=temp>0?toward(bh,28,.35*temp):toward(bh,215,-.35*temp);
+  const base=toH(fromHsl(bh,cl(bs*(1-.7*gloom)*(1+.25*temp)),bl));
+  return{alt,day,gold,gloom,L,flv,pal,temp,sat,wacc,base,light:!dark,wind:i.wind||0};
+ }
+ const L2=h=>{const c=H2(h).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ const cr=(a,b)=>{const x=L2(a),y=L2(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ return{compute,where,mix,H2,cl,cr,sunAlt,genFl,mixOk};
+})();
+const amb={on:false,sim:false,h:12,c:0,t:22,w:0,hc:false};
+try{Object.assign(amb,JSON.parse(localStorage.getItem("mk-clima")||"{}"))}catch(e){}
+let ambCur=null,ambTgt=null,ambFrom=null,ambT0=0,ambRaf=0,ambActive=false,ambPlay=0;
+const ambSave=()=>{try{localStorage.setItem("mk-clima",JSON.stringify(amb))}catch(e){}};
+const ambSky=c=>c<15?"limpo":c<45?"poucas nuvens":c<70?"nublado":"chuva";
+const ambInput=()=>{const[lat,lon]=AMB.where();let t=Date.now();if(amb.sim){const d=new Date();d.setHours(0,0,0,0);t=d.getTime()+amb.h*36e5}
+ return{t,lat,lon,cloud:amb.sim?Math.min(1,amb.c/70):0,rain:amb.sim?AMB.cl((amb.c-70)/30):0,temp:amb.sim?amb.t:22,wind:amb.sim?+amb.w:0,hc:!!amb.hc}};
+function ambPaint(c){for(const k in c.vars)ambSet(k,c.vars[k]);
+ const n=AMB.H2(c.vars.ink).map(v=>Math.round(v*255));root.style.setProperty("--line",`rgba(${n.join(",")},${c.light?.12:.09})`);
+ root.style.colorScheme=c.light?"light":"dark";
+ if(c.wacc)root.style.setProperty("--wxacc",c.wacc);else root.style.removeProperty("--wxacc");
+ window.wxSat=c.sat;window.wxHeat=c.heat||0;
+ const w=c.wind||0;window.wxWind=w;if(w){root.style.setProperty("--wdx",(w*5)+"px");root.style.setProperty("--wsw",String(1+w/25))}else{root.style.removeProperty("--wdx");root.style.removeProperty("--wsw")}
+ window.lavaColors?.(1)}
+function ambTween(){const e=Math.min(1,(performance.now()-ambT0)/(amb.sim?1200:40000)),q=e<.5?2*e*e:1-(-2*e+2)**2/2,v={};
+ for(const k in ambTgt.vars)v[k]=AMB.mix(ambFrom.vars[k],ambTgt.vars[k],q);
+ /* texto não mistura no meio do caminho: fica com o que lê melhor sobre o fundo daquele instante */
+ const pick=(k,on)=>{const a=ambFrom.vars[k],b=ambTgt.vars[k];v[k]=AMB.cr(a,v[on])>=AMB.cr(b,v[on])?a:b};pick("ink","bg");pick("mute","surf");pick("on","accent");
+ ambCur={vars:v,wacc:ambTgt.wacc&&ambFrom.wacc?AMB.mix(ambFrom.wacc,ambTgt.wacc,q):ambTgt.wacc,sat:ambFrom.sat+(ambTgt.sat-ambFrom.sat)*q,heat:(ambFrom.heat||0)+((ambTgt.heat||0)-(ambFrom.heat||0))*q,wind:(ambFrom.wind||0)+((ambTgt.wind||0)-(ambFrom.wind||0))*q,light:ambFrom.light===ambTgt.light?ambTgt.light:(q<.5?ambFrom.light:ambTgt.light)};
+ ambPaint(ambCur);ambRaf=e<1?requestAnimationFrame(ambTween):0}
+function ambRun(){
+ const ok=ambOK(),wall=ambWall(),el=$("#amb");
+ el.classList.toggle("off",!amb.on||!ok);$("#ambon").disabled=!ok;$("#ambon").checked=amb.on&&ok;
+ $("#ambnote").textContent=!ok?"Funciona só com os temas Catppuccin. Escolhe um deles na paleta pra ligar.":!amb.on?"Desligado. Ligado, o tema vai do claro (dia) ao escuro (noite) devagar e o fundo acompanha o sol, as nuvens, a temperatura e o vento. Com Catppuccin usa os quatro sabores oficiais; com outra paleta, os tons saem da própria paleta.":amb.sim?"Simulando. Mexe na hora, no céu, na temperatura e no vento.":"Usando a hora do aparelho e o fuso pra achar o sol. A página não pode buscar a previsão, então nuvem, chuva e temperatura não chegam aqui; no app elas vêm do serviço de clima. Mexe nos controles pra simular."+(wall?"":" No LCD de bolso o desenho muda com a hora e com o clima simulado.");
+ $("#ambh").value=amb.h;$("#ambc").value=amb.c;$("#ambt").value=amb.t;$("#ambw").value=amb.w;$("#ambwo").textContent=amb.w+" km/h";$("#ambhc").checked=!!amb.hc;for(const i of ["ambh","ambc","ambt","ambw"]){const e=$("#"+i);e.style.setProperty("--v",(e.value-e.min)/(e.max-e.min)*100+"%")}
+ $("#ambho").textContent=String(Math.floor(amb.h)%24).padStart(2,"0")+":"+String(Math.round(amb.h%1*60)).padStart(2,"0");
+ $("#ambco").textContent=ambSky(+amb.c);$("#ambto").textContent=amb.t+" °C";
+ $("#ambnow").hidden=!amb.sim;
+ if(!amb.on||!ok){if(ambActive){ambActive=false;ambCur=ambTgt=null;cancelAnimationFrame(ambRaf);root.style.removeProperty("--wxacc");root.style.removeProperty("--wdx");root.style.removeProperty("--wsw");window.wxSat=1;window.wxHeat=0;window.wxWind=0;ambUnset()}return}
+ const r=AMB.compute(ambFl(),ambInput(),ambAcc()),P={...r.pal};if(wall)P.base=r.base;
+ ambTgt={vars:P,wacc:wall?r.wacc:null,sat:wall?r.sat:1,light:r.light,heat:wall?r.temp:0,wind:wall?r.wind:0};
+ const alt=Math.round(r.alt),chips=[alt>=0?`Sol ${alt}° acima do horizonte`:`Sol ${-alt}° abaixo do horizonte`,"Tema "+r.flv];
+ if(r.gold>.4&&r.gloom<.6)chips.push("Hora dourada");
+ if(amb.sim)chips.push("Céu "+ambSky(+amb.c),amb.t+" °C",amb.w?"Vento "+amb.w+" km/h":"Sem vento");if(amb.hc)chips.push("Contraste alto");
+ if(wall)chips.push("Saturação do fundo "+Math.round(r.sat*100)+"%","Cor "+(r.temp>.15?"mais quente":r.temp<-.15?"mais fria":"neutra"),r.temp>.15?"Lava mais rápida":r.temp<-.15?"Lava mais lenta":"Lava normal");
+ $("#ambread").innerHTML=chips.map(c=>`<span>${c}</span>`).join("");
+ ambActive=true;ambFrom=ambCur||ambTgt;ambT0=performance.now();ambPaint(ambFrom);cancelAnimationFrame(ambRaf);ambRaf=requestAnimationFrame(ambTween)}
+window.ambHook=()=>{ambRun();window.evPaint?.()};
+$("#ambon").addEventListener("change",e=>{amb.on=e.target.checked;ambSave();ambRun()});
+for(const[id,k]of[["ambh","h"],["ambc","c"],["ambt","t"],["ambw","w"]])$("#"+id).addEventListener("input",e=>{cancelAnimationFrame(ambPlay);ambPlay=0;amb[k]=+e.target.value;amb.sim=true;ambSave();ambRun()});
+$("#ambhc").addEventListener("change",e=>{amb.hc=e.target.checked;ambSave();ambRun()});
+$("#ambnow").addEventListener("click",()=>{cancelAnimationFrame(ambPlay);ambPlay=0;amb.sim=false;ambSave();ambRun()});
+$("#ambplay").addEventListener("click",()=>{cancelAnimationFrame(ambPlay);amb.sim=true;const t0=performance.now();const step=now=>{const p=Math.min(1,(now-t0)/16000);amb.h=Math.round(p*24*4)/4;ambRun();ambPlay=p<1?requestAnimationFrame(step):0;if(!ambPlay)ambSave()};ambPlay=requestAnimationFrame(step)});
+setInterval(()=>{if(amb.on&&!amb.sim)ambRun()},60000);
+ambRun();
+
+/* LCD de bolso: uma cena em pixel pra cada hora, com o sol de verdade, estações, datas especiais e um galho pra cada clima. 4 tons tirados da cor principal */
+const LCD=(()=>{
+ const W=160,H=96,HZ=62,BY=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+ const WX={limpo:"Limpo",poucas:"Poucas nuvens",nublado:"Nublado",chuva:"Chuva",tempestade:"Tempestade",neve:"Neve"};
+ const P=s=>{s=(s||"").trim();const m=s.match(/^rgba?\(([^)]+)\)/);if(m)return m[1].split(/[ ,\/]+/).slice(0,3).map(parseFloat);s=s.replace("#","");if(s.length===3)s=[...s].map(c=>c+c).join("");const n=parseInt(s,16);return isNaN(n)?[120,110,140]:[n>>16&255,n>>8&255,n&255]};
+ const mx=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+ const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ const tones=(acc,base)=>{const d=mx(P(base),[0,0,0],.6),a=P(acc);return[.08,.25,.44,.7].map(t=>mx(d,a,t))};
+ const rng=s=>()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296);
+ const wxOf=(c,t)=>c<15?"limpo":c<45?"poucas":c<70?"nublado":t<=3?"neve":c<90?"chuva":"tempestade";
+ const dayCache={};
+ /* nascer, pôr e altura máxima do sol no dia, pro lugar */
+ function sunDay(t,lat,lon){const d=new Date(t);d.setHours(0,0,0,0);const t0=d.getTime(),key=t0+"|"+lat+"|"+lon;if(dayCache[key])return dayCache[key];
+  let rise=null,set=null,top=-90,prev=AMB.sunAlt(t0,lat,lon);
+  for(let m=5;m<=1440;m+=5){const a=AMB.sunAlt(t0+m*6e4,lat,lon);if(prev<-.83&&a>=-.83&&rise===null)rise=t0+m*6e4;if(prev>=-.83&&a<-.83)set=t0+m*6e4;top=Math.max(top,a);prev=a}
+  if(rise===null)rise=t0+6*36e5;if(set===null||set<=rise)set=t0+18*36e5;return dayCache[key]={t0,rise,set,top}}
+ const moonAge=t=>(((t-Date.UTC(2000,0,6,18,14))/864e5)%29.53+29.53)%29.53;
+ const season=(t,lat)=>{const m=new Date(t).getMonth(),n=["inverno","inverno","primavera","primavera","primavera","verão","verão","verão","outono","outono","outono","inverno"];return n[lat<0?(m+6)%12:m]};
+ const md=t=>{const d=new Date(t);return String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+ function draw(cv,t,wx,T,o={}){
+  const lat=o.lat??-23.55,lon=o.lon??-46.63,wind=o.wind||0;
+  cv.width=W;cv.height=H;const x=cv.getContext("2d"),img=x.createImageData(W,H),g=new Uint8Array(W*H);
+  const put=(px,py,c)=>{px=Math.round(px);py=Math.round(py);if(px>=0&&py>=0&&px<W&&py<H)g[py*W+px]=c};
+  const dz=(px,py,v)=>{v=cl(v,0,3);const f=v-Math.floor(v);return Math.min(3,Math.floor(v)+(f*16>BY[py&3][px&3]+.5?1:0))};
+  const disc=(cx,cy,r,fn)=>{for(let yy=Math.floor(cy-r-1);yy<=cy+r+1;yy++)for(let xx=Math.floor(cx-r-1);xx<=cx+r+1;xx++){const d=Math.hypot(xx-cx,yy-cy);if(d<=r+.5)fn(xx,yy,d)}};
+  const line=(x1,y1,x2,y2,c)=>{const st=Math.max(Math.abs(x2-x1),Math.abs(y2-y1),1);for(let q=0;q<=st;q++)put(x1+(x2-x1)*q/st,y1+(y2-y1)*q/st,c)};
+  const sd=sunDay(t,lat,lon),alt=AMB.sunAlt(t,lat,lon),xs=cl((alt+12)/(sd.top*.8+12)),L=xs*xs*(3-2*xs)*.15+xs*.85;
+  const twi=Math.exp(-(((alt-1)/5)**2)),day=md(t),sea=season(t,lat),hr=new Date(t).getHours();
+  const wet=wx==="chuva"||wx==="tempestade"||wx==="neve",dim=wx==="tempestade"?.9:wet?.55:wx==="nublado"?.25:0;
+  const flat=wet?.75:wx==="nublado"?.6:0,mid=.6+L*1.1;
+  /* céu em degradê com pontilhado de 4×4 */
+  for(let py=0;py<HZ+12;py++){const yn=py/HZ;let v=(0.15+.85*yn)*(1-L)+(1.85+.8*yn)*L+twi*(1-flat)*1.4*yn*yn;v=v+(mid-v)*flat-dim;v=Math.min(v,2.7);for(let px=0;px<W;px++)put(px,py,dz(px,py,v))}
+  const r=rng(7+hr*31+(sd.t0/864e5|0)%97);
+  if(alt<-8&&(wx==="limpo"||wx==="poucas"))for(let i=0;i<46;i++){const sx=r()*W,sy=r()*(HZ-14);put(sx,sy,r()<.3?3:2);if(r()<.12){put(sx+1,sy,2);put(sx-1,sy,2);put(sx,sy+1,2);put(sx,sy-1,2);put(sx,sy,3)}}
+  const hidden=wet?1:wx==="nublado"?.5:0;
+  /* sol: anda do nascer ao pôr de verdade, mais baixo no inverno */
+  if(alt>-3){const tt=cl((t-sd.rise)/(sd.set-sd.rise),-.06,1.06),cx=14+tt*132,cy=HZ+6-cl(alt/80,-.1,1)*52;
+   if(hidden<1){disc(cx,cy,9,(a,b,d)=>put(a,b,d>8?1:hidden?2:3));if(!hidden&&L>.6)for(let k=0;k<8;k++){const an=k*Math.PI/4;for(let q=12;q<15;q++)put(cx+Math.cos(an)*q,cy+Math.sin(an)*q,3)}}}
+  /* lua: o mesmo arco de noite, na fase do dia; cheia fica maior com halo */
+  else{const nx=sd.rise+864e5,pv=sd.set-864e5,tt=t>=sd.set?(t-sd.set)/(nx-sd.set):(t-pv)/(sd.rise-pv),cx=14+cl(tt,-.06,1.06)*132,cy=HZ+6-Math.sin(Math.PI*cl(tt))*44;
+   const p=moonAge(t)/29.53,full=Math.abs(p-.5)<.034,R=full?11:7,off=2*R*(1-2*Math.abs(p-.5))*(p<.5?-1:1);
+   if(hidden<1){if(full)for(let k=0;k<24;k++){const an=k*Math.PI/12;put(cx+Math.cos(an)*(R+4),cy+Math.sin(an)*(R+4),2)}
+    disc(cx,cy,R,(a,b,d)=>{const sh=!full&&Math.hypot(a-(cx+off),b-cy)<=R+.5&&Math.abs(off)<2*R;put(a,b,d>R-1?1:sh?1:hidden?2:3)});if(full){put(cx-3,cy-2,2);put(cx+2,cy+3,2);put(cx+4,cy-3,2)}}}
+  /* fogos no Ano Novo */
+  if((day==="12-31"&&hr>=20)||(day==="01-01"&&hr<=2))if(wx!=="tempestade")for(const[fx,fy,fr]of[[40,18,9],[92,12,11],[132,24,8]]){put(fx,fy,2);for(let k=0;k<12;k++){const an=k*Math.PI/6;for(let q=3;q<=fr;q+=2)put(fx+Math.cos(an)*q,fy+Math.sin(an)*q,q>fr-3?2:3)}}
+  const cloud=(cx,cy,w,fill,ln)=>{const bl=[[0,0,w*.32],[-w*.3,w*.08,w*.22],[w*.32,w*.1,w*.24],[w*.12,-w*.12,w*.24]],inC=(a,b)=>bl.some(([dx,dy,rr])=>Math.hypot(a-cx-dx,b-cy-dy)<=rr);
+   for(let yy=Math.floor(cy-w*.5);yy<cy+w*.5;yy++)for(let xx=Math.floor(cx-w*.7);xx<cx+w*.7;xx++)if(inC(xx,yy))put(xx,yy,!inC(xx,yy-1)||!inC(xx,yy+1)||!inC(xx-1,yy)||!inC(xx+1,yy)?ln:yy>cy+w*.12?Math.max(0,fill-1):fill)};
+  const cf=L>.4?3:2,cl1=L>.4?1:0;
+  if(wx==="poucas"){cloud(40+r()*20,18+r()*8,22,cf,cl1);cloud(110+r()*20,26+r()*8,16,cf,cl1)}
+  if(wx==="nublado")for(let i=0;i<7;i++)cloud(i*26+r()*10,10+r()*24,20+r()*12,cf-(i%2),cl1);
+  if(wet)for(let i=0;i<10;i++)cloud(i*18+r()*8-6,2+r()*14,24+r()*10,Math.max(1,cf-1),0);
+  /* chão: montanhas, morro, casinha, pinheiro e uma árvore que muda com a estação */
+  const far=px=>HZ-10+Math.round(7*Math.sin(px/13+1)+5*Math.sin(px/5.3)+3*Math.cos(px/2.7)),near=px=>HZ+6+Math.round(4*Math.sin(px/21+2)+2*Math.sin(px/8));
+  for(let px=0;px<W;px++){const f=far(px),n=near(px);for(let py=f;py<H;py++)put(px,py,1);if(alt<-8&&!wet)put(px,f,2);if(wx==="neve"){put(px,f,3);put(px,f+1,3)}for(let py=n;py<H;py++)put(px,py,0);if(wx==="neve")put(px,n,3)}
+  const hx=118,hy=near(hx);for(let yy=hy-8;yy<hy;yy++)for(let xx=hx-5;xx<=hx+5;xx++)put(xx,yy,1);for(let k=0;k<7;k++)for(let xx=hx-6+k;xx<=hx+6-k;xx++)put(xx,hy-8-k,wx==="neve"&&k<2?3:0);
+  const win=L<.45?3:2;for(let yy=hy-6;yy<hy-3;yy++)for(let xx=hx-3;xx<=hx-1;xx++)put(xx,yy,win);for(let yy=hy-5;yy<hy;yy++){put(hx+2,yy,0);put(hx+3,yy,0)}
+  const xmas=day==="12-24"||day==="12-25";
+  if(xmas)for(let k=0;k<7;k+=2){put(hx-6+k,hy-8-k,3);put(hx+6-k,hy-8-k,3)}
+  const tx=34,ty=near(tx);for(let k=0;k<14;k++)for(let xx=tx-Math.floor(k/2.2);xx<=tx+Math.floor(k/2.2);xx++)put(xx,ty-16+k,wx==="neve"&&(k%5===0)?3:0);put(tx,ty-1,0);put(tx,ty-2,0);
+  if(xmas){put(tx,ty-18,3);put(tx,ty-17,3);put(tx,ty-19,3);put(tx-1,ty-18,3);put(tx+1,ty-18,3);for(let k=3;k<14;k+=3)put(tx+(k%2?2:-2),ty-16+k,3)}
+  const ax=64,ay=near(ax);line(ax,ay,ax,ay-8,0);line(ax+1,ay,ax+1,ay-8,0);
+  if(sea==="inverno"){line(ax,ay-8,ax-5,ay-14,0);line(ax+1,ay-8,ax+6,ay-14,0);line(ax,ay-10,ax-2,ay-16,0);line(ax+1,ay-11,ax+3,ay-17,0);line(ax-3,ay-11,ax-7,ay-12,0);line(ax+3,ay-11,ax+8,ay-12,0)}
+  else{disc(ax+.5,ay-13,6.5,(a,b,d)=>put(a,b,sea==="outono"&&d<5.5?1:0));
+   if(sea==="primavera")for(const[dx,dy]of[[-3,-15],[2,-17],[4,-12],[-4,-11],[0,-13]])put(ax+dx,ay+dy,3);
+   if(sea==="outono")for(let i=0;i<7;i++)put(ax-8+r()*18,ay-6+r()*6,r()<.5?1:2);
+   if(sea==="verão")for(const[dx,dy]of[[-2,-17],[-3,-16],[1,-18]])put(ax+dx,ay+dy,1)}
+  /* aniversário: dois balões presos na casinha */
+  if(o.bday&&o.bday===day)for(const[bx,by,c]of[[hx+12,hy-24,3],[hx+18,hy-20,2]]){for(let yy=-4;yy<=4;yy++)for(let xx=-3;xx<=3;xx++){const e=(xx/3.4)**2+(yy/4.4)**2;if(e<=1)put(bx+xx,by+yy,e>.6?1:c)}put(bx,by+5,1);line(bx,by+6,hx+5,hy-8,0)}
+  /* chuva inclinada pelo vento, raio e neve */
+  const sl=.5+wind/30;
+  if(wx==="chuva"||wx==="tempestade"){const rc=L>.4?1:2,n=wx==="tempestade"?150:90;for(let i=0;i<n;i++){const sx=r()*W,sy=14+r()*(H-14);for(let q=0;q<4;q++)put(sx-q*sl,sy+q,rc)}}
+  if(wx==="tempestade"){const bx=96,by=12,pts=[[0,0],[-5,9],[1,9],[-6,20],[0,20],[-8,34]];for(let k=1;k<pts.length;k++){const[a1,b1]=pts[k-1],[a2,b2]=pts[k],st=Math.max(Math.abs(a2-a1),Math.abs(b2-b1));for(let q=0;q<=st;q++){const xx=bx+a1+(a2-a1)*q/st,yy=by+b1+(b2-b1)*q/st;put(xx,yy,3);put(xx+1,yy,3);put(xx-1,yy,0)}}}
+  if(wx==="neve")for(let i=0;i<70;i++){const sx=r()*W,sy=12+r()*(H-14);put(sx,sy,3);if(r()<.25){put(sx+1,sy,2);put(sx,sy+1,2)}}
+  for(let i=0;i<W*H;i++){const c=T[g[i]];img.data.set([c[0],c[1],c[2],255],i*4)}
+  x.putImageData(img,0,0);return{sea,day,full:Math.abs(moonAge(t)/29.53-.5)<.034}}
+ return{draw,tones,wxOf,WX,W,H,season,sunDay}
+})();
+let lcdKey="",lcdPin=null,lcdBday="";try{lcdBday=localStorage.getItem("mk-aniv")||""}catch(e){}
+const lcdBig=document.createElement("canvas"),lcdSmall=document.createElement("canvas");lcdBig.width=640;lcdBig.height=384;
+const hourStart=t=>{const d=new Date(t);d.setMinutes(0,0,0);return d.getTime()};
+function lcdIn(){if(lcdPin)return lcdPin;let t=hourStart(Date.now()),w="limpo",wind=0;
+ if(typeof amb!=="undefined"&&amb.on&&ambOK()&&amb.sim){const d=new Date();d.setHours(0,0,0,0);t=d.getTime()+Math.floor(amb.h)%24*36e5;w=LCD.wxOf(+amb.c,+amb.t);wind=+amb.w||0}
+ return{t,w,wind}}
+function lcdTick(force){const cs=getComputedStyle(root),a=cs.getPropertyValue("--wacc"),b=cs.getPropertyValue("--base"),{t,w,wind}=lcdIn(),k=[t,w,wind,a,b,lcdBday].join("|");if(k===lcdKey&&!force)return;lcdKey=k;
+ const[lat,lon]=AMB.where();const info=LCD.draw(lcdSmall,t,w,LCD.tones(a,b),{lat,lon,wind,bday:lcdBday});const c=lcdBig.getContext("2d");c.imageSmoothingEnabled=false;c.drawImage(lcdSmall,0,0,640,384);
+ const row=lcdSmall.getContext("2d").getImageData(0,LCD.H-1,LCD.W,1).data,cnt={};for(let i=0;i<row.length;i+=4){const q=row[i]+","+row[i+1]+","+row[i+2];cnt[q]=(cnt[q]||0)+1}
+ root.style.setProperty("--lcdbot",`rgb(${Object.entries(cnt).sort((x,y)=>y[1]-x[1])[0][0]})`);root.style.setProperty("--lcdimg",`url(${lcdBig.toDataURL()})`);window.lcdChanged?.(t,w,info)}
+setInterval(lcdTick,250);lcdTick(1);
+
+/* galeria do LCD: 24 horas pra cada clima, em qualquer dia */
+let lcdWx="limpo";
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dayOf=()=>{const v=$("#lcdday").value;const d=v?new Date(v+"T00:00"):new Date();d.setHours(0,0,0,0);return d};
+const nextFull=()=>{let t=Date.now();for(let i=0;i<31*24;i++,t+=36e5){const a=(((t-Date.UTC(2000,0,6,18,14))/864e5)%29.53+29.53)%29.53;if(Math.abs(a/29.53-.5)<.01)return new Date(t)}return new Date()};
+function lcdQuick(){const[lat]=AMB.where(),y=new Date().getFullYear(),south=lat<0;
+ return[["Hoje",new Date()],["Ano Novo",new Date(y,11,31)],["Natal",new Date(y,11,24)],["Meio do inverno",new Date(y,south?6:0,15)],["Meio do verão",new Date(y,south?0:6,15)],["Próxima lua cheia",nextFull()]]}
+function lcdGallery(){const cs=getComputedStyle(root),T=LCD.tones(cs.getPropertyValue("--wacc"),cs.getPropertyValue("--base")),[lat,lon]=AMB.where(),d0=dayOf().getTime();
+ $("#lcdtabs").innerHTML=Object.entries(LCD.WX).map(([k,n])=>`<button data-wx="${k}" aria-pressed="${k===lcdWx}">${n}</button>`).join("");
+ const g=$("#lcdgrid");if(!g.children.length)g.innerHTML=Array.from({length:24},(_,h)=>`<button data-h="${h}" aria-pressed="false"><canvas width="160" height="96"></canvas><span>${String(h).padStart(2,"0")}:00</span></button>`).join("");
+ g.querySelectorAll("button").forEach(b=>{const t=d0+ +b.dataset.h*36e5;LCD.draw(b.querySelector("canvas"),t,lcdWx,T,{lat,lon,bday:lcdBday});b.setAttribute("aria-pressed",!!lcdPin&&lcdPin.t===t&&lcdPin.w===lcdWx)})}
+window.lcdChanged=(t,w,info)=>{const d=new Date(t);$("#lcdnow").textContent=`No fundo agora: ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")} às ${String(d.getHours()).padStart(2,"0")}:00, ${LCD.WX[w].toLowerCase()}, ${info.sea}${info.full?", lua cheia":""}${lcdPin?" (escolhida aqui)":""}.`;$("#lcdback").hidden=!lcdPin;lcdGallery()};
+$("#lcdday").value=ymd(new Date());if(lcdBday){$("#lcdbd").value=new Date().getFullYear()+"-"+lcdBday}
+$("#lcdq").innerHTML=lcdQuick().map(([n,d],i)=>`<button data-q="${i}">${n}</button>`).join("");
+$("#lcdq").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;$("#lcdday").value=ymd(lcdQuick()[+b.dataset.q][1]);lcdGallery()});
+$("#lcdday").addEventListener("change",lcdGallery);
+$("#lcdbd").addEventListener("change",e=>{lcdBday=e.target.value?e.target.value.slice(5):"";try{localStorage.setItem("mk-aniv",lcdBday)}catch(x){}lcdTick(1)});
+$("#lcdtabs").addEventListener("click",e=>{const b=e.target.closest("[data-wx]");if(b){lcdWx=b.dataset.wx;lcdGallery()}});
+$("#lcdgrid").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(!b)return;lcdPin={t:dayOf().getTime()+ +b.dataset.h*36e5,w:lcdWx,wind:0};if(st.w!=="crt"){st.w="crt";apply()}lcdTick(1)});
+$("#lcdback").addEventListener("click",()=>{lcdPin=null;lcdTick(1)});
+lcdTick(1);
+$("#wxcopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#wxcode").textContent);$("#wxcopy").lastChild.textContent="Copiado"}catch(e){$("#wxcopy").lastChild.textContent="Não deu"}});
+
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

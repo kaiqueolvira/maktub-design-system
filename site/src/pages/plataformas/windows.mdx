@@ -1,0 +1,72 @@
+---
+layout: ../../layouts/Docs.astro
+title: Windows
+section: Plataformas
+lead: Apps nativos em Rust, com Slint. Mica por baixo, o vidro do Maktub por cima, e a cor de destaque do Windows como cor principal.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+## Instalar
+
+<CodeTabs id="win-install" items={[
+  { label: "Cargo", lang: "bash", code: `cargo add maktub maktub-slint` },
+]} />
+
+Funciona no Windows 10 e 11. O crate `maktub` tem os tokens e a leitura do sistema; o `maktub-slint` tem os componentes.
+
+## O que muda no comportamento
+
+| Assunto | No Windows |
+|---|---|
+| Janela | Barra de título própria, com os botões do sistema e o Snap Layouts no maximizar |
+| Navegação | Barra lateral, com a lista recolhendo em janelas estreitas |
+| Prompt | Ctrl K em qualquer lugar da janela |
+| Teclado | Tab e setas em tudo; Alt mostra as teclas de acesso dos menus |
+| Tamanho | Controles de 32 px com mouse; com toque, área de **44 px** (o mínimo com mouse é 40) |
+| Fonte | Ubuntu Sans embutida; o texto segue a escala de texto do Windows |
+
+## Vidro
+
+- No **Windows 11**, o fundo da janela usa **Mica** do sistema; o vidro Terminal do Maktub fica por cima, com a borda e as linhas de CRT.
+- No **Windows 10**, sem Mica: o fundo é a superfície sólida da paleta.
+- Com **Efeitos de transparência** desligado em Personalização, o vidro vira sólido e o fundo vivo para.
+- Com um **tema de contraste** ativo, o Maktub usa as cores do sistema e tira CRT, granulado e fundo vivo.
+
+## Cor do sistema
+
+A cor de destaque do Windows vira a cor principal e a cor do fundo padrão.
+
+- Vem de `UISettings::new()?.GetColorValue(UIColorType::Accent)` no crate `windows`.
+- Muda sozinha: o Maktub escuta o evento `ColorValuesChanged`.
+- É ajustada pra passar de 4,5:1, igual nas outras plataformas.
+
+## Fundo vivo e bateria
+
+- Lava e bolhas rodam na GPU; pausam com a janela minimizada ou escondida.
+- **Economizador de energia** ligado (ou bateria em 20% ou menos, fora da tomada): o fundo vira o LCD.
+- **Mostrar animações no Windows** desligado: o fundo fica parado.
+
+## No código
+
+<CodeTabs id="win-code" items={[
+  { label: "Rust", lang: "rust", code: `use windows::UI::ViewManagement::{UISettings, UIColorType};
+
+fn cor_do_sistema() -> windows::core::Result<[u8; 3]> {
+    let ui = UISettings::new()?;
+    let c = ui.GetColorValue(UIColorType::Accent)?;
+    Ok([c.R, c.G, c.B])
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let app = App::new()?;              // janela feita em Slint com os componentes do Maktub
+    maktub::follow_system(&app)?;       // tema, cor de destaque, transparência e economia de energia
+    app.run()?;
+    Ok(())
+}` },
+  { label: "Slint", lang: "rust", code: `import { MkWindow, MkButton, MkList } from "@maktub/slint.slint";
+
+export component App inherits MkWindow {
+    title: "Projetos";
+    MkButton { text: "Novo projeto"; primary: true; }
+}` },
+]} />

@@ -1,0 +1,63 @@
+---
+layout: ../../layouts/Docs.astro
+title: Slider
+section: Componentes
+lead: "Escolhe um valor num intervalo arrastando. Bom quando o valor exato importa menos que a sensação: volume, brilho, raio."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import CompWire from "../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:18px;width:min(380px,100%)">
+    <label style="display:grid;gap:4px"><span style="display:flex;justify-content:space-between">Blur do vidro <output for="sl1" style="font-family:var(--mono);color:var(--mute)"></output></span><input type="range" class="rng" id="sl1" min="0" max="8" value="4" data-unit=" px" /></label>
+    <label style="display:grid;gap:4px"><span style="display:flex;justify-content:space-between">Volume <output for="sl2" style="font-family:var(--mono);color:var(--mute)"></output></span><span style="display:flex;align-items:center;gap:10px"><i data-ic="speaker-low"></i><input type="range" class="rng" id="sl2" min="0" max="100" value="60" data-unit="%" /><i data-ic="speaker-high"></i></span></label>
+  </div>
+</div>
+</div>
+
+## Quando usar
+
+- Valores contínuos que a pessoa ajusta olhando o resultado.
+- Valor exato (idade, quantidade): use um campo de número.
+- Poucas opções (pequeno, médio, grande): use um grupo de botões.
+
+## Anatomia e comportamento
+
+- Trilho de 6 px: a parte cheia na cor principal.
+- Bolinha branca de 22 px, que cresce 15% enquanto arrasta.
+- O valor aparece ao lado do rótulo, em Mono.
+- Vibração leve a cada passo, quando tem passos.
+
+## Código
+
+<CodeTabs id="sl-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Slider(value: $blur, in: 0...8, step: 1) { Text("Blur do vidro") }
+  .tint(Mk.accent)` },
+  { label: "Compose", lang: "kotlin", code: `MkSlider(value = blur, onValueChange = { blur = it }, valueRange = 0f..8f, steps = 7, label = "Blur do vidro")` },
+  { label: "Web Components", lang: "html", code: `<mk-slider label="Blur do vidro" min="0" max="8" value="4" unit="px"></mk-slider>` },
+  { label: "CSS", lang: "html", code: `<input type="range" class="rng" min="0" max="8" value="4" aria-label="Blur do vidro">
+<!-- o JS atualiza --v com a porcentagem pra pintar o trilho -->` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `min`, `max` | número | `0`, `100` | Intervalo |
+| `step` | número | `1` | Passo |
+| `value` | número | — | Valor |
+| `label` | texto | — | Rótulo; obrigatório |
+
+## Acessibilidade
+
+- Setas mudam um passo; Page Up e Page Down, dez; Home e End vão pras pontas.
+- O valor é anunciado com a unidade.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Mostrar o valor e o efeito na hora | Slider pra escolher entre 3 opções |
+
+<CompWire />

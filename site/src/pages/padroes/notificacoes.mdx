@@ -1,0 +1,108 @@
+---
+layout: ../../layouts/Docs.astro
+title: Notificações e eventos
+section: Padrões
+lead: "Três jeitos de avisar, do mais calmo ao mais forte: o fundo muda de cor, um toast aparece, uma notificação do sistema toca. E o modo economia, que acalma tudo."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+<div class="preview wall" data-bubbles="10">
+<div class="stage" style="flex-direction:column;gap:12px">
+<div class="pnf-row">
+  <button class="btn sec glass g fino" data-ev="ok"><i data-ic="check-circle"></i>Só o fundo</button>
+  <button class="btn sec glass g fino" id="pnfToast"><i data-ic="chat-centered-text"></i>Fundo e toast</button>
+  <button class="btn sec glass g fino" id="pnfErr"><i data-ic="x-circle"></i>Deu errado</button>
+</div>
+<div class="pnf-noti g grosso" role="img" aria-label="Exemplo de notificação do sistema">
+  <span class="pnf-app"><i data-ic="hammer"></i></span>
+  <span class="pnf-tx"><b>Build terminou</b><span>App Financeiro está pronto pra iOS e Android.</span></span>
+  <small>agora</small>
+</div>
+</div>
+</div>
+
+<div class="toasts" id="pnfToasts" role="status" aria-live="polite"></div>
+
+<style>{`
+.pnf-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pnf-noti{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:start;width:min(380px,100%);padding:12px 14px;border-radius:var(--rb)}
+.pnf-app{width:40px;height:40px;border-radius:var(--r);display:grid;place-items:center;font-size:22px;background:linear-gradient(rgba(255,255,255,.3),transparent 55%),var(--accent);color:var(--on-accent)}
+.pnf-tx{display:grid;gap:2px;font-size:14px}
+.pnf-tx span{color:var(--mute)}
+.pnf-noti small{color:var(--mute);font-size:12px}
+.pnf-lv td:first-child{white-space:nowrap;font-weight:500}
+`}</style>
+
+## A escada
+
+| Nível | Quando | O que acontece |
+|---|---|---|
+| 1. Só o fundo | Algo pequeno deu certo e a pessoa está vendo (salvou, copiou) | O fundo fica verde por 2,4 s e volta. Nada mais |
+| 2. Fundo e toast | O resultado precisa de uma palavra (enviou, publicou, falhou) | Toast em vidro no canto e o fundo junto |
+| 3. Notificação do sistema | Terminou algo que a pessoa deixou rodando, com o app fechado ou em segundo plano | A notificação do sistema, com o som de notificação |
+
+- Suba um degrau só quando o de baixo não bastar.
+- Erro de algo que a pessoa fez: nível 2, com o fundo vermelho e o toast dizendo o que fazer. Se travar o trabalho, um alerta na própria tela.
+- Atenção (bateria baixa, quase sem espaço): fundo amarelo e toast, sem som.
+
+## Som e vibração
+
+| Momento | Som | Vibração |
+|---|---|---|
+| Switch | Clique cristalino, se o som estiver ligado | Leve |
+| Sucesso | Dois toques subindo, se o som estiver ligado | Leve |
+| Erro | Dois toques descendo, se o som estiver ligado | Leve, duas vezes |
+| Notificação | Sempre toca, no volume do sistema | A do sistema |
+
+- O som da interface vem **desligado**. Só a notificação toca por padrão.
+- Modo silencioso do aparelho cala tudo, inclusive a notificação.
+- Nada de som em loop nem em eventos que a pessoa não causou.
+
+## Modo economia
+
+- Entra sozinho com a bateria em **20% ou menos fora da tomada**, ou com o modo economia do sistema ligado (Low Power no iPhone e no Mac, Economia de bateria no Android e no Windows).
+- O fundo vira o **LCD**: só as linhas de CRT sobre um degradê, sem animação.
+- Os eventos continuam: o LCD fica verde, vermelho ou amarelo por 2,4 s, sem o brilho animado.
+- Avise uma vez, com um toast de atenção: "Bateria baixa: o fundo virou o LCD pra economizar." Não avise de novo na mesma carga.
+- Ao carregar, volta o fundo que a pessoa escolheu, sem aviso.
+
+## Código
+
+<CodeTabs id="pnf-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `mk.event(.success)                                   // 1. só o fundo
+mk.toast(.success, "Projeto publicado")               // 2. fundo e toast
+mk.toast(.error, "Não deu pra publicar", detail: "Sem conexão",
+         action: ("Tentar de novo", publicar))
+MkNotification("Build terminou", body: "App Financeiro está pronto pra iOS e Android.").send()  // 3.` },
+  { label: "Compose", lang: "kotlin", code: `mk.event(MkEvent.Success)
+mk.toast(MkEvent.Success, "Projeto publicado")
+mk.toast(MkEvent.Error, "Não deu pra publicar", detail = "Sem conexão", action = "Tentar de novo" to ::publicar)
+MkNotification(context, "Build terminou", "App Financeiro está pronto pra iOS e Android.").send()` },
+  { label: "Web Components", lang: "js", code: `import { event, toast, saver } from "@maktub/web";
+event("ok");                                          // 1. só o fundo
+toast("ok", "Projeto publicado");                     // 2. fundo e toast
+saver.on("change", (ligado) => ligado && toast("warn", "Bateria baixa", { detail: "O fundo virou o LCD pra economizar" }));` },
+]} />
+
+## Acessibilidade
+
+- Cor nunca é o único aviso: o fundo verde é extra, quem precisa de confirmação recebe um toast.
+- Toasts numa região `aria-live="polite"`; erros que travam o trabalho em `role="alert"`.
+- Com movimento reduzido, o fundo troca de cor sem o brilho animado.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Só o fundo pro que é pequeno | Toast pra cada clique |
+| Notificação pro que a pessoa deixou rodando | Notificação de propaganda |
+| Avisar do modo economia uma vez | Avisar a cada minuto |
+
+<script>{`
+const P={ok:["check-circle","Projeto publicado","App Financeiro"],err:["x-circle","Não deu pra publicar","Sem conexão. Tente de novo em instantes"]};
+const show=k=>{const [ic,t,d]=P[k];const el=document.createElement("div");el.className="toast g grosso";el.innerHTML='<i data-ic="'+ic+'" style="--c:var(--'+k+')"></i><span class="tx">'+t+'<small>'+d+'</small></span>';
+ const box=document.getElementById("pnfToasts");box.append(el);while(box.children.length>3)box.firstChild.remove();
+ const ev=document.createElement("button");ev.hidden=true;ev.dataset.ev=k;document.body.append(ev);ev.click();ev.remove();setTimeout(()=>el.remove(),4000)};
+document.getElementById("pnfToast").addEventListener("click",()=>show("ok"));
+document.getElementById("pnfErr").addEventListener("click",()=>show("err"));
+`}</script>

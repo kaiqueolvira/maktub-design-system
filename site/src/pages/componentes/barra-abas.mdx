@@ -1,0 +1,74 @@
+---
+layout: ../../layouts/Docs.astro
+title: Barra de abas
+section: Componentes
+lead: "A navegação principal no celular: até cinco destinos embaixo da tela, ao alcance do polegar."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import CompWire from "../../components/CompWire.astro";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage">
+  <div class="phone-demo">
+    <div style="flex:1;display:grid;place-items:center;color:var(--mute);font-size:14px">Conteúdo</div>
+    <nav class="tabbar g fino" aria-label="Navegação de exemplo">
+      <a href="#" aria-current="page"><i data-ic="house"></i>Início</a>
+      <a href="#"><i data-ic="magnifying-glass"></i>Buscar</a>
+      <a href="#"><i data-ic="folder-simple"></i>Projetos</a>
+      <a href="#"><i data-ic="user"></i>Perfil</a>
+    </nav>
+  </div>
+</div>
+</div>
+
+<style>{`.phone-demo{width:300px;height:420px;display:flex;flex-direction:column;padding:10px;border-radius:28px;box-shadow:inset 0 0 0 1px var(--line),0 20px 40px rgba(0,0,0,.25)}`}</style>
+
+## Quando usar
+
+- Apps no celular com 3 a 5 seções principais.
+- Mais de 5: as menos usadas vão pra um item "Mais" ou pro perfil.
+- No tablet deitado e no computador, vira a barra lateral.
+
+## Anatomia e comportamento
+
+- Vidro fino, colada embaixo e acima da área segura do sistema.
+- Ícone de 24 px com rótulo de 11 px embaixo; o item atual fica na cor principal e com o ícone preenchido.
+- Tocar no item atual volta ao topo daquela seção.
+
+## Código
+
+<CodeTabs id="ba-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `TabView(selection: $aba) {
+  InicioView().tabItem { MkTabLabel("Início", icon: .house) }.tag(Aba.inicio)
+  BuscarView().tabItem { MkTabLabel("Buscar", icon: .magnifyingGlass) }.tag(Aba.buscar)
+}
+.mkTabBar()   // onde o iOS obriga o Liquid Glass, o Maktub deixa` },
+  { label: "Compose", lang: "kotlin", code: `MkNavigationBar {
+    Aba.entries.forEach { MkNavigationBarItem(it.nome, it.icone, selected = it == aba, onClick = { aba = it }) }
+}` },
+  { label: "Web Components", lang: "html", code: `<mk-tabbar>
+  <mk-tabbar-item icon="house" href="/" current>Início</mk-tabbar-item>
+  <mk-tabbar-item icon="magnifying-glass" href="/buscar">Buscar</mk-tabbar-item>
+</mk-tabbar>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `items` | lista | — | De 3 a 5 destinos |
+| `selected` | texto | — | Destino atual |
+
+## Acessibilidade
+
+- É um `nav`; o item atual tem `aria-current="page"`.
+- Cada item tem pelo menos 48 px de altura e o rótulo sempre visível.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Rótulo em todo item | Só ícones sem nome |
+| Destinos, não ações | Um botão "+" no meio que abre outra coisa |
+
+<CompWire />

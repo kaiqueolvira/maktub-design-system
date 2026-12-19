@@ -1,0 +1,58 @@
+---
+import { NAV } from "../data/nav.js";
+import THEME from "../generated/theme.json";
+const { section } = Astro.props;
+const groups = [...new Set(Object.values(THEME.palettes).map((p) => p.grp))];
+---
+<header class="top" id="top">
+  <nav class="topbar g fino" aria-label="Principal">
+    <a class="logo" href="/"><span class="mark" aria-hidden="true"></span>Maktub</a>
+    <div class="links" id="links">
+      {NAV.map((s) => <a href={(s.items.find((i) => i.pronto) ?? s.items[0]).href} aria-current={section === s.t ? "page" : undefined}>{s.t}</a>)}
+    </div>
+    <button class="search" id="openPrompt" aria-haspopup="dialog"><i data-ic="magnifying-glass"></i><span>Buscar</span><kbd>Ctrl K</kbd></button>
+    <button class="btn gh ico" id="themeBtn" aria-expanded="false" aria-controls="tp" title="Tema" aria-label="Tema"><i data-ic="palette"></i></button>
+    <button class="btn gh ico menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="Menu"><i data-ic="list"></i></button>
+  </nav>
+
+  <div class="tp g grosso" id="tp" role="dialog" aria-label="Tema" hidden>
+    <div>
+      <h3>Tema</h3>
+      <select id="tpPal" aria-label="Tema">
+        <option value="auto">Automático: Mocha no escuro, Latte no claro</option>
+        {groups.map((g) => (
+          <optgroup label={g}>
+            {Object.entries(THEME.palettes).filter(([, p]) => p.grp === g).map(([id, p]) => <option value={id}>{p.n}</option>)}
+          </optgroup>
+        ))}
+      </select>
+    </div>
+    <div>
+      <h3>Cor principal</h3>
+      <div class="dots" id="tpAcc">
+        <button class="dot" data-sys title="Cor do sistema" aria-label="Cor do sistema" aria-pressed="false" hidden><i data-ic="device-mobile"></i></button>
+        {THEME.accents.map((a) => <button class="dot" data-acc={a.id} style={`--c:${a.dark}`} title={a.n} aria-label={a.n} aria-pressed="false"></button>)}
+        <input type="color" id="tpPick" aria-label="Escolher qualquer cor" />
+      </div>
+      <small id="tpNote"></small>
+    </div>
+    <div>
+      <h3>Fundo</h3>
+      <div class="seg" id="tpWall">
+        <button data-w="lava" aria-pressed="false"><i data-ic="lamp"></i>Lava</button>
+        <button data-w="bolhas" aria-pressed="false"><i data-ic="circles-three"></i>Bolhas</button>
+        <button data-w="crt" aria-pressed="false"><i data-ic="monitor"></i>LCD</button>
+      </div>
+      <small id="tpSaver" hidden>Bateria baixa: o fundo virou o LCD pra economizar.</small>
+    </div>
+    <div>
+      <h3>Cor do fundo</h3>
+      <div class="dots" id="tpWc">
+        <button class="btn sec p" data-wc="" aria-pressed="false">Igual à principal</button>
+        <button class="dot" data-wc="sys" title="Cor do sistema" aria-label="Fundo na cor do sistema" aria-pressed="false" hidden><i data-ic="device-mobile"></i></button>
+        <input type="color" id="tpWcPick" aria-label="Escolher a cor do fundo" />
+      </div>
+    </div>
+    <button class="btn sec" id="tpReset"><i data-ic="arrow-counter-clockwise"></i>Voltar pro padrão</button>
+  </div>
+</header>

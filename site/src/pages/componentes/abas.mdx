@@ -1,0 +1,74 @@
+---
+layout: ../../layouts/Docs.astro
+title: Abas
+section: Componentes
+lead: "Troca entre visões do mesmo conteúdo sem sair da tela. A aba ativa ganha um traço na cor principal."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import CompWire from "../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="display:block">
+  <div style="width:min(520px,100%)">
+    <div class="mtabs" role="tablist" aria-label="Projeto">
+      <button role="tab" aria-selected="true" aria-controls="ab1" id="tab-ab1"><i data-ic="info"></i>Resumo</button>
+      <button role="tab" aria-selected="false" aria-controls="ab2" id="tab-ab2" tabindex="-1"><i data-ic="list-checks"></i>Tarefas</button>
+      <button role="tab" aria-selected="false" aria-controls="ab3" id="tab-ab3" tabindex="-1"><i data-ic="clock"></i>Histórico</button>
+    </div>
+    <div role="tabpanel" id="ab1" aria-labelledby="tab-ab1" style="padding:16px 4px">72% pronto, 3 pessoas, entrega em 12 dias.</div>
+    <div role="tabpanel" id="ab2" aria-labelledby="tab-ab2" style="padding:16px 4px" hidden>8 tarefas abertas, 21 feitas.</div>
+    <div role="tabpanel" id="ab3" aria-labelledby="tab-ab3" style="padding:16px 4px" hidden>Última mudança há 2 horas.</div>
+  </div>
+</div>
+</div>
+
+## Quando usar
+
+- Duas a cinco visões do mesmo assunto: resumo, tarefas, histórico.
+- Pra navegar entre seções do app, use a barra lateral ou a barra de abas.
+- Pra filtrar uma lista, um grupo de botões costuma ser melhor.
+
+## Anatomia e comportamento
+
+- Texto em 15 px, peso 500, com ícone opcional.
+- O traço de 2 px marca a aba ativa e desliza com a mola suave.
+- Muitas abas no celular: a fileira rola de lado.
+
+## Código
+
+<CodeTabs id="ab-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkTabs(selection: $aba) {
+  Text("Resumo").tag(Aba.resumo)
+  Text("Tarefas").tag(Aba.tarefas)
+}` },
+  { label: "Compose", lang: "kotlin", code: `MkTabRow(selected = aba.ordinal) { Aba.entries.forEach { MkTab(it.nome, selected = it == aba, onClick = { aba = it }) } }` },
+  { label: "Web Components", lang: "html", code: `<mk-tabs>
+  <mk-tab panel="resumo" selected>Resumo</mk-tab>
+  <mk-tab panel="tarefas">Tarefas</mk-tab>
+  <mk-tab-panel id="resumo">...</mk-tab-panel>
+</mk-tabs>` },
+  { label: "CSS", lang: "html", code: `<div class="mtabs" role="tablist">
+  <button role="tab" aria-selected="true" aria-controls="p1">Resumo</button>
+</div>
+<div role="tabpanel" id="p1">...</div>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `selected` | texto | a primeira | Aba ativa |
+| `tabs` | lista | — | Rótulo, ícone e painel de cada uma |
+
+## Acessibilidade
+
+- Papéis `tablist`, `tab` e `tabpanel`, ligados por `aria-controls`.
+- Setas trocam de aba; Tab vai pro conteúdo.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Rótulos de uma ou duas palavras | Abas dentro de abas |
+
+<CompWire />

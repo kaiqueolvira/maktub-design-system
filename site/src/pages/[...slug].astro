@@ -1,0 +1,13 @@
+---
+// Páginas do mapa que ainda não foram escritas: mostram o que vai ter, sem link quebrado.
+import Docs from "../layouts/Docs.astro";
+import { PAGES, READY } from "../data/nav.js";
+export function getStaticPaths() {
+  return PAGES.filter((p) => !p.pronto).map((p) => ({ params: { slug: p.href.replace(/^\/|\/$/g, "") }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<Docs title={p.t} section={p.sec} lead="Esta página ainda está sendo escrita.">
+  <p>Ela entra numa das próximas versões do site. Enquanto isso, dá pra ver o que já está pronto:</p>
+  <ul>{READY.map((r) => <li><a href={r.href}>{r.t}</a> <span class="mute">· {r.sec}</span></li>)}</ul>
+</Docs>

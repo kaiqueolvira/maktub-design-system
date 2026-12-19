@@ -1,0 +1,30 @@
+---
+/* Comportamento das prévias dos componentes da 0.2: abas, grupos, slider, diálogo, etiquetas, blocos e barra de abas. */
+---
+<script>
+  const $$ = (s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as HTMLElement[];
+  // abas
+  $$(".mtabs").forEach((t) => {
+    const tabs = $$("[role=tab]", t);
+    const show = (b: HTMLElement) => { tabs.forEach((x) => { const on = x === b; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; const p = document.getElementById(x.getAttribute("aria-controls") || ""); if (p) p.hidden = !on; }); };
+    t.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("[role=tab]") as HTMLElement; if (b) show(b); });
+    t.addEventListener("keydown", (e) => { const i = tabs.indexOf(document.activeElement as HTMLElement); if (i < 0) return; const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n); });
+  });
+  // grupo de botões de escolha única
+  $$(".bgroup[data-single]").forEach((g) => g.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest(".btn"); if (!b) return; $$(".btn", g).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
+  // slider
+  const rng = (r: HTMLInputElement) => { const v = (+r.value - +r.min) / (+r.max - +r.min) * 100; r.style.setProperty("--v", v + "%"); const o = document.querySelector(`output[for="${r.id}"]`); if (o) o.textContent = r.value + (r.dataset.unit || ""); };
+  ($$("input.rng") as HTMLInputElement[]).forEach((r) => { rng(r); r.addEventListener("input", () => rng(r)); });
+  // diálogo
+  document.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    const o = t.closest("[data-open-dlg]") as HTMLElement; if (o) (document.getElementById(o.dataset.openDlg!) as HTMLDialogElement)?.showModal();
+    const c = t.closest("[data-close]"); if (c) (c.closest("dialog") as HTMLDialogElement)?.close();
+    const x = t.closest(".tag .x"); if (x) x.closest(".tag")!.remove();
+    const tb = t.closest(".tabbar a, .tabbar button") as HTMLElement; if (tb) { e.preventDefault(); $$("[aria-current]", tb.parentElement!).forEach((y) => y.removeAttribute("aria-current")); tb.setAttribute("aria-current", "page"); }
+  });
+  // progresso em blocos
+  const blocks = (el: HTMLElement, v: number) => { const n = +(el.dataset.n || 20); if (el.children.length !== n) el.innerHTML = "<i></i>".repeat(n); [...el.children].forEach((c, i) => c.classList.toggle("on", i < Math.round(v * n))); el.setAttribute("aria-valuenow", String(Math.round(v * 100))); const t = document.querySelector(`[data-blocks-txt="${el.id}"]`); if (t) t.textContent = `${"█".repeat(Math.round(v * 10))}${"░".repeat(10 - Math.round(v * 10))} ${Math.round(v * 100)}%`; };
+  $$("[data-blocks]").forEach((el) => blocks(el, +el.dataset.blocks!));
+  $$("[data-blocks-play]").forEach((b) => b.addEventListener("click", () => { const el = document.getElementById(b.dataset.blocksPlay!)!; let v = 0; const tm = setInterval(() => { v = Math.min(1, v + 0.05); blocks(el, v); if (v >= 1) clearInterval(tm); }, 90); }));
+</script>

@@ -1,0 +1,82 @@
+---
+layout: ../../layouts/Docs.astro
+title: iPhone e iPad
+section: Plataformas
+lead: SwiftUI por baixo, a cara do Maktub por cima. Gestos, voltar e menus seguem o iOS; o vidro, as cores e o fundo vivo são os do Maktub.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+## Instalar
+
+<CodeTabs id="ios-install" items={[
+  { label: "Swift Package", lang: "swift", code: `// Package.swift
+.package(url: "https://github.com/maktub/maktub-swift", from: "0.1.0")
+// e no alvo: .product(name: "Maktub", package: "maktub-swift")` },
+]} />
+
+Funciona a partir do iOS e iPadOS 17. O mesmo pacote serve pro [Mac](/plataformas/mac/).
+
+## O que muda no comportamento
+
+| Assunto | No iPhone e iPad |
+|---|---|
+| Voltar | Gesto da borda e botão de voltar do `NavigationStack` |
+| Navegação | Barra de abas embaixo no iPhone; barra lateral (`NavigationSplitView`) no iPad |
+| Menus | `Menu` e `contextMenu` nativos, com o vidro do Maktub |
+| Diálogos | `sheet` e `confirmationDialog` nativos; o conteúdo usa os componentes do Maktub |
+| Prompt | ⌘K com teclado físico no iPad; no iPhone, pelo botão de busca, em tela cheia |
+| Toque mínimo | **44 × 44 pt** |
+| Vibração | `sensoryFeedback` leve no switch, no sucesso e no erro |
+
+## Componentes nativos por baixo
+
+Os componentes do Maktub são estilos em cima dos controles do SwiftUI, então leitor de tela, teclado e Dynamic Type funcionam sem trabalho extra.
+
+| Maktub | SwiftUI |
+|---|---|
+| Botão | `Button` com `.buttonStyle(.maktub)` |
+| Switch | `Toggle` com `.toggleStyle(.maktub)` |
+| Campo de texto | `TextField` |
+| Lista | `List` com `.listStyle(.maktub)` |
+| Toast | Overlay próprio, anunciado com `AccessibilityNotification.Announcement` |
+
+## Vidro e Liquid Glass
+
+- O Maktub usa o **vidro Terminal** próprio em tudo que é dele.
+- O **Liquid Glass** nativo fica só onde o sistema obriga: barras do sistema, barra de abas e alguns controles padrão. Não dá pra trocar, e não vale brigar com ele.
+- **Reduzir transparência** (`accessibilityReduceTransparency`): o vidro vira sólido e o fundo vivo para.
+- **Aumentar contraste**: borda cheia, sem linhas de CRT e sem granulado.
+
+## Cor do sistema
+
+O iOS não tem cor de destaque escolhida pela pessoa e não deixa o app ler o tom dos ícones. Por isso, no iPhone e no iPad a cor principal é **sempre o Sky** (`#89DCEB` no Mocha, `#006EAB` no Latte), a não ser que a pessoa escolha outra dentro do app.
+
+## Fundo vivo e bateria
+
+- A lava e as bolhas rodam em Metal, a no máximo 30 quadros por segundo.
+- **Pausa sozinha** quando o app vai pro fundo, quando a tela está coberta por uma folha cheia e com **Reduzir movimento**.
+- **Modo Pouca Energia** (`ProcessInfo.processInfo.isLowPowerModeEnabled`): o fundo vira o LCD, que não anima. Volta quando o modo desliga.
+
+## No código
+
+<CodeTabs id="ios-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `import SwiftUI
+import Maktub
+
+@main
+struct MeuApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+                .maktub()            // tema Mocha/Latte pelo sistema, Sky, lava
+                .mkPrompt(commands: comandos)
+        }
+    }
+}
+
+// o fundo vivo já escuta o Modo Pouca Energia; pra ler na mão:
+let economia = ProcessInfo.processInfo.isLowPowerModeEnabled
+NotificationCenter.default.addObserver(
+    forName: .NSProcessInfoPowerStateDidChange, object: nil, queue: .main
+) { _ in MkWall.shared.saver = ProcessInfo.processInfo.isLowPowerModeEnabled }` },
+]} />

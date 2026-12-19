@@ -1,0 +1,64 @@
+---
+layout: ../../layouts/Docs.astro
+title: Barra de status
+section: Componentes
+lead: "A faixa fina embaixo da janela, no estilo vim: modo, contexto e o que está acontecendo, em Mono. É um dos toques especiais do Maktub."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+import CompWire from "../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="display:block">
+  <div style="width:min(640px,100%);border-radius:var(--r);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)">
+    <div style="height:90px;background:var(--solid);display:grid;place-items:center;color:var(--mute);font-size:14px">Conteúdo do app</div>
+    <div class="sbar" role="status"><span class="m">NORMAL</span><span class="b">main</span><span>App Financeiro</span><span class="sp"></span><span class="ok">● sincronizado</span><span>UTF-8</span><span class="b">72%</span></div>
+  </div>
+</div>
+</div>
+
+## Quando usar
+
+- Apps de computador e tablet com muito contexto: editores, painéis, ferramentas.
+- No celular, só em apps de ferramenta; o resto usa a barra do sistema.
+- Não é lugar de ação importante: é informação de canto.
+
+## Anatomia e comportamento
+
+- 26 px de altura, Mono de 12 px, no fundo 2 com uma linha em cima.
+- O primeiro bloco é o modo, na cor principal; os outros são pílulas a 8% do texto.
+- Esquerda: onde a pessoa está. Direita: estado (sincronizado, erro, idioma, progresso).
+- O estado pode mudar de cor (verde, vermelho) junto com os eventos do fundo.
+
+O rodapé deste site é uma barra de status de verdade: olha lá embaixo.
+
+## Código
+
+<CodeTabs id="st-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkStatusBar {
+  MkStatusSegment("NORMAL", style: .mode)
+  MkStatusSegment(projeto.nome)
+  Spacer()
+  MkStatusSegment("sincronizado", state: .ok)
+}` },
+  { label: "Compose", lang: "kotlin", code: `MkStatusBar(start = { MkStatusMode("NORMAL"); Text(projeto.nome) }, end = { MkStatusState("sincronizado", ok = true) })` },
+  { label: "Rust", lang: "rust", code: `MkStatusBar { mode: "NORMAL"; left: [projeto.nome]; right: ["sincronizado", "UTF-8"]; }` },
+  { label: "Web Components", lang: "html", code: `<mk-statusbar>
+  <span slot="mode">NORMAL</span>
+  <span>App Financeiro</span>
+  <span slot="end" state="ok">sincronizado</span>
+</mk-statusbar>` },
+  { label: "CSS", lang: "html", code: `<div class="sbar"><span class="m">NORMAL</span><span>App Financeiro</span><span class="sp"></span><span class="ok">● sincronizado</span></div>` }
+]} />
+
+## Acessibilidade
+
+- É uma região `role="status"`: mudanças de estado são lidas sem interromper.
+- O texto da barra passa de 4,5:1, mesmo pequeno.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Informação curta e útil | Botões escondidos na barra |
+
+<CompWire />

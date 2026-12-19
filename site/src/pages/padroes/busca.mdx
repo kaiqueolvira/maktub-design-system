@@ -1,0 +1,82 @@
+---
+layout: ../../layouts/Docs.astro
+title: Busca com Prompt
+section: Padrões
+lead: "Uma busca só pra tudo: páginas, coisas e ações. Ctrl K abre de qualquer lugar e o campo na barra é só a porta de entrada."
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage">
+<div class="mkprompt g grosso" role="dialog" aria-label="Busca de exemplo">
+  <div class="pl"><b>mk&gt;</b><span>fin<span class="caret"></span></span></div>
+  <div class="grp">Projetos</div>
+  <div class="op on"><i data-ic="wallet"></i><span><b>Fin</b>anceiro</span><kbd>Enter</kbd></div>
+  <div class="grp">Páginas</div>
+  <div class="op"><i data-ic="file-text"></i><span>Con<b>fi</b>gurações de <b>fin</b>al de mês</span></div>
+  <div class="grp">Ações</div>
+  <div class="op"><i data-ic="flag-checkered"></i><span><b>Fin</b>alizar build</span><kbd>Ctrl Enter</kbd></div>
+  <div class="op"><i data-ic="sparkle"></i><span>Buscar "fin" em tudo</span></div>
+</div>
+</div>
+<div class="bar"><button class="btn pri p" id="pbOpen"><i data-ic="magnifying-glass"></i>Abrir o Prompt do site</button><span>Tenta digitar "cor" ou "bot".</span></div>
+</div>
+
+## Quando usar
+
+- Em todo app com mais de uma tela. A busca da barra superior e o Prompt são a mesma coisa.
+- Uma busca dentro de uma lista (filtrar os projetos) é outra peça: o campo de busca em cima da lista, que filtra na hora.
+
+## A receita
+
+1. **A porta:** um campo na barra superior com o ícone de lupa, "Buscar" e o atalho `Ctrl K` à direita. Clicar abre o Prompt; no celular, um ícone de lupa abre em tela cheia.
+2. **Os grupos, nesta ordem:** o que combina com o nome exato, coisas da pessoa (projetos, arquivos), páginas, ações e, por último, "Buscar em tudo".
+3. **Até 5 resultados por grupo**, com o pedaço que combinou em negrito.
+4. **Vazio antes de digitar:** os recentes e as ações mais usadas, nunca uma lista em branco.
+5. **Nada encontrado:** "Nada encontrado pra 'xyz'." e uma sugestão ("Buscar em tudo" ou a palavra mais parecida).
+6. A busca **ignora acento e maiúscula** e acha por pedaço: "config" acha "Configurações".
+
+## Movimento e som
+
+- Abre com a mola em 300 ms, de 96% pra 100% e do transparente pro opaco; fecha com 150 ms.
+- O item ativo troca sem animação: as setas precisam ser instantâneas.
+- Sem som. O clique de teclado no Prompt é uma ideia ainda em aberto.
+
+## Código
+
+<CodeTabs id="pb-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `ContentView()
+  .mkPrompt(isPresented: $prompt) { termo in
+    MkPromptSection("Projetos", projetos.filtrados(por: termo)) { p in MkCommand(p.nome, icon: .wallet) { abrir(p) } }
+    MkPromptSection("Ações") { MkCommand("Finalizar build", icon: .flagCheckered, shortcut: "⌘↩") { finalizar() } }
+  }` },
+  { label: "Compose", lang: "kotlin", code: `MkPromptHost(
+    sections = { termo -> listOf(
+        MkSection("Projetos", projetos.filtrar(termo).map { MkCommand(it.nome, Ph.Wallet) { abrir(it) } }),
+        MkSection("Ações", listOf(MkCommand("Finalizar build", Ph.FlagCheckered) { finalizar() })),
+    ) },
+) { App() }` },
+  { label: "React", lang: "tsx", code: `<Prompt
+  recent={recentes}
+  search={async (termo) => [
+    { group: "Projetos", items: (await buscarProjetos(termo)).map((p) => ({ icon: "wallet", label: p.nome, href: p.url })) },
+    { group: "Ações", items: [{ icon: "flag-checkered", label: "Finalizar build", shortcut: "Ctrl Enter", run: finalizar }] },
+  ]}
+/>` },
+]} />
+
+## Acessibilidade
+
+- O campo é um `combobox` que controla a lista (`aria-controls`, `aria-activedescendant`).
+- O número de resultados é anunciado: "6 resultados".
+- O atalho aparece escrito na porta de entrada, pra quem não sabe que existe.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Uma busca pra tudo | Uma busca de páginas e outra de ações |
+| Recentes antes de digitar | Lista vazia |
+| Mostrar o atalho | Atalho secreto |
+
+<script>{`document.getElementById("pbOpen").addEventListener("click",()=>document.getElementById("openPrompt").click());`}</script>

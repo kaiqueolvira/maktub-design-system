@@ -1,0 +1,7 @@
+---
+/* Liga os botões [data-snd] da página aos sons do Maktub. */
+---
+<script>
+  import { play } from "../scripts/sound.js";
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("[data-snd]") as HTMLElement; if (b) play(b.dataset.snd!); });
+</script>

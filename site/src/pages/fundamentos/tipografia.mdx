@@ -1,0 +1,49 @@
+---
+layout: ../../layouts/Docs.astro
+title: Tipografia
+section: Fundamentos
+lead: Ubuntu Sans pra tudo e Ubuntu Sans Mono pro que é código ou terminal. Sete tamanhos, três pesos.
+---
+import CodeTabs from "../../components/CodeTabs.astro";
+
+## A escala
+
+<div class="tyscale">
+  <div><small>Display · 64 / 700</small><p style="font-size:clamp(40px,7vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.02em">Vidro que flutua</p></div>
+  <div><small>Título 1 · 36 / 700</small><p style="font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-.01em">Projetos recentes</p></div>
+  <div><small>Título 2 · 28 / 700</small><p style="font-size:28px;font-weight:700;line-height:1.15">Configurações da janela</p></div>
+  <div><small>Título 3 · 22 / 500</small><p style="font-size:22px;font-weight:500;line-height:1.2">Material e camadas</p></div>
+  <div><small>Corpo · 16 / 400</small><p style="font-size:16px;line-height:1.5">O vidro aparece só no que flutua sobre o conteúdo. Tudo que é leitura fica numa superfície sólida.</p></div>
+  <div><small>Legenda · 13 / 400</small><p style="font-size:13px;color:var(--mute)">Atualizado há 2 horas · 3 projetos</p></div>
+  <div><small>Mono · 14 / 400</small><p style="font:14px/1.5 var(--mono);color:var(--accent-ink)">$ mk build --platform ios,android,windows</p></div>
+</div>
+
+<style>{`
+.tyscale{border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.tyscale>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 18px;border-top:1px solid var(--line)}
+.tyscale>div:first-child{border-top:0}
+.tyscale small{font:12px var(--mono);color:var(--mute)}
+.tyscale p{color:var(--ink)!important;overflow-wrap:anywhere}
+@media (max-width:640px){.tyscale>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+`}</style>
+
+## Regras
+
+- **Pesos:** 400 pra texto, 500 pra rótulos e botões, 700 pra títulos. Nada de 300 ou 900.
+- **Linha:** o corpo tem 1,5. Títulos ficam mais apertados, entre 1,05 e 1,2.
+- **Largura:** um parágrafo não passa de uns 70 caracteres por linha.
+- **Mono:** só pra código, comandos, valores de token e a barra de status.
+- **Tamanho do sistema:** o texto acompanha o tamanho que a pessoa escolheu no aparelho (Dynamic Type no iPhone, escala de fonte no Android e no Windows).
+- **Ícones:** o traço do ícone acompanha o tamanho e o peso do texto ao lado, pela equação `t = s · (0,06 + 0,06·N) + 0,4`.
+
+## No código
+
+<CodeTabs id="type-code" items={[
+  { label: "CSS", lang: "css", code: `body { font: 16px/1.5 var(--sans); }
+h1 { font-size: 36px; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
+code { font-family: var(--mono); }` },
+  { label: "SwiftUI", lang: "swift", code: `Text("Projetos recentes").font(.maktub(.title1))
+Text("Atualizado há 2 horas").font(.maktub(.caption)).foregroundStyle(.mkMute)` },
+  { label: "Compose", lang: "kotlin", code: `Text("Projetos recentes", style = MkType.title1)
+Text("Atualizado há 2 horas", style = MkType.caption, color = Mk.colors.mute)` },
+]} />
