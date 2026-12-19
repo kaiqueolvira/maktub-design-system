@@ -89,7 +89,7 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
 - **Sombra:** `inset 0 1px 0 rgba(255,255,255,.32), 0 1px 3px rgba(0,0,0,.14)`.
 - **Borda:** 1 px na cor principal escurecida 8%.
 - **Tamanhos:** P 30, M 36 e G 44 px, com espaço interno de 10 a 16 px. A área de toque cresce de forma invisível até 48 × 48.
-- **Mouse em cima:** sobe 1 px, clareia 12% e ganha sombra colorida.
+- **Mouse em cima e foco do teclado (anel de vidro):** o botão não se mexe. Ganha um anel de 2 px na cor principal, a 2 px de distância, e o brilho de 28 px na cor principal a 30%, como a borda do vidro Terminal. O Tab mostra o mesmo anel, então mouse e teclado veem a mesma coisa. Escolhido entre 5 variações no escolhedor (gel acende, anel de vidro, mola, cursor e reflexo).
 - **Pressionado:** encolhe pra 96% e escurece 5%.
 - **Variações:** primário, secundário, vidro, fantasma e perigo.
 
@@ -114,7 +114,7 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
   - **texto e texto suave:** 4,5:1 contra o fundo e as duas superfícies;
   - **cor principal e ícones de evento:** 3:1.
 - **Texto direto sobre o fundo vivo:** leva uma sombra escura e borrada atrás pra passar de 4,5:1 em qualquer paleta.
-- **Anel de foco:** 2 px na cor principal, a 2 px de distância.
+- **Anel de foco:** o anel de vidro: 2 px na cor principal, a 2 px de distância, com brilho de 28 px na cor principal a 30%. Nos botões é o mesmo do mouse em cima.
 - **Toque mínimo:** 44 px (iOS) e 48 px (Android).
 - **Reduzir transparência:** o vidro vira sólido e os fundos param.
 - **Alto contraste:** borda cheia, sem CRT e sem granulado.
