@@ -49,4 +49,6 @@ export function initPage(root) {
   $$("input.rng", root).forEach(rng);
   $$("[data-blocks]", root).forEach((el) => blocks(el, +el.dataset.blocks));
   pickSaved();
+  // scripts copiados do Astro (como o diagram.js) esperam este evento a cada página
+  document.dispatchEvent(new Event("astro:page-load"));
 }

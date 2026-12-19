@@ -11,6 +11,7 @@ export default function StatusBar({ section }) {
         <span className="seg-s">{section}</span>
         <span className="sp"></span>
         <span>Feito com o próprio Maktub</span>
+        <a href="/agradecimentos/">Agradecimentos</a>
         <a href="/tokens/maktub.tokens.json">tokens.json</a>
       </div>
     </footer>

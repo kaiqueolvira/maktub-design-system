@@ -21,10 +21,10 @@ export const g2p = cornerPath(W, H, R, 0.6);
 <style>{`
 .corners{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .corners>div{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line)}
-.corners span{display:block;height:100px;margin-bottom:10px;background:color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.corners span{display:block;height:100px;margin-bottom:10px;background:color-mix(in oklch,var(--accent) 22%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
 .corners small{color:var(--mute);font-size:13px;line-height:1.4}
 .nest{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
-.nest .o{padding:12px;border-radius: calc(20px * var(--g2));background:color-mix(in srgb,var(--accent) 18%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.nest .o{padding:12px;border-radius: calc(20px * var(--g2));background:color-mix(in oklch,var(--accent) 18%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
 .nest .i{width:140px;height:80px;background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-size:13px;color:var(--mute)}
 `}</style>
 
@@ -62,7 +62,7 @@ Todo canto do Maktub é **G2**. No canto comum (G1), a reta encontra um quarto d
 .g1g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .g1g2 figure{margin:0;padding:16px;border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px}
 .g1g2 svg{width:100%;height:auto;overflow:visible}
-.g1g2 .sh{fill:color-mix(in srgb,var(--accent) 22%,transparent);stroke:var(--accent);stroke-width:2}
+.g1g2 .sh{fill:color-mix(in oklch,var(--accent) 22%,transparent);stroke:var(--accent);stroke-width:2}
 .g1g2 .ln{fill:none;stroke-width:2}.g1g2 .a{stroke:var(--mute);stroke-dasharray:5 4}.g1g2 .b{stroke:var(--accent)}
 .g1g2 figcaption{font-size:13px;color:var(--mute)}.g1g2 figcaption b{color:var(--ink);font-weight:500}
 .g1g2 .ka{border-bottom:2px dashed var(--mute)}.g1g2 .kb{border-bottom:2px solid var(--accent)}
@@ -78,7 +78,7 @@ Todo canto do Maktub é **G2**. No canto comum (G1), a reta encontra um quarto d
 | Web | `corner-shape: var(--corner)` junto do raio. Nos navegadores que já têm `corner-shape`, o raio cresce 1,6 × e o canto vira superelipse (`superellipse(1.78)`), que passa pelo mesmo ponto do círculo na diagonal. Nos outros, fica o canto de círculo com o raio normal |
 | FigCraft | "Corner smoothing" de 60% em todo canto |
 
-**Fica redondo:** círculos (avatar, bolinhas, rádio, bolinha do switch) e pílulas (etiquetas, switch, chips) continuam com `corner-shape: round`. Uma pílula G2 fica com cara de sabonete.
+**Tudo que tem raio é G2, pílulas também:** botões, cards, campos, etiquetas, chips, o trilho do switch, a barra de progresso e o slider usam o canto contínuo. A pílula G2 é a cápsula contínua (como a do iOS). **Só o círculo perfeito fica redondo** (avatar, bolinhas, rádio, a bolinha do switch), com `corner-shape: round`, porque círculo não tem canto.
 
 ## No código
 

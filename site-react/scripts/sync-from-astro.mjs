@@ -11,7 +11,7 @@ let changed = [];
 const copy = (from, to) => { if (same(from, to)) return; mkdirSync(dirname(to), { recursive: true }); copyFileSync(from, to); changed.push(to); };
 
 // iguais nos dois sites
-for (const f of ["src/styles/maktub.css", "src/styles/site.css", "scripts/tokens.mjs", "src/scripts/theme.js", "src/scripts/sound.js", "src/scripts/motion.js"]) copy(join(A, f), f);
+for (const f of ["src/styles/maktub.css", "src/styles/site.css", "scripts/tokens.mjs", "src/scripts/theme.js", "src/scripts/sound.js", "src/scripts/motion.js", "src/scripts/diagram.js"]) copy(join(A, f), f);
 for (const d of ["src/data", "src/lib", "tokens"]) for (const f of walk(join(A, d))) copy(f, f.slice(A.length + 1));
 
 // páginas: tira o layout do Astro e troca os componentes .astro pelos .jsx/.tsx daqui

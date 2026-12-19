@@ -7,9 +7,25 @@ import remarkGfm from "remark-gfm";
 import rehypeShiki from "@shikijs/rehype";
 import rehypeHtmlReact from "./scripts/rehype-html-react.mjs";
 import { PRE_CLASS } from "./src/lib/highlight.js";
+import { execFile } from "node:child_process";
+
+// no modo de desenvolvimento, uma página nova com ícone novo já ganha o desenho (refaz src/generated/icons.js)
+const iconsOnSave = () => {
+  let t;
+  return {
+    name: "mk-icons-on-save",
+    apply: "serve",
+    handleHotUpdate({ file }) {
+      if (!/\/src\/(pages|components)\/|\/src\/(Home|App)\.jsx$/.test(file.replace(/\\/g, "/"))) return;
+      clearTimeout(t);
+      t = setTimeout(() => execFile(process.execPath, ["scripts/icons.mjs"], (e, out) => e ? console.error(e.message) : console.log(out.trim())), 300);
+    },
+  };
+};
 
 export default defineConfig({
   plugins: [
+    iconsOnSave(),
     {
       enforce: "pre",
       ...mdx({

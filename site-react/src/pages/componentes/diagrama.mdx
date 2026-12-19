@@ -1,0 +1,62 @@
+---
+title: Diagrama
+section: Componentes
+lead: "Um desenho maior que a tela, como um fluxo ou uma arquitetura. Arrasta pra mover, e o minimapa de vidro no canto mostra onde você está e dá o zoom."
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="display:block">
+  <div class="mkdg" aria-label="Fluxo de build do Maktub: tokens vão pro build, que gera os pacotes de iOS, Android, web e Windows">
+    <div class="cv"><svg viewBox="0 0 560 300" width="560" height="300" xmlns="http://www.w3.org/2000/svg">
+      <path d="M140 150h60M330 150c30 0 30-105 60-105M330 150c30 0 30-35 60-35M330 150c30 0 30 35 60 35M330 150c30 0 30 105 60 105"/>
+      <rect x="20" y="126" width="120" height="48" rx="10"/><text x="80" y="155" text-anchor="middle">tokens.json</text>
+      <rect x="200" y="126" width="130" height="48" rx="10"/><text x="265" y="155" text-anchor="middle">maktub build</text>
+      <rect x="390" y="22" width="150" height="46" rx="10"/><text x="465" y="50" text-anchor="middle">iOS · Swift</text>
+      <rect x="390" y="92" width="150" height="46" rx="10"/><text x="465" y="120" text-anchor="middle">Android · Kotlin</text>
+      <rect x="390" y="162" width="150" height="46" rx="10"/><text x="465" y="190" text-anchor="middle">Web · CSS</text>
+      <rect x="390" y="232" width="150" height="46" rx="10"/><text x="465" y="260" text-anchor="middle">Windows · Rust</text>
+    </svg></div>
+  </div>
+</div>
+</div>
+
+## Quando usar
+
+- Fluxos, arquiteturas e mapas que não cabem inteiros na tela.
+- Diagrama de README e de documentação (Mermaid ou SVG).
+- Se cabe inteiro sem zoom, mostre a imagem direto, sem controle.
+
+## Anatomia e comportamento
+
+- **Área:** superfície sólida com pontinhos de grade, canto do card e linha fina. Com o mouse ela vira a mãozinha e arrastar move o desenho.
+- **Minimapa:** vidro fino no canto de baixo à direita. Mostra o desenho inteiro pequeno e marca, na cor principal, a área que está aparecendo. Clicar no mapinha leva pra lá.
+- **Zoom:** embaixo do mapinha, menos, a porcentagem em Mono e mais. Vai de 40% a 300% e se mexe com a mola suave.
+- **Teclado:** com o diagrama focado, as setas movem, `+` e `-` dão zoom e `0` volta ao início. Ctrl + roda do mouse também dá zoom.
+- Os botões usam o anel de vidro, como todo controle.
+
+## Código
+
+<CodeTabs id="dg-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkDiagram { Image("fluxo") }   // minimapa e zoom já vêm` },
+  { label: "Compose", lang: "kotlin", code: `MkDiagram { Image(painterResource(R.drawable.fluxo), null) }` },
+  { label: "Web Components", lang: "html", code: `<mk-diagram label="Fluxo de build"><svg viewBox="0 0 560 300">…</svg></mk-diagram>` },
+  { label: "CSS", lang: "html", code: `<div class="mkdg" aria-label="Fluxo de build">
+  <div class="cv"><svg viewBox="0 0 560 300">…</svg></div>
+</div>
+<!-- o diagram.js cria o minimapa e liga arrastar, zoom e teclado -->` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `label` | texto | — | Descrição do desenho; obrigatória |
+| `zoom` | número | `1` | Zoom do começo |
+| `minimap` | booleano | `true` | Mostra o minimapa |
+
+## Acessibilidade
+
+- O diagrama tem uma descrição em texto (`aria-label`) com o que ele mostra.
+- Dá pra usar só no teclado: Tab chega nele, as setas movem e `+` e `-` dão zoom.
+- A porcentagem do zoom é anunciada quando muda.

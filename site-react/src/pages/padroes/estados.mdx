@@ -35,12 +35,12 @@ import CodeTabs from "../../components/CodeTabs.jsx";
 .pe-st{display:grid;justify-items:center;text-align:center;gap:12px}
 .pe-st h3{font-size:20px;margin:0}
 .pe-st p{margin:0;color:var(--mute);max-width:36ch}
-.pe-ic{width:64px;height:64px;border-radius:var(--rb);display:grid;place-items:center;font-size:32px;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
-.pe-ic.pe-err{color:var(--err);background:color-mix(in srgb,var(--err) 14%,transparent)}
+.pe-ic{width:64px;height:64px;border-radius:var(--rb);display:grid;place-items:center;font-size:32px;color:var(--accent);background:color-mix(in oklch,var(--accent) 14%,transparent)}
+.pe-ic.pe-err{color:var(--err);background:color-mix(in oklch,var(--err) 14%,transparent)}
 .pe-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .pe-load{width:100%;justify-items:stretch;text-align:left}
 .pe-sk{display:grid;gap:8px;padding:16px;border-radius:var(--r);background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line)}
-.pe-sk span{height:12px;border-radius: calc(4px * var(--g2));background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 8%,transparent) 30%,color-mix(in srgb,var(--ink) 16%,transparent) 50%,color-mix(in srgb,var(--ink) 8%,transparent) 70%);background-size:300% 100%;animation:pe-sh 1.4s linear infinite}
+.pe-sk span{height:12px;border-radius: calc(4px * var(--g2));background:linear-gradient(90deg in oklch,color-mix(in oklch,var(--ink) 8%,transparent) 30%,color-mix(in oklch,var(--ink) 16%,transparent) 50%,color-mix(in oklch,var(--ink) 8%,transparent) 70%);background-size:300% 100%;animation:pe-sh 1.4s linear infinite}
 .pe-sk span:first-child{width:40%;height:16px}
 .pe-mono{font:14px var(--mono);color:var(--mute)!important}
 @keyframes pe-sh{from{background-position:100% 0}to{background-position:0 0}}

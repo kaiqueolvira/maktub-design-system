@@ -23,7 +23,7 @@ import CodeTabs from "../../components/CodeTabs.jsx";
 .dur{display:grid;grid-template-columns:80px minmax(0,1fr) 140px;gap:12px;align-items:center;font-size:15px}
 .dur b{font-weight:500}
 .dur small{font:13px var(--mono);color:var(--mute)}
-.dur .track{height:28px;border-radius:var(--rs);background:color-mix(in srgb,var(--ink) 7%,transparent);position:relative;overflow:hidden}
+.dur .track{height:28px;border-radius:var(--rs);background:color-mix(in oklch,var(--ink) 7%,transparent);position:relative;overflow:hidden}
 .dur .dot{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius: calc(4px * var(--g2));background:var(--accent);box-shadow:inset 0 1px 0 #fff9}
 .durs.go .dot{left:calc(100% - 25px);transition:left var(--d) var(--e)}
 .morph{overflow:hidden;width:180px;height:44px;border-radius:var(--r);cursor:pointer;border:0;padding:0;text-align:left;color:var(--ink);transition:width var(--dur) var(--spring),height var(--dur) var(--spring)}

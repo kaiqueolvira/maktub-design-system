@@ -28,19 +28,21 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 .top { position: sticky; top: 0; z-index: 40; padding: 10px max(2vw, 10px) 0 }
 .topbar { display: flex; align-items: center; gap: 6px; max-width: 1280px; margin: 0 auto; padding: 6px 8px; border-radius: var(--rb) }
 .logo { display: flex; align-items: center; gap: 10px; padding: 4px 12px 4px 4px; font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none }
-.mark { width: 30px; height: 30px; border-radius: var(--rs); background: linear-gradient(160deg, #fff5 0 40%, transparent 41%), linear-gradient(135deg, var(--accent), var(--acc2)); box-shadow: inset 0 1px 0 #fff9, 0 2px 8px rgba(0,0,0,.25) }
+.mark { width: 30px; height: 30px; border-radius: var(--rs); background: linear-gradient(160deg in oklch, #fff5 0 40%, transparent 41%), linear-gradient(135deg in oklch, var(--accent), var(--acc2)); box-shadow: inset 0 1px 0 #fff9, 0 2px 8px rgba(0,0,0,.25) }
 .links { display: flex; gap: 2px; flex: 1 }
-.links a { color: var(--ink); text-decoration: none; padding: 8px 12px; border-radius: var(--rs); font-size: 15px; transition: background-color .2s }
-.links a:hover { background: color-mix(in srgb, var(--ink) 8%, transparent) }
-.links a[aria-current=page] { background: color-mix(in srgb, var(--accent) 18%, transparent) }
-.search { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 12px; border: 0; border-radius: var(--rs); cursor: pointer; color: var(--mute); background: color-mix(in srgb, var(--ink) 7%, transparent); font-size: 14px; min-width: 190px; transition: background-color .2s }
-.search:hover { background: color-mix(in srgb, var(--ink) 12%, transparent) }
+.links a { flex: none; white-space: nowrap; color: var(--ink); text-decoration: none; padding: 8px 12px; border-radius: var(--rs); font-size: 15px; transition: background-color .2s }
+.links a:hover { background: color-mix(in oklch, var(--ink) 8%, transparent) }
+.links a[aria-current=page] { background: color-mix(in oklch, var(--accent) 18%, transparent) }
+.search { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 12px; border: 0; border-radius: var(--rs); cursor: pointer; color: var(--mute); background: color-mix(in oklch, var(--ink) 7%, transparent); font-size: 14px; min-width: 190px; transition: background-color .2s }
+.search:hover { background: color-mix(in oklch, var(--ink) 12%, transparent) }
 .search, .dot, .seg button, .evbar button, .pn a, a.tile, a.plat, .tp select, .preview .bar select { outline: 2px solid transparent; outline-offset: 2px }
 /* anel de vidro no mouse em cima, igual ao Tab (maktub.css) */
 :is(.search, .dot, .seg button, .evbar button, .pn a, a.tile, a.plat, .tp select, .preview .bar select):is(:hover, :focus-visible) { outline-color: var(--ring-c); box-shadow: var(--sh, 0 0 #0000), var(--ring-glow) }
 .search kbd { margin-left: auto }
 .menu-btn { display: none }
-@media (max-width: 900px) {
+/* sete itens na barra: no meio do caminho a busca vira só o ícone, e abaixo disso os itens vão pro menu (nada encolhe nem encosta) */
+@media (max-width: 1180px) { .search span, .search kbd { display: none } .search { min-width: 0; padding: 0 10px } }
+@media (max-width: 1080px) {
   .links { display: none }
   .top.open .links { display: flex; flex-direction: column; position: absolute; left: 10px; right: 10px; top: 64px; padding: 8px; border-radius: var(--rb); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line), var(--shadow) }
   .menu-btn { display: inline-flex }
@@ -59,9 +61,9 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 .dots input[type=color]::-webkit-color-swatch-wrapper { padding: 0 }
 .dots input[type=color]::-webkit-color-swatch { border: 0; border-radius: var(--rs); box-shadow: inset 0 0 0 1px var(--line) }
 .tp small { display: block; margin-top: 8px; font-size: 13px; color: var(--mute) }
-.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r); background: color-mix(in srgb, var(--ink) 7%, transparent) }
+.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r); background: color-mix(in oklch, var(--ink) 7%, transparent) }
 .seg button { border: 0; height: 34px; border-radius: var(--rs); cursor: pointer; background: none; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background-color .2s }
-.seg button:hover { background: color-mix(in srgb, var(--ink) 10%, transparent) }
+.seg button:hover { background: color-mix(in oklch, var(--ink) 10%, transparent) }
 .seg button[aria-pressed=true] { background: var(--accent); color: var(--on-accent) }
 .seg > .mk-ind { background: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.25) }
 .seg.mk-has-ind button { transition: color .2s }
@@ -77,8 +79,8 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 .pagehead h1 { font-size: clamp(36px, 5.5vw, 56px); letter-spacing: -.02em; margin-top: 6px }
 .pagehead p { max-width: 62ch; margin-top: 12px; font-size: 18px; color: rgba(255,255,255,.9) }
 .evbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 18px; font-size: 14px }
-.evbar button { --ring: var(--c); border: 0; cursor: pointer; height: 34px; padding: 0 11px; border-radius: var(--rs); display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink); background: color-mix(in srgb, var(--c) 14%, var(--surf)); --sh: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, var(--surf)); box-shadow: var(--sh); transition: transform var(--dur) var(--spring), background-color .2s, box-shadow .25s, outline-color .2s }
-.evbar button:hover { background: color-mix(in srgb, var(--c) 24%, var(--surf)) }
+.evbar button { --ring: var(--c); border: 0; cursor: pointer; height: 34px; padding: 0 11px; border-radius: var(--rs); display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink); background: color-mix(in oklch, var(--c) 14%, var(--surf)); --sh: inset 0 0 0 1px color-mix(in oklch, var(--c) 55%, var(--surf)); box-shadow: var(--sh); transition: transform var(--dur) var(--spring), background-color .2s, box-shadow .25s, outline-color .2s }
+.evbar button:hover { background: color-mix(in oklch, var(--c) 24%, var(--surf)) }
 .evbar button:active, .seg button:active, .search:active { transform: scale(.96) }
 .evbar button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c) }
 
@@ -89,20 +91,20 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 .side h4:first-child { margin-top: 0 }
 .side a, .side span { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: var(--rs); color: var(--ink); text-decoration: none }
 .side a, .links a { transition: background-color .2s, color .2s }
-.side a:hover { background: color-mix(in srgb, var(--ink) 7%, transparent) }
-.side a[aria-current=page] { background: color-mix(in srgb, var(--accent) 18%, transparent); font-weight: 500 }
+.side a:hover { background: color-mix(in oklch, var(--ink) 7%, transparent) }
+.side a[aria-current=page] { background: color-mix(in oklch, var(--accent) 18%, transparent); font-weight: 500 }
 .side a.soon { color: var(--mute) }
-.side a small { font: 500 11px var(--mono); padding: 1px 6px; border-radius: calc(4px * var(--g2)); background: color-mix(in srgb, var(--ink) 8%, transparent) }
+.side a small { font: 500 11px var(--mono); padding: 1px 6px; border-radius: calc(4px * var(--g2)); background: color-mix(in oklch, var(--ink) 8%, transparent) }
 @media (max-width: 900px) { .docs { grid-template-columns: minmax(0, 1fr); gap: 24px } .side { position: static; max-height: none; display: none } }
 
 .prose { max-width: 760px }
 .prose > * + * { margin-top: 16px }
 .prose h2 { font-size: 30px; letter-spacing: -.01em; margin-top: 48px; padding-top: 8px }
 .prose h3 { font-size: 21px; font-weight: 500; margin-top: 32px }
-.prose p, .prose li { color: color-mix(in srgb, var(--ink) 92%, var(--mute)) }
+.prose p, .prose li { color: color-mix(in oklch, var(--ink) 92%, var(--mute)) }
 .prose ul, .prose ol { padding-left: 22px }
 .prose li + li { margin-top: 6px }
-.prose :not(pre) > code { font-size: .9em; padding: 2px 6px; border-radius: var(--rs); background: color-mix(in srgb, var(--ink) 9%, transparent) }
+.prose :not(pre) > code { font-size: .9em; padding: 2px 6px; border-radius: var(--rs); background: color-mix(in oklch, var(--ink) 9%, transparent) }
 .prose table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; display: table; overflow: hidden; border-radius: var(--rb); box-shadow: inset 0 0 0 1px var(--line); background: var(--surf) }
 .prose th, .prose td { padding: 10px 14px; text-align: left; border-top: 1px solid var(--line); vertical-align: top }
 .prose thead th { border-top: 0; font-size: 13px; font-weight: 500; color: var(--mute) }
@@ -153,7 +155,7 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 /* ---------- barra de status no rodapé ---------- */
 .status { margin-top: 40px; border-top: 1px solid var(--line); background: var(--bg2) }
 .status .wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-block: 12px; font: 13px/1 var(--mono); color: var(--mute) }
-.status .seg-s { padding: 6px 9px; border-radius: calc(4px * var(--g2)); background: color-mix(in srgb, var(--ink) 8%, transparent) }
+.status .seg-s { padding: 6px 9px; border-radius: calc(4px * var(--g2)); background: color-mix(in oklch, var(--ink) 8%, transparent) }
 .status .seg-s.a { background: var(--accent); color: var(--on-accent); font-weight: 500 }
 .status .sp { flex: 1 }
 .status a { color: var(--mute) }
@@ -172,12 +174,12 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 .prompt[open] .box { animation: mk-pop var(--dur) var(--spring) }
 .tp:not([hidden]) { animation: mk-pop var(--dur) var(--spring); transform-origin: top right }
 .top.open .links { animation: mk-pop var(--dur) var(--spring); transform-origin: top }
-.prompt li a.on, .prompt li a:hover { background: color-mix(in srgb, var(--accent) 18%, transparent) }
+.prompt li a.on, .prompt li a:hover { background: color-mix(in oklch, var(--accent) 18%, transparent) }
 .prompt input:focus-visible { box-shadow: none }
 .prompt .empty { padding: 14px 10px; color: var(--mute); font-size: 15px }
 .prose .list { padding: 6px }
 .prose .demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
-.prose blockquote { position: relative; margin: 0; padding: 12px 16px 12px 32px; border-radius: calc(4px * var(--g2)); background: color-mix(in srgb, var(--ink) 4%, var(--solid2)); outline: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: -1px; font-family: var(--mono); font-size: 15px }
+.prose blockquote { position: relative; margin: 0; padding: 12px 16px 12px 32px; border-radius: calc(4px * var(--g2)); background: color-mix(in oklch, var(--ink) 4%, var(--solid2)); outline: 1px dashed color-mix(in oklch, var(--accent) 55%, transparent); outline-offset: -1px; font-family: var(--mono); font-size: 15px }
 .prose blockquote::before { content: "›"; position: absolute; left: 16px; top: 12px; color: var(--accent); font-weight: 700 }
 .prose blockquote p { color: var(--ink) }
 @media (max-width: 640px) { .prose table { display: block; overflow-x: auto } }

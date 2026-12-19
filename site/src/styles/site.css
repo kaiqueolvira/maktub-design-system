@@ -30,17 +30,19 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 .logo { display: flex; align-items: center; gap: 10px; padding: 4px 12px 4px 4px; font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none }
 .mark { width: 30px; height: 30px; border-radius: var(--rs); background: linear-gradient(160deg in oklch, #fff5 0 40%, transparent 41%), linear-gradient(135deg in oklch, var(--accent), var(--acc2)); box-shadow: inset 0 1px 0 #fff9, 0 2px 8px rgba(0,0,0,.25) }
 .links { display: flex; gap: 2px; flex: 1 }
-.links a { color: var(--ink); text-decoration: none; padding: 8px 12px; border-radius: var(--rs); font-size: 15px; transition: background-color .2s }
+.links a { flex: none; white-space: nowrap; color: var(--ink); text-decoration: none; padding: 8px 12px; border-radius: var(--rs); font-size: 15px; transition: background-color .2s }
 .links a:hover { background: color-mix(in oklch, var(--ink) 8%, transparent) }
 .links a[aria-current=page] { background: color-mix(in oklch, var(--accent) 18%, transparent) }
-.search { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 12px; border: 0; border-radius: var(--rs); cursor: pointer; color: var(--mute); background: color-mix(in oklch, var(--ink) 7%, transparent); font-size: 14px; min-width: 190px; transition: background-color .2s }
+.search { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 12px; border: 0; border-radius: var(--rs); cursor: pointer; color: var(--mute); background: color-mix(in oklch, var(--ink) 7%, transparent); font-size: 14px; min-width: 190px; transition: background-color .2s }
 .search:hover { background: color-mix(in oklch, var(--ink) 12%, transparent) }
 .search, .dot, .seg button, .evbar button, .pn a, a.tile, a.plat, .tp select, .preview .bar select { outline: 2px solid transparent; outline-offset: 2px }
 /* anel de vidro no mouse em cima, igual ao Tab (maktub.css) */
 :is(.search, .dot, .seg button, .evbar button, .pn a, a.tile, a.plat, .tp select, .preview .bar select):is(:hover, :focus-visible) { outline-color: var(--ring-c); box-shadow: var(--sh, 0 0 #0000), var(--ring-glow) }
 .search kbd { margin-left: auto }
 .menu-btn { display: none }
-@media (max-width: 900px) {
+/* sete itens na barra: no meio do caminho a busca vira só o ícone, e abaixo disso os itens vão pro menu (nada encolhe nem encosta) */
+@media (max-width: 1180px) { .search span, .search kbd { display: none } .search { min-width: 0; padding: 0 10px } }
+@media (max-width: 1080px) {
   .links { display: none }
   .top.open .links { display: flex; flex-direction: column; position: absolute; left: 10px; right: 10px; top: 64px; padding: 8px; border-radius: var(--rb); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line), var(--shadow) }
   .menu-btn { display: inline-flex }

@@ -30,7 +30,7 @@
   .tx-pals fieldset { border: 0; padding: 0; margin: 6px 0 }
   .tx-pals legend { font-size: 12px; color: var(--mute); padding: 6px 0 2px }
   .tx-pals .cr { font-size: 14px; min-height: 32px }
-  .sw { width: 18px; height: 18px; border-radius: calc(5px * var(--g2)); flex: none; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); box-shadow: inset 0 0 0 1px var(--line) }
+  .sw { width: 18px; height: 18px; border-radius: calc(5px * var(--g2)); flex: none; background: linear-gradient(135deg in oklch, var(--a) 50%, var(--b) 50%); box-shadow: inset 0 0 0 1px var(--line) }
   .tx-code { border-radius: var(--rb); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden }
   .tx-code pre { margin: 0; padding: 16px; max-height: 520px; overflow: auto; font: 13px/1.55 var(--mono); color: var(--ink); white-space: pre }
   .tx-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px }
@@ -52,7 +52,7 @@
   #pmCopia select { width: 100% }
   .pm-roles { display: grid; gap: 2px; border-radius: var(--r); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line); padding: 6px }
   .pm-role { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 52px; gap: 10px; align-items: center; padding: 4px 6px; border-radius: var(--rs); cursor: pointer }
-  .pm-role:hover { background: color-mix(in srgb, var(--ink) 6%, transparent) }
+  .pm-role:hover { background: color-mix(in oklch, var(--ink) 6%, transparent) }
   .pm-role b { display: block; font-size: 14px; font-weight: 500 }
   .pm-role small { display: block; font-size: 12px; color: var(--mute) }
   .pm-role code { font-size: 12px; color: var(--mute); background: none; padding: 0 }
@@ -69,8 +69,8 @@
   @container (min-width: 900px) { .pm { grid-template-columns: minmax(0, 340px) minmax(0, 1fr) } }
   @container (max-width: 899px) { .pm-view { position: static; order: -1 } }
 /* ThemeMock */
-.mock { --bg2: color-mix(in srgb, var(--bg) 94%, var(--ink)); --accent-ink: color-mix(in srgb, var(--accent) 82%, var(--ink)); --solid: var(--surf); --solid2: var(--surf2); container-type: inline-size; position: relative; border-radius: var(--rb); padding: clamp(14px, 3vw, 28px); padding-bottom: 72px; overflow: hidden; color: var(--ink); background: var(--bg) }
-  .mock.still { background: radial-gradient(60% 50% at 15% 20%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%), radial-gradient(50% 50% at 85% 30%, color-mix(in srgb, var(--acc2) 45%, transparent), transparent 70%), radial-gradient(60% 60% at 60% 95%, color-mix(in srgb, var(--acc3) 45%, transparent), transparent 70%), var(--bg) }
+.mock { --bg2: color-mix(in oklch, var(--bg) 94%, var(--ink)); --accent-ink: color-mix(in oklch, var(--accent) 82%, var(--ink)); --solid: var(--surf); --solid2: var(--surf2); container-type: inline-size; position: relative; border-radius: var(--rb); padding: clamp(14px, 3vw, 28px); padding-bottom: 72px; overflow: hidden; color: var(--ink); background: var(--bg) }
+  .mock.still { background: radial-gradient(60% 50% at 15% 20% in oklch, color-mix(in oklch, var(--accent) 55%, transparent), transparent 70%), radial-gradient(50% 50% at 85% 30% in oklch, color-mix(in oklch, var(--acc2) 45%, transparent), transparent 70%), radial-gradient(60% 60% at 60% 95% in oklch, color-mix(in oklch, var(--acc3) 45%, transparent), transparent 70%), var(--bg) }
   .mwin { border-radius: var(--rb); overflow: hidden; position: relative; z-index: 1 }
   .mbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; font-size: 14px; border-bottom: 1px solid var(--line) }
   .mbar .mk-mono { margin-left: auto; font: 12px var(--mono); color: var(--mute) }

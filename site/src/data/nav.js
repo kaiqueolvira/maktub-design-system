@@ -83,6 +83,11 @@ export const NAV = [
       { t: "Criador de paleta", href: "/ferramentas/paleta/", pronto: true, d: "Três cores viram uma paleta inteira" },
     ],
   },
+  {
+    t: "Agradecimentos", ic: "heart", items: [
+      { t: "Agradecimentos", href: "/agradecimentos/", pronto: true, d: "Os projetos abertos e as ideias que o Maktub usa" },
+    ],
+  },
 ];
 export const PAGES = NAV.flatMap((s) => s.items.map((i) => ({ ...i, sec: s.t })));
 export const READY = PAGES.filter((p) => p.pronto);
