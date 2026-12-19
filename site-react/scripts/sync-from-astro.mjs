@@ -13,6 +13,8 @@ const copy = (from, to) => { if (same(from, to)) return; mkdirSync(dirname(to), 
 // iguais nos dois sites
 for (const f of ["src/styles/maktub.css", "src/styles/site.css", "scripts/tokens.mjs", "src/scripts/theme.js", "src/scripts/sound.js", "src/scripts/motion.js", "src/scripts/diagram.js", "src/scripts/g2.js", "src/scripts/toc.js"]) copy(join(A, f), f);
 for (const d of ["src/data", "src/lib", "tokens"]) for (const f of walk(join(A, d))) copy(f, f.slice(A.length + 1));
+// arquivos pra baixar da página Recursos (o site em Astro gera com npm run recursos; ficam fora do git)
+if (existsSync(join(A, "public/recursos"))) for (const f of walk(join(A, "public/recursos"))) copy(f, f.slice(A.length + 1));
 
 // páginas: tira o layout do Astro e troca os componentes .astro pelos .jsx/.tsx daqui
 const TSX = new Set(["ThemeChooser", "TokenExport", "PaletteMaker"]);

@@ -2,7 +2,7 @@
   "$description": "Tokens do Maktub, no formato do W3C Design Tokens Community Group (versão estável 2025.10). Fonte única: o site, os pacotes e o FigCraft saem daqui.",
   "$extensions": {
     "mk.meta": {
-      "version": "0.1.0",
+      "version": "0.2.0",
       "defaults": "Tema automático: Catppuccin Mocha no escuro e Latte no claro. Cor principal: a cor de destaque do sistema; sem ela, Sky. Fundo: lava lamp.",
       "iconStroke": "t = s * (0.06 + 0.06 * N) + 0.4  (s = fonte em px, N = 1 se negrito); selecionado = preenchido"
     }

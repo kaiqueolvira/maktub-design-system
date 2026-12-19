@@ -1,0 +1,32 @@
+---
+title: Recursos
+section: Sobre
+lead: Tudo o que dá pra baixar pra desenhar e montar com o Maktub. Os arquivos saem do mesmo projeto que gera o site, então estão sempre na versão de agora.
+---
+import T from "../../../public/recursos/tamanhos.json";
+
+<div class="grid wide">
+  <div class="tile"><span class="ic"><i data-ic="pen-nib"></i></span><h3>Kit de design</h3><p>O arquivo do FigCraft: 30 componentes com variantes, 55 variáveis (uma paleta por modo), estilos de texto, ícones e as telas de exemplo nos 19 temas.</p><p><a class="btn pri" href="/recursos/maktub-kit.figcraft" download><i data-ic="download-simple"></i>Baixar o kit ({T.kit})</a></p></div>
+  <div class="tile"><span class="ic"><i data-ic="drop"></i></span><h3>Marca</h3><p>A gota de gel e o nome "maktub": só o símbolo, só o nome, lado a lado e empilhado, em cada cor, mais o favicon e os PNGs prontos.</p><p><a class="btn pri" href="/recursos/maktub-marca.zip" download><i data-ic="download-simple"></i>Baixar a marca ({T.marca})</a></p></div>
+  <div class="tile"><span class="ic"><i data-ic="app-window"></i></span><h3>Ícone de app</h3><p>O modelo do ícone em 1024 px: escuro, claro, tingido (iOS 18) e o maskable do Android, em SVG, com os PNGs de 180, 192, 512 e 1024.</p><p><a class="btn pri" href="/recursos/maktub-icone-app.zip" download><i data-ic="download-simple"></i>Baixar o ícone ({T.icone})</a></p></div>
+  <div class="tile"><span class="ic"><i data-ic="brackets-curly"></i></span><h3>Tokens</h3><p>Cores, medidas, cantos e movimento num arquivo só, no formato do W3C Design Tokens. Pra CSS, Tailwind, Swift, Kotlin ou Rust, use a exportação.</p><p><a class="btn" href="/tokens/maktub.tokens.json" download><i data-ic="download-simple"></i>tokens.json</a> <a class="btn gh" href="/ferramentas/tokens/">Exportar tokens</a></p></div>
+</div>
+
+## Como usar a marca
+
+- **A versão principal é a horizontal:** a gota com "maktub" ao lado. Use a empilhada só quando o espaço for alto e estreito.
+- **"Escuro" e "claro" falam do fundo:** o arquivo `-escuro` é pra usar sobre fundo escuro, e o `-claro` sobre fundo claro.
+- **Uma cor só** quando precisar: a gota e o nome na cor Sky, em preto ou em branco.
+- **A gota nunca leva sombra, brilho ou contorno.** O degradê de lava fica só no ícone de app.
+- **Em 16 a 32 px, use o símbolo pequeno** (`maktub-simbolo-pequeno.svg`), que ocupa mais o quadro.
+- Não estique, não gire, não troque a fonte do nome e não ponha a gota em cima de uma foto cheia de detalhe.
+
+| Uso | Mocha (escuro) | Latte (claro) |
+|---|---|---|
+| Gota (Sky) | `#89DCEB` | `#006EAB` |
+| Nome | `#CDD6F4` | `#4C4F69` |
+| Fundo | `#11111B` | `#EFF1F5` |
+
+## Como usar o kit
+
+Abra o `maktub-kit.figcraft` no FigCraft. Pra ver outro tema, troque o modo da coleção **Paleta** no quadro: todas as cores do kit mudam juntas. Os componentes já vêm com o canto G2, o anel de foco e as variantes de mouse em cima.
