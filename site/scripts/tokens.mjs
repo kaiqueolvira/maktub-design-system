@@ -1,7 +1,7 @@
 // Gera os formatos do Maktub a partir de tokens/maktub.tokens.json (fonte única).
 // Saídas: src/styles/tokens.css, src/generated/theme.json e public/tokens/* (pra baixar).
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
-import { FORMATS, generate, palettesFrom } from "../src/lib/exporters.js";
+import { FORMATS, generate, palettesFrom, g2Css } from "../src/lib/exporters.js";
 
 const T = JSON.parse(readFileSync("tokens/maktub.tokens.json", "utf8"));
 const v = (t) => t.$value;
@@ -29,6 +29,8 @@ ${px(T.space).map(([k, t]) => `  --space-${k}: ${v(t)};`).join("\n")}
   --r: ${v(T.radius.m)};
   --rb: ${v(T.radius.l)};
   --rfull: ${v(T.radius.full)};
+  --g2: 1;
+  --corner: round;
   --dur-fast: ${v(T.duration.fast)};
   --dur-medium: ${v(T.duration.medium)};
   --dur: ${v(T.duration.default)};
@@ -38,7 +40,7 @@ ${px(T.space).map(([k, t]) => `  --space-${k}: ${v(t)};`).join("\n")}
   --quick: ${ease(T.easing.quick)};
   --touch: ${v(T.touch.min)};
 }
-/* tema padrão: Mocha no escuro, Latte no claro, com a cor principal Sky */
+${g2Css(T)}/* tema padrão: Mocha no escuro, Latte no claro, com a cor principal Sky */
 :root {
   color-scheme: dark;
 ${palVars(mocha, v(sky.dark))}

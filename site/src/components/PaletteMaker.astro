@@ -183,7 +183,7 @@ const ROLES = [
   function listMine() {
     const m = Object.entries(minePals());
     $("#pmMineBox").hidden = !m.length;
-    $("#pmMine").innerHTML = m.map(([id, p]: any) => `<li><div class="li"><span class="sw" style="width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,${p.bg} 50%,${p.accent} 50%);box-shadow:inset 0 0 0 1px var(--line)"></span><span class="tx">${p.n.replace(/[<>&]/g, "")}${state.p === id ? "<small>Em uso</small>" : ""}</span><span class="end"><button class="btn gh p" data-edit="${id}">Editar</button><button class="btn gh p" data-del="${id}" aria-label="Apagar ${p.n.replace(/[<>&"]/g, "")}">Apagar</button></span></div></li>`).join("");
+    $("#pmMine").innerHTML = m.map(([id, p]: any) => `<li><div class="li"><span class="sw" style="width:18px;height:18px;border-radius: calc(5px * var(--g2));background:linear-gradient(135deg,${p.bg} 50%,${p.accent} 50%);box-shadow:inset 0 0 0 1px var(--line)"></span><span class="tx">${p.n.replace(/[<>&]/g, "")}${state.p === id ? "<small>Em uso</small>" : ""}</span><span class="end"><button class="btn gh p" data-edit="${id}">Editar</button><button class="btn gh p" data-del="${id}" aria-label="Apagar ${p.n.replace(/[<>&"]/g, "")}">Apagar</button></span></div></li>`).join("");
   }
   $("#pmMine").addEventListener("click", (e) => {
     const t = e.target as HTMLElement, ed = t.closest("[data-edit]") as HTMLElement, del = t.closest("[data-del]") as HTMLElement;

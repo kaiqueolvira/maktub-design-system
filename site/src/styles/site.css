@@ -131,7 +131,7 @@ code, kbd, pre { font-family: var(--mono) }
 /* ---------- barra de status no rodapé ---------- */
 .status { margin-top: 40px; border-top: 1px solid var(--line); background: var(--bg2) }
 .status .wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-block: 12px; font: 13px/1 var(--mono); color: var(--mute) }
-.status .seg-s { padding: 6px 9px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 8%, transparent) }
+.status .seg-s { padding: 6px 9px; border-radius: calc(4px * var(--g2)); background: color-mix(in srgb, var(--ink) 8%, transparent) }
 .status .seg-s.a { background: var(--accent); color: var(--on-accent); font-weight: 500 }
 .status .sp { flex: 1 }
 .status a { color: var(--mute) }

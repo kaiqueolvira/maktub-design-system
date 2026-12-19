@@ -11,6 +11,11 @@
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0 }
+/* canto contínuo (G2) em tudo: onde o navegador tem corner-shape, todo canto vira superelipse (tokens.css aumenta os
+   raios na mesma conta). Círculos e pílulas continuam redondos. Sem corner-shape, fica o canto de círculo de sempre */
+:where(*, *::before, *::after) { corner-shape: var(--corner) }
+:where(.mdots i, .bub i, .bub i::after, .sw2, .sw2::after, .ck.rd, .ck.rd::after, .chip, .pbar, .pbar b, .tag, .tag .x, .av, .av img, .av .on, .term .hd i.d, .dot, .evbar button::before, .side a small, .rng, .round) { corner-shape: round }
+:where(.tag.sq, .av.sq, .av.sq img) { corner-shape: var(--corner) }
 [hidden] { display: none !important }
 button { font: inherit; color: inherit }
 /* anel de vidro: o mesmo anel no foco do teclado e no mouse em cima de todo controle.
@@ -96,7 +101,7 @@ kbd { font: 12px/1 var(--mono); padding: 4px 6px; border-radius: var(--rs); back
 
 /* ---------- checkbox e rádio ---------- */
 .cr { display: flex; align-items: center; gap: 12px; font-size: 15px; cursor: pointer; min-height: 32px }
-.ck { appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border-radius: 4px; cursor: pointer; display: grid; place-items: center; background: var(--solid2); --sh: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 34%, transparent); box-shadow: var(--sh); outline: 2px solid transparent; outline-offset: 2px; transition: background .2s, transform var(--dur) var(--spring), box-shadow .25s, outline-color .2s }
+.ck { appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border-radius: calc(4px * var(--g2)); cursor: pointer; display: grid; place-items: center; background: var(--solid2); --sh: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 34%, transparent); box-shadow: var(--sh); outline: 2px solid transparent; outline-offset: 2px; transition: background .2s, transform var(--dur) var(--spring), box-shadow .25s, outline-color .2s }
 .ck:checked, .ck:indeterminate { background: var(--accent); --sh: inset 0 1px 0 #fff8 }
 .ck:checked::after { content: ""; width: 6px; height: 11px; border: solid var(--on-accent); border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg) }
 .ck:indeterminate::after { content: ""; width: 10px; height: 2.5px; border-radius: 2px; background: var(--on-accent) }
@@ -182,8 +187,8 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .sel::after { content: ""; position: absolute; right: 14px; width: 8px; height: 8px; border: solid var(--mute); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); pointer-events: none }
 /* slider */
 .rng { appearance: none; width: 100%; height: 28px; background: none; cursor: pointer; --v: 50% }
-.rng::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--accent) var(--v), color-mix(in srgb, var(--ink) 14%, transparent) var(--v)) }
-.rng::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--accent) var(--v), color-mix(in srgb, var(--ink) 14%, transparent) var(--v)) }
+.rng::-webkit-slider-runnable-track { height: 6px; border-radius: calc(3px * var(--g2)); background: linear-gradient(90deg, var(--accent) var(--v), color-mix(in srgb, var(--ink) 14%, transparent) var(--v)) }
+.rng::-moz-range-track { height: 6px; border-radius: calc(3px * var(--g2)); background: linear-gradient(90deg, var(--accent) var(--v), color-mix(in srgb, var(--ink) 14%, transparent) var(--v)) }
 .rng::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.06); transition: transform var(--dur) var(--spring), box-shadow .25s }
 .rng::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35) }
 .rng:active::-webkit-slider-thumb { transform: scale(1.15) }
@@ -206,7 +211,7 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .trail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 14px }
 .trail li { display: inline-flex; align-items: center; gap: 4px; color: var(--mute) }
 .trail li + li::before { content: "/"; font-family: var(--mono); color: color-mix(in srgb, var(--mute) 60%, transparent); margin-right: 4px }
-.trail a { color: var(--mute); text-decoration: none; padding: 2px 4px; border-radius: 4px } .trail a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent) }
+.trail a { color: var(--mute); text-decoration: none; padding: 2px 4px; border-radius: calc(4px * var(--g2)) } .trail a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent) }
 .trail [aria-current] { color: var(--ink); font-weight: 500 }
 /* tabela */
 .tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; border-radius: var(--r); background: var(--solid2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden }
@@ -272,7 +277,7 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .blocks-txt { font: 13px var(--mono); color: var(--mute) }
 /* barra de status (apps) */
 .sbar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 4px; font: 12px/1 var(--mono); color: var(--mute); background: var(--bg2); border-top: 1px solid var(--line) }
-.sbar span { padding: 4px 7px; border-radius: 3px } .sbar .m { background: var(--accent); color: var(--on-accent); font-weight: 500 } .sbar .b { background: color-mix(in srgb, var(--ink) 8%, transparent) } .sbar .sp { flex: 1; padding: 0 }
+.sbar span { padding: 4px 7px; border-radius: calc(3px * var(--g2)) } .sbar .m { background: var(--accent); color: var(--on-accent); font-weight: 500 } .sbar .b { background: color-mix(in srgb, var(--ink) 8%, transparent) } .sbar .sp { flex: 1; padding: 0 }
 .sbar .ok { color: var(--ok) } .sbar .err { color: var(--err) }
 /* bloco de terminal */
 .term { border-radius: var(--rb); overflow: hidden; font: 14px/1.6 var(--mono) }

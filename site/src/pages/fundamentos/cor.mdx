@@ -46,8 +46,8 @@ No Latte cada tom usa uma versão mais escura, pra passar de 4,5:1 como texto e 
     {THEME.accents.map((a) => (
       <tr>
         <td>{a.n}</td>
-        <td><span style={`display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:8px;background:${a.dark}`}></span><code>{a.dark}</code></td>
-        <td><span style={`display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:8px;background:${a.light}`}></span><code>{a.light}</code></td>
+        <td><span style={`display:inline-block;width:14px;height:14px;border-radius: calc(4px * var(--g2));vertical-align:-2px;margin-right:8px;background:${a.dark}`}></span><code>{a.dark}</code></td>
+        <td><span style={`display:inline-block;width:14px;height:14px;border-radius: calc(4px * var(--g2));vertical-align:-2px;margin-right:8px;background:${a.light}`}></span><code>{a.light}</code></td>
       </tr>
     ))}
   </tbody>

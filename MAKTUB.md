@@ -75,13 +75,19 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
 - **Corpo:** 16/24. Títulos com entrelinha 1,2. Títulos grandes com −1% de espaço entre letras.
 - **Texto pequeno sobre vidro:** ganha um peso a mais.
 
-### Cantos: Suaves (decidido)
+### Cantos: Suaves e contínuos, G2 (decidido)
 - 6 px nos detalhes.
 - 8 px de padrão: botões, cards e campos.
 - 12 px em janelas e painéis.
 - Pílula só em etiquetas.
 - Canto dentro de canto: raio de dentro = raio de fora − margem.
-- O squircle continua **em aberto**.
+- **Canto contínuo (G2) em tudo**, como o hardware da Apple: a curvatura cresce aos poucos a partir da reta, sem o degrau do quarto de círculo (G1). O raio é o do arco no meio do canto, e a suavização é 0,6 (a do iOS), então a curva começa 1,6 × raio antes da quina. Token `mk.radius.smoothing`.
+  - **Apple:** `RoundedRectangle(cornerRadius:style: .continuous)` (`Mk.shape(...)`).
+  - **Android:** `MkCornerShape(...)`, que vem no arquivo de tokens do Kotlin.
+  - **Windows (Slint):** `corner_path(w, h, r)`, que vem no arquivo de tokens do Rust e vira o `commands` de um `Path`.
+  - **Web:** `corner-shape: var(--corner)` junto do raio. Onde o navegador tem `corner-shape`, o raio cresce 1,6 × e o canto vira `superellipse(1.78)`, que passa pelo mesmo ponto do círculo na diagonal; onde não tem, fica o canto de círculo com o raio normal.
+  - **FigCraft:** "corner smoothing" de 60%.
+  - Círculos e pílulas continuam redondos.
 
 ### Botão principal: Gel leve (decidido)
 - Corte de bala (os anos 2000 revisitados), com metade do brilho.
@@ -257,7 +263,6 @@ Está tudo guardado como uma nota grande no código das páginas (`<script type=
 
 ## 8. O que ainda falta
 
-- **Squircle** onde a plataforma tem.
 - **Clique de teclado** no Prompt (ideia).
 - **Ainda não exportado:** os tokens pra JSON, o FigCraft e o código das plataformas.
 

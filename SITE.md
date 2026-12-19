@@ -97,7 +97,7 @@ Uma página por assunto, sempre com exemplo ao vivo, os valores e o "faça / nã
 - **Tipografia:** Ubuntu Sans e Mono, escala, pesos e entrelinha, com um testador de texto.
 - **Ícones:** Phosphor, a equação do traço, selecionado preenchido e a tabela de pesos por tamanho.
 - **Espaço e grade:** 4 px, escala de espaçamentos e quebras de tela.
-- **Cantos:** 6, 8 e 12 px e a regra de canto dentro de canto.
+- **Cantos:** 6, 8 e 12 px, o canto contínuo (G2) com a comparação G1 × G2, e a regra de canto dentro de canto.
 - **Vidro e materiais:** vidro Terminal em 3 espessuras e sólido, com controles pra ver blur, tom e borda.
 - **Movimento:** mola suave, durações e movimento reduzido, com demonstrações que dá pra repetir.
 - **Fundo vivo:**
