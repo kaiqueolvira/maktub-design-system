@@ -14,6 +14,14 @@
 /* canto contínuo (G2) em tudo: onde o navegador tem corner-shape, todo canto vira superelipse (tokens.css aumenta os
    raios na mesma conta). Círculos e pílulas também: tudo que tem raio é G2. Sem corner-shape, fica o canto de círculo de sempre */
 :where(*, *::before, *::after) { corner-shape: var(--corner) }
+/* G2 também nas peças internas do navegador (a regra geral não alcança) */
+::-webkit-slider-runnable-track { corner-shape: var(--corner) }
+::-webkit-slider-thumb { corner-shape: var(--corner) }
+::-moz-range-track { corner-shape: var(--corner) }
+::-moz-range-thumb { corner-shape: var(--corner) }
+::-moz-range-progress { corner-shape: var(--corner) }
+::-webkit-scrollbar-thumb { corner-shape: var(--corner) }
+::-webkit-scrollbar-track { corner-shape: var(--corner) }
 [hidden] { display: none !important }
 button { font: inherit; color: inherit }
 /* anel de vidro: o mesmo anel no foco do teclado e no mouse em cima de todo controle.
