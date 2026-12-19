@@ -95,7 +95,7 @@ A regra da amostra: **vidro só no que flutua, sólido no conteúdo.**
 ## 12. Nota, alerta e etiqueta: 7 pontos
 
 - **Caixa Terminal**: nota e alerta têm borda **tracejada** de 1 px (na nota, a principal a 55%; no alerta, a cor do estado a 60%), fundo quase sem cor (texto a 4% sobre a superfície 2) e canto G2 de 4. A nota é em Mono e começa com "›" na principal; o alerta mantém o ícone do estado e tem o título em Mono. **Sem faixa no topo, sem barra na esquerda e sem fundo tingido**: 4.
-- **Etiqueta Mono** (e chips): maiúsculas em Mono 11 px, peso 600, espaçamento de 0,06 em, 22 px de altura, canto G2 de 4, fundo na cor do estado a 12–14%, texto e ícone na cor do estado misturada 72% com a cor do texto. **Nunca pílula redonda**. Pílula só em switch e barra de progresso: 3.
+- **Etiqueta Mono** (e chips): maiúsculas em Mono 11 px, peso 600, espaçamento de 0,06 em, 22 px de altura, canto G2 de 4, fundo na cor do estado a 12% (variáveis etiqueta/fundo *), texto e ícone na cor do estado misturada 72% com a cor do texto. **Nunca pílula redonda**. Pílula só em switch e barra de progresso: 3.
 
 ## 13. Movimento: 2 pontos
 
@@ -134,7 +134,7 @@ Cada componente do kit tem que ser o componente da página dele no site (`http:/
 | Área de texto | igual ao campo; contador em Legenda 13 |
 | Busca | 44 de altura, ícones 18, X na principal; atalho em kbd: texto a 9%, canto 6, padding 4/6, Mono 12 suave |
 | Seleção | rótulo 14 suave, vão 6, caixa de 44, valor 16, seta 18 |
-| Checkbox | caixa 22, canto 4, borda texto a 34%; marcado com brilho branco por dentro a 53% e traço de 2,5. Forma Caixa e Rádio; estados Desativado e Erro |
+| Checkbox | caixa 22, canto 4, borda texto a 34%; marcado com brilho branco por dentro a 53% e traço de 2,5. Forma Caixa e Rádio; estados Desativado (marcado e desmarcado, 45%) e Erro. Opção com checkbox: caixa + rótulo 15 na cor do texto, vão 12, linha de 48; grupos com vão 4 ("Plataformas" e "Tema", como no exemplo do site) |
 | Switch | trilho 48×28; desligado texto a 16% com sombra de dentro; bolinha 22 com sombra 0 2 6; Desativado ligado e desligado |
 | Slider | "› Nome" e valor em Mono título médio 14 Medium, vão 4; blocos como no item 14 |
 | Abas | 40 de altura, padding 0/12, vão 6, canto de cima 6; ícone 15: ativa cheio na cor do texto, inativa negrito em texto suave; traço recuado 8, canto 2 |
@@ -144,7 +144,7 @@ Cada componente do kit tem que ser o componente da página dele no site (`http:/
 | Barra de status | fundo 2 com linha em cima, padding 0/4, vão 6; segmentos padding 4/7, canto 3; ordem NORMAL (Mono 12 Medium), pílula do ramo, espaço, "● sincronizado" (verde), UTF-8, pílula 72% |
 | Tooltip | fundo na cor do texto, texto na cor do fundo, padding 5/8, sem vidro |
 | Trilha | separadores suaves a 60%; atual em Rótulo selecionado 14 Bold |
-| Card | superfície 2, linha, canto 8, padding 16, vão 10; ícone 22 + título 18 Medium; chips Mono (texto a 8%); barra de 6 px na principal; linha "72% pronto" / "há 2 h" |
+| Card | superfície 2, linha, canto 8, padding 16, vão 10; ícone 22 + título 18 Medium; chips Mono (texto a 8%); barra de 6 px com degradê em OKLCH de cima pra baixo da principal até principal/escura (75% com preto), passando por principal/escura meio, e brilho branco por dentro (0 1 0 a 53%); trilho texto a 10%; linha "72% pronto" / "há 2 h" |
 | Item de lista | padding 8/10, canto 6, selecionado principal a 18% |
 | Etiqueta | padding 0/7, vão 5; neutra texto a 12%; ícone negrito 13 na cor do texto da etiqueta, sem bolinha; variante Removível (x negrito num círculo de 16) |
 | Tabela | cabeçalho texto a 3%, Legenda forte 13 Medium sem maiúsculas, padding 10/14; células 15, números Mono 15; linha escolhida principal a 12% + negrito; situação com etiquetas |
@@ -153,12 +153,12 @@ Cada componente do kit tem que ser o componente da página dele no site (`http:/
 | Diálogo | padding 20, rodapé com 12 em cima, título 20 SemiBold |
 | Avatar | M 32 (iniciais 15 Medium), P 28 (12), G 56 (20); sempre redondo; Online com ponto verde de 12 e borda de 2 na superfície; iniciais na variável avatar/texto. Pilha: avatares P com borda de 2 na superfície, sobrepostos 10 px, e o último ("+4") em superfície 2 diz quantos sobram |
 | Carregamento | braile 18; esqueleto é um card em superfície 2 com blocos texto a 8% (40×40 canto 6, 137×18, 205×12, 91×12) |
-| Progresso | blocos cheios com brilho branco por dentro, vazios texto a 12% |
-| Bloco de código | canto 8; cabeçalho sem fundo, padding 6/6/6/12, ícone de arquivo 12, "main.rs", Copiar fantasma P; corpo padding 12/14, Código 14 com altura de linha 22,4 |
+| Progresso | Com valor: 420 de largura, vão 6; em cima "Enviando arquivos" 14 e o valor "██████░░░░ 62%" em Mono 13 suave; 20 blocos de 14 de altura, vão 2, canto 2, 12 cheios na principal com brilho branco por dentro a 35%, vazios texto a 12%. Simples: "Espaço usado" 14 e 10 blocos de 10 de altura (3 cheios) |
+| Bloco de código | canto 8; cabeçalho sem fundo, padding 6/6/6/12, vão 8, ícone de arquivo 12, "tema.ts", Copiar fantasma P; corpo padding 12/14, Código 14 com altura de linha 22,4; cada linha tem o número (16 de largura, à direita, texto suave a 70%) e vão 14; palavra-chave na principal, texto entre aspas em sucesso, comentário em texto suave itálico; as 4 linhas do site (import, vazia, comentário, theme.set) |
 | Terminal | vidro regular; cabeçalho padding 8/12 sem fundo; corpo padding 12/14; prompt "mk>" na principal em Medium |
 | Prompt | padding 8; entrada "mk>" Mono 16 Medium na principal + texto Mono 16, linha embaixo; grupos AÇÕES e PÁGINAS (padding 8/10/4/10); item ativo principal a 20% + negrito + ícone cheio + kbd "Enter" |
 
-Ainda diferente do site (tira ponto até entrar): degradê na barra do card, números de linha e cor por token no bloco de código, rótulo ao lado do checkbox, progresso de 20 blocos com texto e fundo da etiqueta a 13% (está 12%).
+Ainda diferente do site (tira ponto até entrar): nada medido em aberto. Diferenças aceitas: a bolinha do switch é círculo no site e squircle no kit (G2 sem exceção), e o "Girando" do carregamento é extra do kit.
 
 ---
 
@@ -183,3 +183,4 @@ Ainda diferente do site (tira ponto até entrar): degradê na barra do card, nú
 | 2026-12-19 | v2 | Componentes | — | cada componente medido na página dele no site (não no MAKTUB.md) e igualado: botão com tamanhos P/G e estados vidro, pressionado, desativado e carregando; botão de ícone com perigo, vidro e tamanhos; segmentado com trilho e indicador; campo, área de texto, busca e seleção com caixa de 44 e rótulo suave; checkbox com rádio; switch com desativado; abas e barras com os ícones e pesos do site; barra de status na ordem do site; card com chips, barra e meta; tabela com etiquetas; toast e alerta com ícone solto e fechar; avatar em tamanhos, quadrado e online; esqueleto em card; bloco de código, terminal e Prompt com "mk>"; barra lateral com grupo "App". Página reorganizada sem sobreposição; telas conferidas. Conferido no Mocha e no Latte |
 | 2026-12-19 | v3 | Componentes e telas | — | canto de dentro calculado com variáveis canto/dentro/* (segmentado, barra de abas, barra lateral, painel de conteúdo, menu da seleção, minimapa e janela do celular, que ficou com 39 acompanhando a tela); avatar quadrado tirado (o conjunto ficou Tamanho × Online) e pilha de avatares nova. Conferido no Mocha e no Latte |
 | 2026-12-19 | v3 | Componentes e telas | — | pílulas e círculos viraram G2 de verdade: as 47 peças com raio 999 (trilho, bolinha e anel do switch, rádio, avatares, ponto de online, puxadores, barras do card, pilha) passaram pra meia altura ÷ 1,6 com smoothing de 60%, e 28 cantos que estavam sem smoothing (abas, colado, esqueleto, chips, comandos do Prompt e outros) voltaram pra 60%. Comparado com a superelipse do site. Conferido no Mocha e no Latte |
+| 2026-12-19 | v3 | Componentes | — | o que faltava do site entrou: barra do card com degradê em OKLCH (variáveis principal/escura e principal/escura meio, 19 modos) e brilho por dentro; bloco de código com números de linha e cor por token ("tema.ts" do site); Opção com checkbox (rótulo 15, vão 12) e o exemplo do site em dois grupos, com Desativado desmarcado; progresso de 20 blocos com nome e valor em texto, e Progresso simples de 10 blocos; fundo das etiquetas de 13% pra 12% como no site. Conferido no Mocha e no Latte |
