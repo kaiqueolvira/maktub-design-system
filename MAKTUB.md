@@ -122,6 +122,7 @@ Escolhidos entre 5 opções cada no escolhedor (na segunda rodada).
   - **Movimento reduzido:** tudo isso vira só fade.
 ### Toques especiais (decidido)
 - Barra de status, estilo vim/terminal.
+- Cursor do terminal e do prompt: barra fina de 2 px (como `|`) na cor principal, piscando. Nunca cursor em bloco.
 - Granulado no fundo.
 - Sombra colorida.
 
