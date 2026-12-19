@@ -118,6 +118,11 @@ def place_glyph(raw, root, box_x, box_y, box_size, offset=-0.02):
     vb = svglib.view_box(root)
     geo = svglib.document_geometry(root)
     bb = geo["bbox"] or (vb[0], vb[1], vb[0] + vb[2], vb[1] + vb[3])
+    # stroked glyphs: the painted area is the path bbox grown by half the widest stroke
+    sw = 0.0
+    if re.search(r'stroke="(?!none)[^"]+"', raw):
+        sw = max([float(x) for x in re.findall(r'stroke-width="([\d.]+)"', raw)] or [1.0]) / 2
+    bb = (bb[0] - sw, bb[1] - sw, bb[2] + sw, bb[3] + sw)
     w, h = bb[2] - bb[0], bb[3] - bb[1]
     s = box_size / max(w, h)
     tx = box_x + (box_size - w * s) / 2 - bb[0] * s
@@ -130,13 +135,17 @@ def place_glyph(raw, root, box_x, box_y, box_size, offset=-0.02):
             if m:
                 carried += f' {attr}="{m.group(1)}"'
     bbox = (tx + bb[0] * s, ty + bb[1] * s, w * s, h * s)
-    return f"translate({tx:.2f} {ty:.2f}) scale({s:.4f})", carried, bbox
+    return f"translate({tx:.2f} {ty:.2f}) scale({s:.4f})", carried, bbox, (tx, ty, s)
 
 
 class Glyph:
     def __init__(self, path, box_x, box_y, box_size):
         self.raw, self.root = svglib.load_svg(path)
-        self.tf, self.carried, self.bbox = place_glyph(self.raw, self.root, box_x, box_y, box_size)
+        self.tf, self.carried, self.bbox, self.xf = place_glyph(self.raw, self.root, box_x, box_y, box_size)
+
+    def ly(self, y):
+        """Canvas y -> the glyph's own user space (gradients inside the glyph group live there)."""
+        return (y - self.xf[1]) / self.xf[2]
 
     def paint(self, color, rim=0.0):
         """Glyph painted in one colour. rim > 0 adds an outline of that width (canvas px) around it."""
@@ -212,12 +221,12 @@ def build(glyph_path, style="tile", glyph_mode=None, accent="sky", top=None, bot
              f'<feGaussianBlur in="SourceAlpha" stdDeviation="{C * 0.018:.1f}"/><feOffset dy="{C * 0.018:.1f}"/>'
              f'<feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>'
              f'<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
-    d.append(f'<filter id="gshadow" x="-20%" y="-20%" width="140%" height="150%">'
+    d.append(f'<filter id="gshadow" filterUnits="userSpaceOnUse" x="0" y="0" width="{C:g}" height="{C:g}">'
              f'<feGaussianBlur in="SourceAlpha" stdDeviation="{gsize * 0.018:.1f}"/><feOffset dy="{gsize * 0.03:.1f}"/>'
              f'<feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>'
              f'<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
     k = gsize * 0.03
-    d.append(f'<filter id="inner" x="-10%" y="-10%" width="120%" height="120%">'
+    d.append(f'<filter id="inner" filterUnits="userSpaceOnUse" x="0" y="0" width="{C:g}" height="{C:g}">'
              f'<feGaussianBlur in="SourceAlpha" stdDeviation="{gsize * 0.022:.1f}" result="b"/>'
              f'<feOffset in="b" dy="{-k:.1f}" result="up"/>'
              f'<feComposite in="SourceAlpha" in2="up" operator="arithmetic" k2="1" k3="-1" result="lowEdge"/>'
@@ -226,7 +235,7 @@ def build(glyph_path, style="tile", glyph_mode=None, accent="sky", top=None, bot
              f'<feComposite in="SourceAlpha" in2="down" operator="arithmetic" k2="1" k3="-1" result="topEdge"/>'
              f'<feFlood flood-color="#fff" flood-opacity="0.7"/><feComposite in2="topEdge" operator="in" result="hi"/>'
              f'<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/><feMergeNode in="hi"/></feMerge></filter>')
-    d.append(f'<filter id="letterpress" x="-10%" y="-10%" width="120%" height="130%">'
+    d.append(f'<filter id="letterpress" filterUnits="userSpaceOnUse" x="0" y="0" width="{C:g}" height="{C:g}">'
              f'<feOffset in="SourceAlpha" dy="{gsize * 0.012:.1f}" result="o"/><feFlood flood-color="#fff" flood-opacity="0.55"/>'
              f'<feComposite in2="o" operator="in" result="hi"/>'
              f'<feGaussianBlur in="SourceAlpha" stdDeviation="{gsize * 0.012:.1f}"/><feOffset dy="{gsize * 0.01:.1f}"/>'
@@ -287,7 +296,7 @@ def build(glyph_path, style="tile", glyph_mode=None, accent="sky", top=None, bot
         mode = glyph_mode
         if mode == "white":
             wc = gc or "#FFFFFF"
-            d.append(f'<linearGradient id="wfill" x1="0" y1="{gy:.0f}" x2="0" y2="{gy + gh:.0f}" gradientUnits="userSpaceOnUse">'
+            d.append(f'<linearGradient id="wfill" x1="0" y1="{glyph.ly(gy):.1f}" x2="0" y2="{glyph.ly(gy + gh):.1f}" gradientUnits="userSpaceOnUse">'
                      f'<stop offset="0" stop-color="{wc}"/><stop offset="1" stop-color="{mix(wc, bot_c, 0.12)}"/></linearGradient>')
             return f'<g filter="url(#gshadow)">{glyph.paint("url(#wfill)")}</g>'
         if mode == "ink":
@@ -310,13 +319,13 @@ def build(glyph_path, style="tile", glyph_mode=None, accent="sky", top=None, bot
                 else:
                     stops = [(0, shade(t_, 0.08)), (0.45, mix(t_, b_, 0.55)), (1, shade(b_, -0.12, 0.05))]
             st = "".join(f'<stop offset="{p}" stop-color="{c}"/>' for p, c in stops)
-            d.append(f'<linearGradient id="gfill" x1="0" y1="{gy:.0f}" x2="0" y2="{gy + gh:.0f}" gradientUnits="userSpaceOnUse">{st}</linearGradient>')
+            d.append(f'<linearGradient id="gfill" x1="0" y1="{glyph.ly(gy):.1f}" x2="0" y2="{glyph.ly(gy + gh):.1f}" gradientUnits="userSpaceOnUse">{st}</linearGradient>')
             d.append(f'<linearGradient id="gspec" x1="0" y1="{gy:.0f}" x2="0" y2="{gy + gh * 0.4:.0f}" gradientUnits="userSpaceOnUse">'
                      f'<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.1"/></linearGradient>')
             ry = 0.36 if style == "object" else 0.46
             spec = (f'<g mask="url(#gmask)"><ellipse cx="{gx + gw / 2:.0f}" cy="{gy:.0f}" rx="{gw * 0.66:.0f}" '
                     f'ry="{gh * ry:.0f}" fill="url(#gspec)"/></g>')
-            rim = glyph.paint(shade(stops[-1][1], -0.12), rim=gsize * 0.014)
+            rim = glyph.paint(mix(stops[-1][1], "#000000", 0.35), rim=gsize * 0.014)
             return (f'<g filter="url(#gshadow)"><g>{rim}</g><g filter="url(#inner)">{glyph.paint("url(#gfill)")}</g>{spec}</g>')
         return glyph.paint(gc or "#FFFFFF")
 
