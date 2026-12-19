@@ -77,7 +77,7 @@ const ROLES = [
   #pmCopia select { width: 100% }
   .pm-roles { display: grid; gap: 2px; border-radius: var(--r); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line); padding: 6px }
   .pm-role { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 52px; gap: 10px; align-items: center; padding: 4px 6px; border-radius: var(--rs); cursor: pointer }
-  .pm-role:hover { background: color-mix(in srgb, var(--ink) 6%, transparent) }
+  .pm-role:hover { background: color-mix(in oklch, var(--ink) 6%, transparent) }
   .pm-role b { display: block; font-size: 14px; font-weight: 500 }
   .pm-role small { display: block; font-size: 12px; color: var(--mute) }
   .pm-role code { font-size: 12px; color: var(--mute); background: none; padding: 0 }
@@ -183,7 +183,7 @@ const ROLES = [
   function listMine() {
     const m = Object.entries(minePals());
     $("#pmMineBox").hidden = !m.length;
-    $("#pmMine").innerHTML = m.map(([id, p]: any) => `<li><div class="li"><span class="sw" style="width:18px;height:18px;border-radius: calc(5px * var(--g2));background:linear-gradient(135deg,${p.bg} 50%,${p.accent} 50%);box-shadow:inset 0 0 0 1px var(--line)"></span><span class="tx">${p.n.replace(/[<>&]/g, "")}${state.p === id ? "<small>Em uso</small>" : ""}</span><span class="end"><button class="btn gh p" data-edit="${id}">Editar</button><button class="btn gh p" data-del="${id}" aria-label="Apagar ${p.n.replace(/[<>&"]/g, "")}">Apagar</button></span></div></li>`).join("");
+    $("#pmMine").innerHTML = m.map(([id, p]: any) => `<li><div class="li"><span class="sw" style="width:18px;height:18px;border-radius: calc(5px * var(--g2));background:linear-gradient(135deg in oklch,${p.bg} 50%,${p.accent} 50%);box-shadow:inset 0 0 0 1px var(--line)"></span><span class="tx">${p.n.replace(/[<>&]/g, "")}${state.p === id ? "<small>Em uso</small>" : ""}</span><span class="end"><button class="btn gh p" data-edit="${id}">Editar</button><button class="btn gh p" data-del="${id}" aria-label="Apagar ${p.n.replace(/[<>&"]/g, "")}">Apagar</button></span></div></li>`).join("");
   }
   $("#pmMine").addEventListener("click", (e) => {
     const t = e.target as HTMLElement, ed = t.closest("[data-edit]") as HTMLElement, del = t.closest("[data-del]") as HTMLElement;
