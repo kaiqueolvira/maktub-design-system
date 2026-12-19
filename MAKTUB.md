@@ -264,6 +264,8 @@ Está tudo guardado como uma nota grande no código das páginas (`<script type=
 
 ## 9. Briefing: ícones de app
 
+> **Mudança de rumo (dez/2026):** o dono pediu os ícones de app no estilo **glossy/skeuomórfico** (Aqua, iOS 6, Web 2.0), com brilho em arco, bisel, orbes e objetos 3D. Isso troca o "nada de reflexo brilhante" da 9.2. O motor fica em [`skills/maktub-app-icon/`](skills/maktub-app-icon/SKILL.md), que é um fork da skill logo-design: o glifo plano vira o kit de todas as plataformas. O resto desta seção (camadas, cores do Catppuccin e entregas por plataforma) continua valendo onde não conflita.
+
 > Esta seção é a **proposta** de como o ícone de app funciona no Maktub. A base vem da resposta 25: "vidro Terminal com borda na cor principal, no lugar do vidro brilhante dos anos 2000". O resto precisa ser validado com o dono antes de virar regra.
 
 ### 9.1 A ideia
