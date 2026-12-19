@@ -318,12 +318,21 @@ button{font:inherit;color:inherit}
 #c-leg .s-leg .lg b{font-size:40px}#c-leg .s-leg .lg span{font-size:15px}
 .novo{font:600 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle;padding:3px 7px;border-radius:calc(6px*var(--g2));background:var(--acc);color:var(--on)}
 .top .lead a{color:var(--acc)}
+
+:is(#c-nota,#c-icard,#c-pil){scroll-margin-top:20px}
+:is(#c-nota,#c-icard,#c-pil) .opts{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+:is(#c-nota,#c-icard,#c-pil) .smp{height:150px}
+#c-nota .s-nota .nt{font-size:15px;padding:14px 16px}#c-nota .s-nota .nt i{font-size:20px}
+#c-icard .s-icard .icd{padding:14px 16px}#c-icard .s-icard .icd b{font-size:17px}#c-icard .s-icard .icd small{font-size:13px}
+#c-icard .s-icard .ib{width:40px;height:40px;font-size:22px;margin-bottom:8px}#c-icard .s-icard[data-k="4"] .ib{width:auto;height:auto;font-size:20px;margin:0}#c-icard .s-icard[data-k="5"] .ib{font-size:96px}
+#c-pil .s-pil{gap:10px}#c-pil .s-pil .tg2{height:28px;font-size:14px;padding:0 10px}#c-pil .s-pil[data-k="5"] .tg2{font-size:12px;height:26px}
 </style>
 </head>
 <body>
 <header class="band top">
   <h1>Monte o Maktub por partes</h1>
   <p class="lead">Cada linha tem opções. Clica na que você gostar e a prévia junta tudo. As amostras de cada linha já usam o que você escolheu nas outras. No fim, copia suas escolhas e me manda.</p>
+  <p class="lead" style="margin-top:10px"><b>Escolhe de novo:</b> <a href="#c-nota">caixa de nota</a>, <a href="#c-icard">ícone no cartão</a> e <a href="#c-pil">etiquetas</a>, logo abaixo do "Já decidido".</p>
   <div class="presets" id="presets"><span>Começar de um estilo:</span></div>
 </header>
 
@@ -416,17 +425,29 @@ const CATS=[
 {id:"hov",fixed:1,t:"Mouse em cima e foco",d:"O que o botão faz com o mouse em cima e com o Tab.",o:[
  {n:"Anel de vidro",s:"Não se mexe: anel de 2 px na cor principal a 2 px, com brilho de 28 px; o mesmo no Tab",hv:"2"}
 ]},
-{id:"nota",fixed:1,t:"Caixa de nota",d:"Decidido.",o:[
+{id:"nota",t:"Caixa de nota",d:"A caixa de aviso no meio do texto. Hoje o site está com a faixa no topo; escolhe de novo.",o:[
+ {n:"Vidro com ícone",s:"Vidro fino, ícone de info na frente, sem barra",k:"1"},
+ {n:"Tingida",s:"Fundo e borda inteira na cor principal, bem leve",k:"2"},
+ {n:"Etiqueta em cima",s:"Cartão comum com \"NOTA\" em mono, na cor principal, em cima do texto",k:"3"},
+ {n:"Terminal",s:"Borda tracejada e o texto começa com › em mono",k:"4"},
  {n:"Faixa no topo",s:"Linha de luz na cor principal no topo do cartão, que some nas pontas",k:"5"}
 ]},
-{id:"icard",fixed:1,t:"Ícone no cartão",d:"Decidido.",o:[
- {n:"Plaquinha de gel",s:"Quadradinho cheio na cor principal com o brilho do botão",k:"2"}
+{id:"icard",t:"Ícone no cartão",d:"Como o ícone fica num cartão. Hoje o site está com a plaquinha de gel; escolhe de novo.",o:[
+ {n:"Plaquinha tingida",s:"Quadradinho na cor principal a 18%, ícone na cor do texto",k:"1"},
+ {n:"Plaquinha de gel",s:"Quadradinho cheio na cor principal com o brilho do botão",k:"2"},
+ {n:"Bolha de vidro",s:"Círculo de vidro com reflexo em cima",k:"3"},
+ {n:"Na linha do título",s:"Sem caixa: o ícone fica do lado do título, do mesmo tamanho",k:"4"},
+ {n:"Marca d'água",s:"Ícone grande e apagado no canto do cartão",k:"5"}
 ]},
 {id:"leg",fixed:1,t:"Texto em cima do fundo vivo",d:"Decidido.",o:[
  {n:"Degradê do lado",s:"O fundo escurece aos poucos da esquerda (onde está o texto) pro meio, sem borda",k:"3"}
 ]},
-{id:"pil",fixed:1,t:"Etiquetas",d:"Decidido.",o:[
- {n:"Etiqueta G2",s:"Canto contínuo pequeno em vez de redondo, fundo tingido",k:"1"}
+{id:"pil",t:"Etiquetas",d:"Status e marcas curtas. Hoje o site está com a etiqueta G2; a pílula redonda não entra. Escolhe de novo.",o:[
+ {n:"Etiqueta G2",s:"Canto contínuo pequeno em vez de redondo, fundo tingido",k:"1"},
+ {n:"Contorno",s:"Só a borda de 1 px na cor, sem fundo",k:"2"},
+ {n:"Ponto e texto",s:"Sem caixa: bolinha colorida e o texto",k:"3"},
+ {n:"Barra lateral",s:"Fundo tingido com uma barrinha de 3 px na esquerda",k:"4"},
+ {n:"Mono",s:"Maiúsculas em mono, canto de 4 px, como no terminal",k:"5"}
 ]}
 ];
 const EXTRAS=[
@@ -490,7 +511,7 @@ const sample=(c,o)=>{switch(c.id){
 
 $("#cats").innerHTML=`<section class="cat"><h2>Já decidido</h2><p>${CATS.filter(c=>c.fixed).map(c=>`<b style="color:var(--ink)">${c.t}:</b> ${c.o[0].n} (${c.o[0].s})`).join(" · ")} · <b style="color:var(--ink)">Fundo:</b> lava lamp de padrão; bolhas e LCD (só linhas de CRT) como opção, e o LCD entra sozinho com bateria baixa · <b style="color:var(--ink)">Tema:</b> Catppuccin Mocha ou Latte seguindo o sistema, com a cor principal Sky; o resto é opção · <b style="color:var(--ink)">Eventos:</b> o fundo fica verde quando dá certo, vermelho quando dá errado e amarelo no aviso · <b style="color:var(--ink)">Toques:</b> ${EXTRAS.filter(x=>ex.has(x.k)).map(x=>x.n).join(", ")}</p></section>`+CATS.map((c,ci)=>c.fixed?"":`<section class="cat" id="c-${c.id}"><h2>${c.t}</h2><p>${c.d}</p><div class="opts">${c.o.map((o,oi)=>(o.grp&&(!oi||c.o[oi-1].grp!==o.grp)?`<h3 class="ogrp">${o.grp}</h3>`:"")+`<button class="opt" data-c="${ci}" data-o="${oi}" aria-pressed="false">${sample(c,o)}<span class="nm">${o.n}<i class="ph-bold ph-check"></i></span><small>${o.s}</small></button>`).join("")}</div></section>`).join("");
 /* novidade em aberto: sobe pro topo, logo depois do "Já decidido" */
-{const L=$("#c-leg"),C=$("#cats");if(L){C.insertBefore(L,C.children[1]);L.querySelector("h2").insertAdjacentHTML("beforeend",' <span class="novo">novo</span>')}}
+{const C=$("#cats");["c-pil","c-icard","c-nota","c-leg"].forEach(id=>{const L=document.getElementById(id);if(L){C.insertBefore(L,C.children[1]);L.querySelector("h2").insertAdjacentHTML("beforeend",' <span class="novo">de novo</span>')}})}
 
 const CTP=[["Rosewater","#F5E0DC"],["Flamingo","#F2CDCD"],["Pink","#F5C2E7"],["Mauve","#CBA6F7"],["Red","#F38BA8"],["Maroon","#EBA0AC"],["Peach","#FAB387"],["Yellow","#F9E2AF"],["Green","#A6E3A1"],["Teal","#94E2D5"],["Sky","#89DCEB"],["Sapphire","#74C7EC"],["Blue","#89B4FA"],["Lavender","#B4BEFE"]];
 document.querySelector("#c-pal .opts").insertAdjacentHTML("afterend",`<div class="accrow"><b>Cor principal</b><input type="color" id="accpick" aria-label="Escolher a cor principal"><button class="sw sysdot" id="sysdot" title="Cor do sistema" aria-label="Cor do sistema" aria-pressed="false" hidden><i class="ph ph-device-mobile"></i></button>${CTP.map(([n,c])=>`<button class="sw" data-acc="${c}" style="--c:${c}" title="${n}" aria-label="${n}" aria-pressed="false"></button>`).join("")}<button class="pb" id="accreset"><i class="ph ph-arrow-counter-clockwise"></i>Padrão</button><small id="sysnote">Troca só a cor de destaque, por cima da paleta escolhida.</small></div><div class="accrow"><b>Cor do fundo</b><input type="color" id="wcpick" aria-label="Escolher a cor do fundo"><button class="sw sysdot" id="wsysdot" title="Cor do sistema" aria-label="Fundo na cor do sistema" aria-pressed="false" hidden><i class="ph ph-device-mobile"></i></button>${CTP.map(([n,c])=>`<button class="sw" data-wc="${c}" style="--c:${c}" title="${n}" aria-label="Fundo ${n}" aria-pressed="false"></button>`).join("")}<button class="pb" id="wcreset"><i class="ph ph-link"></i>Igual à principal</button><small>Pinta a lava, os raios das bolhas e o LCD, sem mexer nos botões. Os eventos continuam por cima.</small></div>`);
