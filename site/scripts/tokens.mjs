@@ -1,10 +1,10 @@
 // Gera os formatos do Maktub a partir de tokens/maktub.tokens.json (fonte única).
 // Saídas: src/styles/tokens.css, src/generated/theme.json e public/tokens/* (pra baixar).
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
-import { FORMATS, generate, palettesFrom, g2Css } from "../src/lib/exporters.js";
+import { FORMATS, generate, palettesFrom, g2Css, v, meta } from "../src/lib/exporters.js";
 
 const T = JSON.parse(readFileSync("tokens/maktub.tokens.json", "utf8"));
-const v = (t) => t.$value;
+
 const px = (o) => Object.entries(o).filter(([k]) => !k.startsWith("$"));
 
 const COLOR_KEYS = ["bg", "surf", "surf2", "ink", "mute", "accent", "on", "acc2", "acc3", "base", "line", "ok", "err", "warn"];
@@ -20,7 +20,7 @@ const sky = T.accent.sky;
 const mocha = T.palette.mocha, latte = T.palette.latte;
 const ease = (b) => `cubic-bezier(${v(b).join(",")})`;
 
-const css = `/* Maktub ${v(T.meta.version)}: gerado por scripts/tokens.mjs a partir de tokens/maktub.tokens.json. Não edite à mão. */
+const css = `/* Maktub ${meta(T).version}: gerado por scripts/tokens.mjs a partir de tokens/maktub.tokens.json. Não edite à mão. */
 :root {
   --sans: ${v(T.font.sans).map((f) => (f.includes(" ") ? `"${f}"` : f)).join(", ")};
   --mono: ${v(T.font.mono).map((f) => (f.includes(" ") ? `"${f}"` : f)).join(", ")};
@@ -56,7 +56,7 @@ ${palVars(latte, v(sky.light)).replace(/^/gm, "  ")}
 `;
 
 const theme = {
-  version: v(T.meta.version),
+  version: meta(T).version,
   palettes: Object.fromEntries(
     px(T.palette).map(([id, p]) => [
       id,

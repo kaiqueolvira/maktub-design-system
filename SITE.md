@@ -272,7 +272,7 @@ npm run dev
 ```
 
 **Versão 0.1 (pronta):**
-- Tokens em `site/tokens/maktub.tokens.json` (W3C: 19 paletas, 14 tons, espaço 0 a 80, quebras 600/840/1200, cantos, movimento, vidro). `npm run tokens` gera o CSS do site e os arquivos pra baixar em `/tokens/`.
+- Tokens em `site/tokens/maktub.tokens.json` (formato estável 2025.10 do W3C Design Tokens, conferido no build por `npm run tokens:check`: 19 paletas, 14 tons, espaço 0 a 80, quebras 600/840/1200, cantos, movimento, vidro). `npm run tokens` gera o CSS do site e os arquivos pra baixar em `/tokens/`.
 - Base: barra em vidro fino, painel de tema (automático Mocha/Latte, cor do sistema ou Sky, 14 tons, fundo, cor do fundo), lava e bolhas em WebGL, modo economia, eventos, ícones pela equação, busca com Ctrl K, abas de código que lembram a linguagem, barra de status no rodapé.
 - **Começar:** Instalar e Tokens.
 - **Fundamentos:** Princípios, Cor, Tipografia, Ícones (com laboratório da equação), Espaço e grade, Cantos, Vidro e materiais, Movimento.

@@ -12,7 +12,29 @@ export const FORMATS = [
   { id: "rust", label: "Rust", ext: "rs", lang: "rust" },
 ];
 
-const v = (t) => t.$value;
+/* Os tokens seguem o formato estável do W3C Design Tokens Community Group (2025.10): cor é
+   { colorSpace, components, alpha?, hex } e medida/duração é { value, unit }. Os geradores trabalham
+   com texto ("#RRGGBB", "rgba(...)", "8px", "420ms"), então val() converte na leitura. */
+export function val(x) {
+  if (Array.isArray(x) || x === null || typeof x !== "object") return x;
+  if ("colorSpace" in x) {
+    const [r, g, b] = x.components.map((c) => Math.round(c * 255)), a = x.alpha ?? 1;
+    return a < 1 ? `rgba(${r},${g},${b},${a})` : (x.hex ?? `#${[r, g, b].map(hex2).join("")}`).toUpperCase();
+  }
+  if ("value" in x && "unit" in x) return `${x.value}${x.unit}`;
+  return Object.fromEntries(Object.entries(x).map(([k, y]) => [k, val(y)]));
+}
+export const v = (t) => val(t.$value);
+/* versão e textos do sistema ficam em $extensions, porque "string" não é um tipo do formato */
+export const meta = (T) => T.$extensions["mk.meta"];
+/* texto → cor no formato 2025.10 (pra exportar o JSON) */
+export function colorToken(c) {
+  const [r, g, b, a] = rgba(c);
+  const o = { colorSpace: "srgb", components: [r, g, b].map((x) => +(x / 255).toFixed(6)) };
+  if (a < 1) o.alpha = a;
+  o.hex = `#${hex2(r)}${hex2(g)}${hex2(b)}`;
+  return o;
+}
 const entries = (o) => Object.entries(o).filter(([k]) => !k.startsWith("$"));
 const camel = (s) => s.replace(/[-_ ]+(.)/g, (_, c) => c.toUpperCase());
 const pascal = (s) => { const c = camel(s); return c[0].toUpperCase() + c.slice(1); };
@@ -52,7 +74,7 @@ export function cornerPath(w, h, r, xi = 0.6) {
     `L ${f(p)} ${f(h)} c ${-A} 0 ${-AB} 0 ${-ABC} ${-D} a ${R} ${R} 0 0 1 ${-S} ${-S} c ${-D} ${-C} ${-D} ${-BC} ${-D} ${-ABC} ` +
     `L 0 ${f(p)} c 0 ${-A} 0 ${-AB} ${D} ${-ABC} a ${R} ${R} 0 0 1 ${S} ${-S} c ${C} ${-D} ${BC} ${-D} ${ABC} ${-D} Z`;
 }
-const header = (T, name, cmt) => `${cmt} Maktub ${v(T.meta.version)}${name ? ` · ${name}` : ""}: gerado a partir de maktub.tokens.json. Não edite à mão.`;
+const header = (T, name, cmt) => `${cmt} Maktub ${meta(T).version}${name ? ` · ${name}` : ""}: gerado a partir de maktub.tokens.json. Não edite à mão.`;
 
 /* o modo automático: uma paleta escura e uma clara viram o par que segue o sistema */
 function pair(pals) {
@@ -62,12 +84,12 @@ function pair(pals) {
 }
 
 function json(T, sel) {
-  const out = { $description: T.$description, meta: T.meta, palette: {} };
+  const out = { $description: T.$description, $extensions: T.$extensions, palette: {} };
   for (const [id, p] of Object.entries(sel.palettes)) {
     out.palette[id] = { $description: p.n, $extensions: { "mk.scheme": p.sc } };
-    for (const k of COLOR_KEYS) out.palette[id][k] = { $type: "color", $value: p[k] };
+    for (const k of COLOR_KEYS) out.palette[id][k] = { $type: "color", $value: colorToken(p[k]) };
   }
-  for (const k of ["font", "type", "space", "breakpoint", "radius", "duration", "easing", "glass", "touch", "contrast", "icon"]) if (T[k]) out[k] = T[k];
+  for (const k of ["font", "type", "space", "breakpoint", "radius", "duration", "easing", "glass", "touch", "contrast"]) if (T[k]) out[k] = T[k];
   return JSON.stringify(out, null, 2) + "\n";
 }
 
