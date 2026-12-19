@@ -14,6 +14,8 @@
 /* canto contínuo (G2) em tudo: onde o navegador tem corner-shape, todo canto vira superelipse (tokens.css aumenta os
    raios na mesma conta). Círculos e pílulas também: tudo que tem raio é G2. Sem corner-shape, fica o canto de círculo de sempre */
 :where(*, *::before, *::after) { corner-shape: var(--corner) }
+/* canto de dentro = canto de fora − vão (os dois em G2, na medida que aparece na tela): as curvas ficam paralelas.
+   Ex.: item no trilho de 3 px → calc(var(--r) - 3px). Nunca um token fixo pequeno dentro de um grande. */
 /* G2 também nas peças internas do navegador (a regra geral não alcança) */
 ::-webkit-slider-runnable-track { corner-shape: var(--corner) }
 ::-webkit-slider-thumb { corner-shape: var(--corner) }
@@ -193,7 +195,7 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 /* ---------- componentes da 0.2 ---------- */
 /* grupo de botões */
 .bgroup { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--r); background: color-mix(in oklch, var(--ink) 7%, transparent) }
-.bgroup .btn { height: 30px; border-radius: var(--rs); background: none; color: var(--ink); border: 0 }
+.bgroup .btn { height: 30px; border-radius: calc(var(--r) - 3px); background: none; color: var(--ink); border: 0 }
 .bgroup .btn:hover { background: color-mix(in oklch, var(--ink) 9%, transparent) }
 .bgroup .btn:hover:not(:focus-visible) { outline-color: transparent; box-shadow: var(--sh) }
 .bgroup .btn[aria-pressed=true] { background: var(--solid2); --sh: 0 1px 3px rgba(0,0,0,.18), inset 0 0 0 1px var(--line) }
@@ -226,7 +228,7 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .mtabs button[aria-selected=true]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent) }
 /* barra de abas (celular) */
 .tabbar { display: flex; justify-content: space-around; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-radius: var(--rb) }
-.tabbar a, .tabbar button { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 6px 0; min-height: 48px; border: 0; background: none; color: var(--mute); font: 500 11px var(--sans); text-decoration: none; cursor: pointer; border-radius: var(--r) }
+.tabbar a, .tabbar button { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 6px 0; min-height: 48px; border: 0; background: none; color: var(--mute); font: 500 11px var(--sans); text-decoration: none; cursor: pointer; border-radius: calc(var(--rb) - 6px) }
 .tabbar i { font-size: 24px; transition: transform var(--dur) var(--spring) }
 .tabbar [aria-current] { color: var(--accent) }
 .tabbar [aria-current] i { transform: translateY(-1px) }
@@ -259,7 +261,6 @@ a.card, button.card { cursor: pointer; border: 0; text-align: left; font: inheri
 .av { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none; font: 500 15px var(--sans); color: #1A1625; background: var(--c, var(--acc2)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); overflow: visible }
 .av img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover }
 .av.s { width: 28px; height: 28px; font-size: 12px } .av.l { width: 56px; height: 56px; font-size: 20px }
-.av.sq { border-radius: var(--r) }
 .av .on { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px var(--surf) }
 .avs { display: inline-flex } .avs .av { box-shadow: 0 0 0 2px var(--surf) } .avs .av + .av { margin-left: -10px }
 /* bloco de código */
@@ -332,7 +333,7 @@ dialog.dlg { position: fixed; margin: auto }
 .mk-has-ind { position: relative; isolation: isolate }
 .mk-has-ind > :not(.mk-ind) { position: relative; z-index: 1 }
 .mk-ind { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; border-radius: var(--rs); transition: transform var(--dur) var(--spring), width var(--dur) var(--spring), height var(--dur) var(--spring), opacity .15s }
-.bgroup > .mk-ind { background: var(--solid2); box-shadow: 0 1px 3px rgba(0,0,0,.18), inset 0 0 0 1px var(--line) }
+.bgroup > .mk-ind { border-radius: calc(var(--r) - 3px); background: var(--solid2); box-shadow: 0 1px 3px rgba(0,0,0,.18), inset 0 0 0 1px var(--line) }
 .bgroup.mk-has-ind .btn[aria-pressed=true] { background: none; --sh: 0 0 #0000 }
 :is(.mtabs, [role=tablist]) > .mk-ind { border-radius: 2px; background: var(--accent) }
 .mtabs.mk-has-ind button[aria-selected=true]::after { display: none }
@@ -373,14 +374,14 @@ dialog.dlg { position: fixed; margin: auto }
 .mkdg.drag > .cv { transition: none }
 .mkdg .cv rect { fill: var(--surf); stroke: color-mix(in oklch, var(--accent) 60%, transparent); stroke-width: 1.5 } .mkdg .cv text { fill: var(--ink); font: 14px var(--mono) } .mkdg .cv :is(path, line) { fill: none; stroke: var(--mute); stroke-width: 1.5 }
 .mkdg-mm { position: absolute; right: 12px; bottom: 12px; z-index: 2; padding: 6px; display: flex; flex-direction: column; gap: 4px; cursor: default; border-radius: var(--r) }
-.mkdg-mm .map { position: relative; width: 128px; height: 72px; border-radius: var(--rs); overflow: hidden; cursor: pointer; background: color-mix(in oklch, var(--bg, #000) 45%, transparent) }
+.mkdg-mm .map { position: relative; width: 128px; height: 72px; border-radius: calc(var(--r) - 6px); overflow: hidden; cursor: pointer; background: color-mix(in oklch, var(--bg, #000) 45%, transparent) }
 .mkdg-mm .map > svg { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); color: color-mix(in oklch, var(--ink) 40%, transparent) }
 .mkdg-mm .map > svg * { fill: currentColor; stroke: none }
 .mkdg-mm .map > svg :is(path, line, polyline) { fill: none; stroke: currentColor }
 .mkdg-mm .map > svg text { display: none }
-.mkdg-mm .vr { position: absolute; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--accent); background: color-mix(in oklch, var(--accent) 14%, transparent); transition: all var(--dur) var(--spring); pointer-events: none }
+.mkdg-mm .vr { position: absolute; border-radius: max(2px, calc(var(--r) - 10px)); box-shadow: inset 0 0 0 1.5px var(--accent); background: color-mix(in oklch, var(--accent) 14%, transparent); transition: all var(--dur) var(--spring); pointer-events: none }
 .mkdg.drag .vr { transition: none }
 .mkdg-mm .zr { display: flex; align-items: center; justify-content: space-between }
 .mkdg-mm .zr b { font: 500 13px var(--mono); color: var(--ink) }
-.mkdg-mm button { width: 28px; height: 28px; display: grid; place-items: center; border: 0; padding: 0; border-radius: var(--rs); background: none; color: var(--ink); font-size: 16px; cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; transition: background-color .2s, outline-color .2s }
+.mkdg-mm button { width: 28px; height: 28px; display: grid; place-items: center; border: 0; padding: 0; border-radius: calc(var(--r) - 6px); background: none; color: var(--ink); font-size: 16px; cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; transition: background-color .2s, outline-color .2s }
 .mkdg-mm button:is(:hover, :focus-visible) { outline-color: var(--ring-c); background: color-mix(in oklch, var(--ink) 8%, transparent) }
