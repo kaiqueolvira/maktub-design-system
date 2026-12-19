@@ -119,7 +119,15 @@ export function apply() {
   } catch {}
   window.dispatchEvent(new CustomEvent("mk:theme", { detail: { pal: p, accent: a } }));
 }
-export function set(patch) { Object.assign(state, patch); apply(); }
+// troca de tema feita pela pessoa: as cores cruzam (view transition) em vez de piscar
+let vtT = 0;
+export function set(patch) {
+  const go = () => { Object.assign(state, patch); apply(); };
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches || Date.now() - vtT < 400) return go();
+  vtT = Date.now();
+  const r = document.documentElement; r.dataset.vt = "tema";
+  document.startViewTransition(go).finished.finally(() => delete r.dataset.vt);
+}
 export function reset() { Object.assign(state, DEFAULT); apply(); }
 
 /* ---------- eventos: o fundo fica verde, vermelho ou amarelo por 2,4 s e volta ---------- */

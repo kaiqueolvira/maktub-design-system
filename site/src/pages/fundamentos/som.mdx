@@ -20,9 +20,9 @@ import SoundWire from "../../components/SoundWire.astro";
 <style>{`
 .sounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .snd{display:grid;gap:4px;justify-items:start;text-align:left;padding:16px;border:0;border-radius:var(--r);background:var(--solid2);--sh:inset 0 0 0 1px var(--line);box-shadow:var(--sh);color:var(--ink);cursor:pointer;font:inherit;outline:2px solid transparent;outline-offset:2px;transition:transform var(--dur) var(--spring),box-shadow .25s,outline-color .2s}
-.snd:is(:hover,:focus-visible){outline-color:var(--accent);box-shadow:var(--sh),var(--ring-glow)}
+.snd:is(:hover,:focus-visible){outline-color:var(--ring-c);box-shadow:var(--sh),var(--ring-glow)}
 .snd:active{transform:scale(.97)}
-.snd i{font-size:26px;color:var(--accent)}
+.snd i{font-size:26px}
 .snd b{font-weight:500}
 .snd small{font-size:13px;color:var(--mute)}
 `}</style>

@@ -63,6 +63,18 @@ A única herança do Liquid Glass: um botão que vira o menu que ele abre, sem c
 - O fundo vivo pode se mexer sempre; a interface só se mexe quando alguém toca nela.
 - Nada passa de 420 ms, menos os eventos do fundo (2,4 s), que não bloqueiam nada.
 
+## Toda troca se mexe
+
+Nada troca seco. Mudança de estado e mudança de tela sempre têm movimento:
+
+- **Grupo de botões, segmento e abas:** o fundo (ou o traço) do escolhido desliza até o novo com a mola. Testa no [grupo de botões](/componentes/grupo/) e nas [abas](/componentes/abas/).
+- **Troca de página:** o conteúdo velho sai subindo em 160 ms e o novo entra com a mola. A barra de cima e a lateral ficam paradas.
+- **Troca de painel de aba:** o painel novo entra subindo 6 px em 300 ms.
+- **Troca de tema:** as cores cruzam em 300 ms em vez de piscar.
+- **Painéis que abrem** (tema, Prompt, menu): saltam com a mola, como o diálogo.
+- **Checkbox e rádio:** a marca nasce do centro com a mola.
+- **Linhas de lista e navegação:** fundo e cor mudam em 200 ms.
+
 ## No código
 
 <CodeTabs id="motion-code" items={[
