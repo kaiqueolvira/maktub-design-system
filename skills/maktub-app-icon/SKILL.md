@@ -58,7 +58,7 @@ cada um. Não vale entregar 5 peles do mesmo glifo.
 | F · palavra em banner | `wordmark.py --arc 0.4` + `--glyph gloss --glyph-scale 0.84` |
 | G · selo estrelado (Web 2.0) | `--shape seal --texture rays`, símbolo branco |
 | H · orbe | `--style orb --bezel metal` |
-| I · cena | `--texture scene --ground lime`, objeto em camadas em cima |
+| I · cena (foto em close) | `--texture scene --ground lime --glyph-scale 1.35 --glyph-dy 0.22`: assunto grande, cortado pela borda, fundo desfocado |
 
 ### 3. Arte (o processo da skill original, com cara de ilustração)
 - Ideias de uma frase, as 3 melhores e mais diferentes (`references/discovery-brief.md`, `references/mark-types.md`).
