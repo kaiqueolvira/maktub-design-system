@@ -95,7 +95,7 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
 - **Sombra:** `inset 0 1px 0 rgba(255,255,255,.32), 0 1px 3px rgba(0,0,0,.14)`.
 - **Borda:** 1 px na cor principal escurecida 8%.
 - **Tamanhos:** P 30, M 36 e G 44 px, com espaço interno de 10 a 16 px. A área de toque cresce de forma invisível até 48 × 48.
-- **Mouse em cima e foco do teclado (anel de vidro):** o botão não se mexe. Ganha um anel de 2 px na cor principal, a 2 px de distância, e o brilho de 28 px na cor principal a 30%, como a borda do vidro Terminal. O Tab mostra o mesmo anel, então mouse e teclado veem a mesma coisa. Escolhido entre 5 variações no escolhedor (gel acende, anel de vidro, mola, cursor e reflexo).
+- **Mouse em cima e foco do teclado (anel de vidro):** o botão não se mexe. Ganha um anel de 2 px, a 2 px de distância, e o brilho de 28 px a 30%, como a borda do vidro Terminal. **O anel segue a cor do botão:** principal na cor principal, perigo em vermelho, secundário na cor do texto, e um controle com cor própria (bolinha de cor, botão de evento) na cor dele. O Tab mostra o mesmo anel, então mouse e teclado veem a mesma coisa. Escolhido entre 5 variações no escolhedor (gel acende, anel de vidro, mola, cursor e reflexo).
 - **Pressionado:** encolhe pra 96% e escurece 5%.
 - **Variações:** primário, secundário, vidro, fantasma e perigo.
 
@@ -104,7 +104,16 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
 - **Outras durações:** 150 ms seca e 300 ms fluida.
 - **Movimento reduzido:** só fade de 150 ms.
 - Sem brilho seguindo o cursor.
-
+- **Toda troca de estado e de tela se mexe, nada troca seco:**
+  - **Grupo de botões, segmento e abas:** o fundo (ou o traço) do escolhido desliza até o novo com a mola. Se o grupo for redesenhado, o fundo sai de onde estava.
+  - **Opções em cartões (como o escolhedor):** o anel da escolhida desliza até a nova.
+  - **Troca de página:** o conteúdo velho sai subindo e some em 160 ms, e o novo entra subindo com a mola. Barra superior e lateral ficam paradas.
+  - **Troca de painel de aba:** o painel novo entra subindo 6 px em 300 ms.
+  - **Troca de tema:** as cores cruzam em 300 ms em vez de piscar.
+  - **Painéis que abrem (tema, Prompt, menu):** saltam com a mola, como o diálogo.
+  - **Checkbox e rádio:** a marca nasce do centro com a mola.
+  - **Linhas de lista e navegação:** fundo e cor mudam em 200 ms.
+  - **Movimento reduzido:** tudo isso vira só fade.
 ### Toques especiais (decidido)
 - Barra de status, estilo vim/terminal.
 - Granulado no fundo.
@@ -120,7 +129,7 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
   - **texto e texto suave:** 4,5:1 contra o fundo e as duas superfícies;
   - **cor principal e ícones de evento:** 3:1.
 - **Texto direto sobre o fundo vivo:** leva uma sombra escura e borrada atrás pra passar de 4,5:1 em qualquer paleta.
-- **Anel de foco:** o anel de vidro: 2 px na cor principal, a 2 px de distância, com brilho de 28 px na cor principal a 30%.
+- **Anel de foco:** o anel de vidro: 2 px, a 2 px de distância, com brilho de 28 px a 30%, na cor do controle (principal por padrão).
 - **Anel de vidro em todo controle:** botões, checkbox, rádio, switch, slider, seleção, campos, cards clicáveis e os controles do próprio site mostram o mesmo anel com o mouse em cima e com o Tab, e nenhum deles se mexe no hover (só o aperto encolhe). Linhas de navegação (lista, abas, barra lateral, trilha, barra de abas, itens do Prompt) ficam só com o fundo tingido no mouse e mostram o anel no Tab, pra uma lista não piscar anéis.
 - **Toque mínimo:** 44 px (iOS) e 48 px (Android).
 - **Reduzir transparência:** o vidro vira sólido e os fundos param.
@@ -148,7 +157,9 @@ Esta parte é sobre os ícones dentro dos apps, não o ícone do app (esse está
   Na prática:
   - **Texto normal:** negrito até 11 px, regular de 12 a 52 px e leve acima disso.
   - **Texto em negrito:** sempre negrito.
-- **Selecionado:** o ícone fica preenchido (`fill`), sempre.
+- **Ícone e texto andam juntos (regra):**
+  - **Mesma cor sempre:** o ícone tem a cor do texto ao lado e o texto a cor do ícone. Nada de ícone cinza com texto branco nem ícone colorido com texto neutro. Se o ícone precisa de cor (sucesso, erro), o texto vai junto na mesma cor. Ícone sozinho numa plaquinha de fundo cheio usa a cor de texto daquela plaquinha.
+  - **Selecionado é ícone preenchido + texto em negrito, os dois ou nenhum.** Não existe selecionado com o texto normal, nem negrito sem o ícone cheio. Vale pra `aria-pressed`, `aria-selected`, `aria-current` e `.on`.
 
 ---
 

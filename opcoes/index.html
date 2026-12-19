@@ -107,7 +107,7 @@ button{font:inherit;color:inherit}
 .pstat span.a{background:var(--acc);color:var(--on);font-weight:500}
 .pstat i.sp{flex:1}
 .ptoast{position:absolute;top:14px;right:5%;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:var(--r);font-size:14px;transition:border-radius .3s}
-.ptoast i{font-size:20px;color:var(--acc3)}
+.ptoast i{font-size:20px}
 
 /* summary */
 .sum{margin-top:14px;padding:16px;border-radius:calc(18px*var(--g2));background:var(--surf);box-shadow:0 0 0 1px var(--line)}
@@ -149,7 +149,7 @@ button{font:inherit;color:inherit}
 .opt:active{transform:scale(.97)}
 .opt[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--acc),0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
 .opt .nm{font-size:15px;font-weight:500;padding:0 4px;display:flex;justify-content:space-between;gap:6px}
-.opt .nm i{color:var(--acc);display:none}
+.opt .nm i{display:none}
 .opt[aria-pressed=true] .nm i{display:inline}
 .opt small{font-size:13px;color:var(--mute);padding:0 4px 2px;line-height:1.35}
 .smp{height:96px;border-radius:calc(10px*var(--g2));overflow:hidden;position:relative;display:grid;place-items:center}
@@ -212,13 +212,13 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.bub{top:var(--y)}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{border:0;cursor:pointer;height:36px;padding:0 11px;border-radius:calc(999px*var(--g2));corner-shape:round;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);font-size:15px;display:inline-flex;align-items:center;gap:8px}
-.chip i{font-size:18px;color:var(--mute)}
+.chip i{font-size:18px}
 .chip{transition:background-color .2s,box-shadow .2s,transform var(--dur) var(--ease)}.chip:hover{background:color-mix(in srgb,var(--acc) 12%,var(--surf));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 50%,transparent)}.chip:active{transform:scale(.96)}
 .accrow .sw{transition:transform var(--dur) var(--ease)}.accrow .sw:hover{transform:scale(1.15)}
 .pside span{cursor:pointer;transition:background-color .2s,color .2s}.pside span:hover{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
 .tg{cursor:pointer}.tg:hover{filter:brightness(1.1)}
 .chip[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 20%,var(--surf));box-shadow:inset 0 0 0 2px var(--acc)}
-.chip[aria-pressed=true] i{color:var(--acc)}
+
 @media(max-width:560px){.pv{padding:40px 12px 28px;min-height:0}.pside{display:none}.pbody{grid-template-columns:minmax(0,1fr)}.ptoast{right:12px;top:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.12s!important}}
 
@@ -237,7 +237,7 @@ button{font:inherit;color:inherit}
 /* 2 Anel de vidro (decidido): o mesmo anel no mouse em cima e no foco do teclado */
 .pv[data-hv="2"] :is(.mbtn,.sbtn){outline:2px solid transparent;outline-offset:2px;transition:transform var(--dur) var(--ease),background-color .2s,box-shadow .25s,outline-color .2s}
 :is(.pv[data-hv="2"] .mbtn:is(:hover,:focus-visible),.opt:hover .mbtn[data-hv="2"]){transform:none;filter:none;outline:2px solid var(--acc);outline-offset:2px;box-shadow:var(--btn-sh),0 0 28px color-mix(in srgb,var(--acc) 30%,transparent)}
-:is(.pv[data-hv="2"] .sbtn:is(:hover,:focus-visible),.opt:hover .sbtn[data-hv="2"]){transform:none;outline:2px solid var(--acc);outline-offset:2px;box-shadow:0 0 28px color-mix(in srgb,var(--acc) 30%,transparent)}
+:is(.pv[data-hv="2"] .sbtn:is(:hover,:focus-visible),.opt:hover .sbtn[data-hv="2"]){transform:none;outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 28px color-mix(in srgb,var(--ink) 30%,transparent)}
 /* 3 Mola */
 :is(.pv[data-hv="3"] .mbtn:hover,.opt:hover .mbtn[data-hv="3"]){transform:scale(1.04);filter:brightness(1.05)}
 :is(.pv[data-hv="3"] .sbtn:hover,.opt:hover .sbtn[data-hv="3"]){transform:scale(1.04);box-shadow:none}
@@ -253,6 +253,18 @@ button{font:inherit;color:inherit}
 :is(.pv[data-hv="5"] .sbtn:hover,.opt:hover .sbtn[data-hv="5"]){transform:none;box-shadow:none}
 .pv[data-hv] :is(.mbtn,.sbtn):active{transform:scale(.96);filter:brightness(.95)}
 @media (prefers-reduced-motion:reduce){:is(.pv[data-hv] :is(.mbtn,.sbtn),:is(.mbtn,.sbtn)[data-hv]),:is(.pv[data-hv] :is(.mbtn,.sbtn),:is(.mbtn,.sbtn)[data-hv])::after{transition:none!important;animation:none!important}}
+
+/* ícone e texto andam juntos: mesma cor sempre; selecionado = ícone cheio + texto em negrito */
+.chip[aria-pressed=true],.opt[aria-pressed=true] .nm{font-weight:700}
+.chip{color:var(--ink)}
+/* movimento: o anel da opção escolhida desliza até a nova; a prévia cruza em vez de trocar seca */
+.mk-has-ind{position:relative;isolation:isolate}.mk-has-ind>:not(.mk-ind){position:relative;z-index:1}
+.mk-ind{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transition:transform var(--dur) var(--spring,var(--ease)),width var(--dur) var(--spring,var(--ease)),height var(--dur) var(--spring,var(--ease)),opacity .15s}
+.opts>.mk-ind{border-radius:calc(16px*var(--g2));box-shadow:inset 0 0 0 2px var(--acc),0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+.opts.mk-has-ind>.opt[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--line)}
+.pv{view-transition-name:mk-pv}
+::view-transition-old(root){display:none}::view-transition-new(root){animation:none}
+::view-transition-group(mk-pv){animation-duration:.28s}
 </style>
 </head>
 <body>
@@ -464,7 +476,7 @@ function apply(){
 function save(){const st={sel,ex:[...ex],acc,wc};window.claude?.hot?.snapshot?.(()=>st);try{localStorage.setItem("mk-escolhas4",JSON.stringify(st))}catch(e){}}
 
 $("#cats").addEventListener("click",e=>{
- const b=e.target.closest(".opt");if(b){sel[+b.dataset.c]=+b.dataset.o;if(CATS[b.dataset.c].id==="pal")acc=null;apply();return}
+ const b=e.target.closest(".opt");if(b){sel[+b.dataset.c]=+b.dataset.o;if(CATS[b.dataset.c].id==="pal")acc=null;document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches?document.startViewTransition(apply):apply();return}
  if(e.target.closest("#sysdot")){acc=null;apply();return}
  if(e.target.closest("#wsysdot")){wc="sys";apply();return}
  const wd=e.target.closest(".sw[data-wc]");if(wd){wc=wd.dataset.wc;apply();return}
@@ -936,6 +948,19 @@ function lcdTick(force){const cs=getComputedStyle(root),a=cs.getPropertyValue("-
  root.style.setProperty("--lcdbot",`rgb(${Object.entries(cnt).sort((x,y)=>y[1]-x[1])[0][0]})`);root.style.setProperty("--lcdimg",`url(${lcdBig.toDataURL()})`);window.lcdChanged?.(t,w,info)}
 setInterval(lcdTick,250);lcdTick(1);
 
+</script>
+<script>
+(()=>{const SEL='.chip[aria-pressed="true"],.opt[aria-pressed="true"] .nm,.pside .on';
+const paint=()=>document.querySelectorAll('i[class*="ph-"]').forEach(i=>{const m=i.className.match(/^(ph(?:-[a-z]+)?) (ph-[\w-]+)$/);if(!m)return;const on=!!i.closest(SEL);
+if(!i.dataset.w)i.dataset.w=m[1]==="ph-fill"&&on?"ph":m[1];const w=on?"ph-fill":i.dataset.w;if(m[1]!==w)i.className=w+" "+m[2]});
+const G=".opts",last=new WeakMap();
+const place=(g,instant)=>{const on=g.querySelector(':scope>[aria-pressed="true"]');let ind=g.querySelector(":scope>.mk-ind");if(!on){if(ind)ind.style.opacity="0";return}
+const geo={x:on.offsetLeft,y:on.offsetTop,w:on.offsetWidth,h:on.offsetHeight};const set=p=>Object.assign(ind.style,{opacity:"1",width:p.w+"px",height:p.h+"px",transform:`translate(${p.x}px,${p.y}px)`});
+if(!ind){ind=document.createElement("span");ind.className="mk-ind";ind.setAttribute("aria-hidden","true");g.prepend(ind);g.classList.add("mk-has-ind");const pv=last.get(g);if(pv&&!instant){ind.style.transition="none";set(pv);ind.offsetWidth;ind.style.transition=""}else instant=true}
+if(instant)ind.style.transition="none";set(geo);if(instant){ind.offsetWidth;ind.style.transition=""}last.set(g,geo)};
+const all=i=>document.querySelectorAll(G).forEach(g=>place(g,i));let q=0;
+new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;paint();all()})}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["class","aria-pressed"]});
+addEventListener("resize",()=>all(true));document.fonts&&document.fonts.ready.then(()=>all(true));paint();all(true)})();
 </script>
 </body>
 </html>

@@ -9,7 +9,8 @@ export const weight = (s, N, I) => {
   for (const [c, k] of K) { const x = Math.abs(Math.log((I * k) / 256 / t)); if (x < d) { d = x; best = c; } }
   return best;
 };
-const SELECTED = '.on,[aria-pressed="true"],[aria-selected="true"],[aria-current="page"]';
+// selecionado: ícone cheio e texto em negrito, sempre juntos (a regra do negrito está no maktub.css)
+const SELECTED = '.on,[aria-pressed="true"],[aria-selected="true"],[aria-current]:not([aria-current="false"])';
 export function paint(scope = document) {
   scope.querySelectorAll("i[data-ic]").forEach((i) => {
     const p = i.parentElement, cs = getComputedStyle(p);
