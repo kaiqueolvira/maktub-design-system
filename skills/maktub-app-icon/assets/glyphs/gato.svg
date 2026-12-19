@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<g data-material="sticker"><path d="M128 216C76 216 44 194 44 157C44 133 54 113 68 99L64 52C63 41 73 35 82 41L112 63C122 61 134 61 144 63L174 41C183 35 193 41 192 52L188 99C202 113 212 133 212 157C212 194 180 216 128 216Z"/></g>
+<g data-material="flat" data-color="#1E1E2E"><ellipse cx="98" cy="150" rx="12" ry="15"/><ellipse cx="158" cy="150" rx="12" ry="15"/></g>
+<g data-material="flat" data-color="#FFFFFF"><circle cx="102" cy="144" r="4.5"/><circle cx="162" cy="144" r="4.5"/></g>
+<g data-material="flat" data-color="#F38BA8"><path d="M119 175h18c3 0 4 3 2 5l-8 8c-2 2-4 2-6 0l-8-8c-2-2-1-5 2-5z"/></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<g data-color="#4F7A32" data-material="gloss" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round"><path d="M88 150C96 104 126 66 168 42M178 158C174 114 172 78 168 42"/></g>
+<g data-color="lime" data-material="gloss"><path d="M168 42c18-28 58-34 80-22-10 30-48 44-80 22z"/></g>
+<g data-color="cherry" data-material="gloss"><circle cx="86" cy="180" r="52"/></g>
+<g data-color="cherry" data-material="gloss"><circle cx="178" cy="190" r="48"/></g>
+</svg>
