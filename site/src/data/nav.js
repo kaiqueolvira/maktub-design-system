@@ -9,7 +9,9 @@ export const NAV = [
   },
   {
     t: "Fundamentos", ic: "compass", items: [
+      { t: "O nome", href: "/fundamentos/nome/", pronto: true, d: "Maktub quer dizer \"está escrito\", e o sistema é isso" },
       { t: "Princípios", href: "/fundamentos/principios/", pronto: true, d: "Os seis princípios e o que o Maktub não é" },
+      { t: "O porquê", href: "/fundamentos/porque/", pronto: true, d: "O motivo de cada escolha, com as fontes" },
       { t: "Cor", href: "/fundamentos/cor/", pronto: true, d: "Mocha e Latte, cor do sistema, Sky e contraste" },
       { t: "Tipografia", href: "/fundamentos/tipografia/", pronto: true, d: "Ubuntu Sans e Mono, escala e pesos" },
       { t: "Ícones", href: "/fundamentos/icones/", pronto: true, d: "Phosphor com o peso pela equação do traço" },
