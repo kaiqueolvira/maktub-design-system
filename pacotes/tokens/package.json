@@ -1,0 +1,27 @@
+{
+  "name": "@maktub-ds/tokens",
+  "version": "0.2.0",
+  "description": "Tokens do Maktub: cores, medidas, cantos G2 e movimento, em CSS, Tailwind, Swift, Kotlin, Rust e no formato do W3C Design Tokens.",
+  "keywords": ["design-system", "design-tokens", "maktub", "catppuccin", "css-variables", "tailwind", "swiftui", "jetpack-compose"],
+  "license": "MIT",
+  "type": "module",
+  "files": ["maktub.css", "maktub.tailwind.css", "maktub.tokens.json", "maktub.swift", "maktub.kt", "maktub.rs", "README.md"],
+  "exports": {
+    ".": "./maktub.tokens.json",
+    "./maktub.css": "./maktub.css",
+    "./css": "./maktub.css",
+    "./tailwind": "./maktub.tailwind.css",
+    "./maktub.tailwind.css": "./maktub.tailwind.css",
+    "./tokens.json": "./maktub.tokens.json",
+    "./maktub.tokens.json": "./maktub.tokens.json",
+    "./swift": "./maktub.swift",
+    "./kotlin": "./maktub.kt",
+    "./rust": "./maktub.rs",
+    "./package.json": "./package.json"
+  },
+  "style": "./maktub.css",
+  "sideEffects": ["*.css"],
+  "scripts": {
+    "prepack": "node copiar.mjs"
+  }
+}

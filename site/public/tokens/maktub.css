@@ -31,7 +31,7 @@
   --touch: 48px;
 }
 /* canto contínuo (G2): todo elemento que usa --rs, --r ou --rb leva junto corner-shape: var(--corner).
-   Onde o navegador não tem corner-shape, fica o canto de círculo com o raio normal. Círculos e pílulas ficam redondos. */
+   Pílulas e círculos também, sem exceção. Onde o navegador não tem corner-shape, o g2.js do site calcula a curva na mão. */
 @supports (corner-shape: superellipse(2)) {
   :root { --g2: 1.6; --rs: 9.6px; --r: 12.8px; --rb: 19.2px; --corner: superellipse(1.78) }
 }

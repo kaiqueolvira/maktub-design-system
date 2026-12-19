@@ -107,7 +107,7 @@ function staticCss(T, pre = "") {
 const palCss = (p, pre = "", ind = "  ") => COLOR_KEYS.map((k) => `${ind}--${pre}${k}: ${p[k]};`).join("\n");
 
 export const g2Css = (T, pre = "") => { const G = g2(T); return `/* canto contínuo (G2): todo elemento que usa --${pre}rs, --${pre}r ou --${pre}rb leva junto corner-shape: var(--${pre}corner).
-   Onde o navegador não tem corner-shape, fica o canto de círculo com o raio normal. Círculos e pílulas ficam redondos. */
+   Pílulas e círculos também, sem exceção. Onde o navegador não tem corner-shape, o g2.js do site calcula a curva na mão. */
 @supports (corner-shape: superellipse(2)) {
   :root { --${pre}g2: ${G.scale}; --${pre}rs: ${G.s}; --${pre}r: ${G.m}; --${pre}rb: ${G.l}; --${pre}corner: superellipse(${G.k}) }
 }
