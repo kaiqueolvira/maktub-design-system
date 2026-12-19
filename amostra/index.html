@@ -115,11 +115,11 @@ background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.95) 0 4%,rgba(255
 .hero{padding-top:12px}
 .hero-t{max-width:1240px;margin:clamp(28px,5vw,56px) auto 28px}
 .hero h1{font-size:clamp(40px,7vw,64px);letter-spacing:-.02em}
-.hero-t{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.35)}.hero .lead{color:rgba(255,255,255,.9)}
+.hero-t{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}.hero .lead{color:rgba(255,255,255,.9)}
 /* proteção do texto: uma sombra escura e borrada atrás do texto que fica direto sobre o fundo vivo, pra passar de 4,5:1 em qualquer paleta */
 .hero-t,.hero .note{position:relative;isolation:isolate}
-.hero-t::before,.hero .note::before{content:"";position:absolute;inset:-28px -48px;z-index:-1;border-radius:calc(48px*var(--g2));background:color-mix(in srgb,var(--base) 22%,#06060B);opacity:.86;filter:blur(26px);pointer-events:none}
-.hero .note::before{inset:-14px -28px;opacity:.82}
+/* degradê do lado (decidido): o fundo escurece aos poucos da esquerda, onde está o texto, sem mancha */.hero-t::before,.hero .note::before{content:"";position:absolute;top:-160px;bottom:-140px;left:calc(50% - 50vw);width:100vw;z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent);--scrim:color-mix(in srgb,var(--base) 22%,#06060B);background:linear-gradient(90deg,color-mix(in srgb,var(--scrim) 84%,transparent) 0,color-mix(in srgb,var(--scrim) 62%,transparent) 38%,color-mix(in srgb,var(--scrim) 20%,transparent) 62%,transparent 80%)}
+.hero .note::before{top:-30px;bottom:-30px;-webkit-mask:linear-gradient(180deg,transparent,#000 35%,#000 65%,transparent);mask:linear-gradient(180deg,transparent,#000 35%,#000 65%,transparent)}
 .savernote{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.9)}
 .win{max-width:1100px;margin:0 auto;border-radius:calc(24px*var(--g2));padding:0}
 .tb{display:flex;align-items:center;gap:12px;padding:12px 14px 10px}
@@ -161,7 +161,7 @@ background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.95) 0 4%,rgba(255
 kbd{font:12px/1 var(--mono);padding:4px 6px;border-radius:calc(6px*var(--g2));background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 -1px 0 var(--line);color:var(--mute)}
 .toast{position:absolute;top:-24px;right:36px;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:calc(14px*var(--g2));font-size:15px;z-index:3}
 .toast i{font-size:22px}
-.hero .note{max-width:1100px;margin:14px auto 0;color:rgba(255,255,255,.88);text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.hero .note{max-width:1100px;margin:14px auto 0;color:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(0,0,0,.25)}
 
 /* materials */
 .mats{position:relative;margin-top:28px;border-radius:calc(28px*var(--g2));padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
