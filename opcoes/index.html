@@ -380,6 +380,30 @@ button{font:inherit;color:inherit}
 :is(#c-scr,#c-zoom) .opts{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
 :is(#c-scr,#c-zoom) .smp{height:180px}
 :is(#c-scr,#c-zoom){scroll-margin-top:20px}
+/* slider: 5 opções, todas com 44 px de área de toque pro celular */
+.s-sld{background:var(--surf2);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px 16px;place-items:stretch;text-align:left}
+.s-sld .row{position:relative}
+.s-sld .sl-h{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink)}
+.s-sld .sl-h b{font:500 13px var(--fm);color:var(--mute)}
+.s-sld .sl{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+.s-sld .sl:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:calc(8px*var(--g2))}
+.s-sld .sl:focus{outline:none}
+.s-sld[data-k="1"] .sl::-webkit-slider-runnable-track{height:40px;border-radius:calc(12px*var(--g2));background:linear-gradient(90deg,var(--acc) var(--p),color-mix(in srgb,var(--ink) 10%,transparent) var(--p));box-shadow:inset 0 0 0 1px var(--line)}.s-sld[data-k="1"] .sl::-moz-range-track{height:40px;border-radius:calc(12px*var(--g2));background:linear-gradient(90deg,var(--acc) var(--p),color-mix(in srgb,var(--ink) 10%,transparent) var(--p));box-shadow:inset 0 0 0 1px var(--line)}
+.s-sld[data-k="1"] .sl::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:40px;background:transparent;box-shadow:none}.s-sld[data-k="1"] .sl::-moz-range-thumb{border:0;width:2px;height:40px;background:transparent;box-shadow:none}
+.s-sld[data-k="1"] .sl-h{position:absolute;left:0;right:0;top:0;height:44px;padding:0 14px;pointer-events:none;z-index:1;font-weight:600;color:transparent;background:linear-gradient(90deg,var(--on) var(--p),var(--ink) var(--p));-webkit-background-clip:text;background-clip:text}.s-sld[data-k="1"] .sl-h b{color:transparent;font-weight:600}
+.s-sld[data-k="2"] .sl::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--acc) var(--p),color-mix(in srgb,var(--ink) 14%,transparent) var(--p))}.s-sld[data-k="2"] .sl::-moz-range-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--acc) var(--p),color-mix(in srgb,var(--ink) 14%,transparent) var(--p))}
+.s-sld[data-k="2"] .sl::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(rgba(255,255,255,.4),transparent 55%),var(--acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 8px rgba(0,0,0,.35),0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent);transition:transform .25s cubic-bezier(.34,1.56,.64,1);margin-top:-11px}.s-sld[data-k="2"] .sl::-moz-range-thumb{border:0;width:28px;height:28px;border-radius:50%;background:linear-gradient(rgba(255,255,255,.4),transparent 55%),var(--acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 8px rgba(0,0,0,.35),0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.s-sld[data-k="2"] .sl:active::-webkit-slider-thumb{transform:scale(1.18)}.s-sld[data-k="2"] .sl:active::-moz-range-thumb{transform:scale(1.18)}
+.s-sld[data-k="3"] .sl::-webkit-slider-runnable-track{height:14px;border-radius:2px;background:repeating-linear-gradient(90deg,transparent 0 8px,var(--surf2) 8px 10px),linear-gradient(90deg,var(--acc) var(--p),color-mix(in srgb,var(--ink) 12%,transparent) var(--p))}.s-sld[data-k="3"] .sl::-moz-range-track{height:14px;border-radius:2px;background:repeating-linear-gradient(90deg,transparent 0 8px,var(--surf2) 8px 10px),linear-gradient(90deg,var(--acc) var(--p),color-mix(in srgb,var(--ink) 12%,transparent) var(--p))}
+.s-sld[data-k="3"] .sl::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:26px;border-radius:1px;background:var(--ink);box-shadow:0 0 10px color-mix(in srgb,var(--acc) 60%,transparent);margin-top:-6px}.s-sld[data-k="3"] .sl::-moz-range-thumb{border:0;width:3px;height:26px;border-radius:1px;background:var(--ink);box-shadow:0 0 10px color-mix(in srgb,var(--acc) 60%,transparent)}
+.s-sld[data-k="3"] .sl-h{font-family:var(--fm);font-size:13px}.s-sld[data-k="3"] .sl-h span::before{content:"› ";color:var(--acc)}.s-sld[data-k="3"] .sl-h b{color:var(--acc)}
+.s-sld[data-k="4"] .sl::-webkit-slider-runnable-track{height:16px;border-radius:calc(6px*var(--g2));background:linear-gradient(90deg,var(--acc) calc(var(--p) - 7px),transparent calc(var(--p) - 7px) calc(var(--p) + 7px),color-mix(in srgb,var(--ink) 12%,transparent) calc(var(--p) + 7px))}.s-sld[data-k="4"] .sl::-moz-range-track{height:16px;border-radius:calc(6px*var(--g2));background:linear-gradient(90deg,var(--acc) calc(var(--p) - 7px),transparent calc(var(--p) - 7px) calc(var(--p) + 7px),color-mix(in srgb,var(--ink) 12%,transparent) calc(var(--p) + 7px))}
+.s-sld[data-k="4"] .sl::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:40px;border-radius:2px;background:var(--ink);transition:width .2s;margin-top:-12px}.s-sld[data-k="4"] .sl::-moz-range-thumb{border:0;width:4px;height:40px;border-radius:2px;background:var(--ink);transition:width .2s}
+.s-sld[data-k="4"] .sl:active::-webkit-slider-thumb{width:2px}
+.s-sld[data-k="5"] .sl::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),color-mix(in srgb,var(--ink) 30%,transparent) calc(10% - 2px) 10%) 1px 0/100% 100% no-repeat,linear-gradient(90deg,var(--acc) var(--p),color-mix(in srgb,var(--ink) 10%,transparent) var(--p));box-shadow:inset 0 0 0 1px var(--line)}.s-sld[data-k="5"] .sl::-moz-range-track{height:8px;border-radius:99px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),color-mix(in srgb,var(--ink) 30%,transparent) calc(10% - 2px) 10%) 1px 0/100% 100% no-repeat,linear-gradient(90deg,var(--acc) var(--p),color-mix(in srgb,var(--ink) 10%,transparent) var(--p));box-shadow:inset 0 0 0 1px var(--line)}
+.s-sld[data-k="5"] .sl::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.95),rgba(255,255,255,.75) 60%);box-shadow:0 0 0 2px var(--acc),0 0 18px color-mix(in srgb,var(--acc) 45%,transparent),0 2px 6px rgba(0,0,0,.3);margin-top:-11px}.s-sld[data-k="5"] .sl::-moz-range-thumb{border:0;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.95),rgba(255,255,255,.75) 60%);box-shadow:0 0 0 2px var(--acc),0 0 18px color-mix(in srgb,var(--acc) 45%,transparent),0 2px 6px rgba(0,0,0,.3)}
+:is(#c-sld) .opts{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}#c-sld .smp{height:190px}#c-sld{scroll-margin-top:20px}
+div.opt{user-select:none}
 :is(#c-nota,#c-icard,#c-pil){scroll-margin-top:20px}
 :is(#c-nota,#c-icard,#c-pil) .opts{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
 :is(#c-nota,#c-icard,#c-pil) .smp{height:150px}
@@ -500,6 +524,13 @@ const CATS=[
 {id:"scr",fixed:1,t:"Barra de rolagem",d:"Decidido.",o:[
  {n:"Fina de vidro",s:"6 px, translúcida na cor do texto, fica mais forte com o mouse",k:"1"}
 ]},
+{id:"sld",t:"Slider",d:"O controle de arrastar pra escolher um valor. Todos têm 44 px de área de toque pra funcionar bem no celular, e tocar em qualquer ponto do trilho já pula pra lá. Arrasta na amostra pra testar.",o:[
+ {n:"Barra cheia",s:"Trilho grosso de 40 px que enche na cor principal, com o nome e o valor dentro; arrasta em qualquer lugar",k:"1"},
+ {n:"Puxador de gel",s:"Trilho fino e um puxador de gel de 28 px que cresce quando você segura",k:"2"},
+ {n:"Terminal em blocos",s:"Trilho em blocos, puxador em barra fina (como o cursor) e o valor em mono",k:"3"},
+ {n:"Alça no meio",s:"Trilho de 16 px cortado por uma alça em pé de 40 px, que afina quando você segura",k:"4"},
+ {n:"Vidro com marcas",s:"Trilho com marquinhas de 10 em 10 e puxador de vidro de 30 px com anel na cor principal",k:"5"}
+]},
 {id:"zoom",fixed:1,t:"Controle de diagrama",d:"Decidido.",o:[
  {n:"Minimapa",s:"Um mapinha do desenho com a área que aparece marcada, e o zoom embaixo",k:"5"}
 ]}
@@ -557,6 +588,7 @@ const zc=k=>{switch(k){
  case"4":return`<div class="zc g">${zb("in","plus","Aproximar")}${zb("out","minus","Afastar")}<span class="dv"></span>${zb("0","crosshair","Centralizar")}${zb("full","corners-out","Tela cheia")}</div>`;
  case"5":return`<div class="zc g"><div class="mm"><svg viewBox="0 0 300 160"><rect x="10" y="62" width="86" height="36" rx="8" fill="currentColor" opacity=".35"/><rect x="130" y="62" width="76" height="36" rx="8" fill="currentColor" opacity=".35"/><rect x="234" y="18" width="58" height="30" rx="8" fill="currentColor" opacity=".35"/><rect x="234" y="65" width="58" height="30" rx="8" fill="currentColor" opacity=".35"/><rect x="234" y="112" width="58" height="30" rx="8" fill="currentColor" opacity=".35"/></svg><span class="vr"></span></div><div class="zr">${zb("out","minus","Afastar")}<span class="zp">100%</span>${zb("in","plus","Aproximar")}</div></div>`;
 }};
+const SL=(n,a,b,v,u,st)=>`<div class="row" style="--p:${(v-a)/(b-a)*100}%"><div class="sl-h"><span>${n}</span><b>${v}${u}</b></div><input class="sl" type="range" min="${a}" max="${b}" step="${st}" value="${v}" data-u="${u}" aria-label="${n}"></div>`;
 const sample=(c,o)=>{switch(c.id){
  case"wall":return`<div class="smp s-wall">${o.lava?`<div class="lava always">${LAVA}</div>`:""}${o.bub?`<div class="bubl always">${bubs(8)}</div>`:""}${o.crt?`<div class="crtl always"></div>`:""}</div>`;
  case"mat":return`<div class="smp s-mat">${lv}<div class="gl">Aa</div></div>`;
@@ -571,6 +603,7 @@ const sample=(c,o)=>{switch(c.id){
  case"icard":return`<div class="smp s-icard" data-k="${o.k}"><div class="icd"><span class="ib"><i class="ph ph-bell"></i></span><b>Notificação</b><small>Chegou algo novo</small></div></div>`;
  case"leg":return`<div class="smp s-leg" data-k="${o.k}">${lv}<div class="lg"><b>Maktub</b><span>Sóbrio na interface, vivo no fundo.</span></div></div>`;
  case"pil":return`<div class="smp s-pil" data-k="${o.k}"><span class="tg2" style="--c:#8FD9B6">No ar</span><span class="tg2" style="--c:#F2C46B">Revisão</span><span class="tg2" style="--c:#F27A8A">Falhou</span></div>`;
+ case"sld":return`<div class="smp s-sld" data-k="${o.k}">${SL("Blur do vidro",0,12,4," px",1)}${SL("Volume",0,100,60,"%",o.k==="5"?10:1)}</div>`;
  case"scr":return`<div class="smp s-scr" data-k="${o.k}"><div class="sb" tabindex="0"><div class="sbi">${SCR}</div></div></div>`;
  case"zoom":return`<div class="smp s-zm" data-k="${o.k}" data-x="0" data-y="0" data-s="1"><div class="dgv">${DG}</div>${zc(o.k)}</div>`;
  case"win":return`<div class="smp s-win">${lv}<div class="ptb">${chrome(o.k)}</div></div>`;
@@ -578,7 +611,12 @@ const sample=(c,o)=>{switch(c.id){
 
 $("#cats").innerHTML=`<section class="cat"><h2>Já decidido</h2><p>${CATS.filter(c=>c.fixed).map(c=>`<b style="color:var(--ink)">${c.t}:</b> ${c.o[0].n} (${c.o[0].s})`).join(" · ")} · <b style="color:var(--ink)">Fundo:</b> lava lamp de padrão; bolhas e LCD (só linhas de CRT) como opção, e o LCD entra sozinho com bateria baixa · <b style="color:var(--ink)">Tema:</b> Catppuccin Mocha ou Latte seguindo o sistema, com a cor principal Sky; o resto é opção · <b style="color:var(--ink)">Eventos:</b> o fundo fica verde quando dá certo, vermelho quando dá errado e amarelo no aviso · <b style="color:var(--ink)">Toques:</b> ${EXTRAS.filter(x=>ex.has(x.k)).map(x=>x.n).join(", ")}</p></section>`+CATS.map((c,ci)=>c.fixed?"":`<section class="cat" id="c-${c.id}"><h2>${c.t}</h2><p>${c.d}</p><div class="opts">${c.o.map((o,oi)=>(o.grp&&(!oi||c.o[oi-1].grp!==o.grp)?`<h3 class="ogrp">${o.grp}</h3>`:"")+`<button class="opt" data-c="${ci}" data-o="${oi}" aria-pressed="false">${sample(c,o)}<span class="nm">${o.n}<i class="ph-bold ph-check"></i></span><small>${o.s}</small></button>`).join("")}</div></section>`).join("");
 /* novidade em aberto: sobe pro topo, logo depois do "Já decidido" */
-{const C=$("#cats");["c-zoom","c-scr"].forEach(id=>{const L=document.getElementById(id);if(L){C.insertBefore(L,C.children[1]);L.querySelector("h2").insertAdjacentHTML("beforeend",' <span class="novo">novo</span>')}})}
+{const C=$("#cats");["c-sld"].forEach(id=>{const L=document.getElementById(id);if(L){C.insertBefore(L,C.children[1]);L.querySelector("h2").insertAdjacentHTML("beforeend",' <span class="novo">novo</span>')}})}
+
+/* slider: card vira div (input dentro de botão não funciona), e mexer no slider não escolhe a opção */
+document.querySelectorAll("#c-sld button.opt").forEach(b=>{const d=document.createElement("div");for(const a of b.attributes)d.setAttribute(a.name,a.value);d.setAttribute("role","button");d.tabIndex=0;d.innerHTML=b.innerHTML;b.replaceWith(d);d.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===d){e.preventDefault();d.click()}})});
+document.addEventListener("input",e=>{const i=e.target.closest(".s-sld .sl");if(!i)return;const p=(i.value-i.min)/(i.max-i.min)*100;i.parentElement.style.setProperty("--p",p+"%");i.parentElement.querySelector(".sl-h b").textContent=i.value+i.dataset.u});
+document.addEventListener("click",e=>{if(e.target.closest(".s-sld .sl"))e.stopPropagation()},true);
 /* controle de diagrama: botões e arrastar mexem no desenho da amostra */
 {const Z=el=>{const s=+el.dataset.s*.78,x=+el.dataset.x,y=+el.dataset.y;el.querySelector(".dg").style.transform=`translate(${x}px,${y}px) scale(${s})`;el.querySelectorAll(".zp").forEach(p=>p.textContent=(el.dataset.k==="3"?"zoom ":"")+Math.round(+el.dataset.s*100)+"%");const v=el.querySelector(".vr");if(v){const r=el.getBoundingClientRect(),W=84,H=46,sc=W/300,w=Math.min(W,r.width/s*sc*.9),h=Math.min(H,r.height/s*sc*.9);v.style.width=w+"px";v.style.height=h+"px";v.style.left=(W-w)/2-x/s*sc+"px";v.style.top=(H-h)/2-y/s*sc+"px"}};
 document.querySelectorAll(".s-zm").forEach(Z);
