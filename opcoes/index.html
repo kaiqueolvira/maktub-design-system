@@ -265,6 +265,40 @@ button{font:inherit;color:inherit}
 .pv{view-transition-name:mk-pv}
 ::view-transition-old(root){display:none}::view-transition-new(root){animation:none}
 ::view-transition-group(mk-pv){animation-duration:.28s}
+
+/* ---------- caixa de nota (5) ---------- */
+.s-nota{background:var(--surf2);padding:10px}
+.s-nota .nt{width:100%;display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.35;color:var(--ink);padding:9px 10px;border-radius:calc(10px*var(--g2));position:relative;overflow:hidden}
+.s-nota .nt i{font-size:16px;flex:none;margin-top:1px}
+.s-nota[data-k="1"] .nt{background:color-mix(in srgb,var(--surf) 55%,transparent);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.08)}
+.s-nota[data-k="2"] .nt{background:color-mix(in srgb,var(--acc) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent)}
+.s-nota[data-k="3"] .nt{flex-direction:column;gap:3px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line)}
+.s-nota[data-k="3"] .nt i{display:none}.s-nota[data-k="3"] .nt::before{content:"NOTA";font:600 10.5px var(--fm);letter-spacing:.08em;color:var(--acc)}
+.s-nota[data-k="4"] .nt{font-family:var(--fm);font-size:11.5px;border-radius:calc(4px*var(--g2));outline:1px dashed color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:-1px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.s-nota[data-k="4"] .nt i{display:none}.s-nota[data-k="4"] .nt::before{content:"›";color:var(--acc);font-weight:700}
+.s-nota[data-k="5"] .nt{background:var(--surf);box-shadow:inset 0 0 0 1px var(--line)}
+.s-nota[data-k="5"] .nt::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent)}
+/* ---------- ícone no cartão (5) ---------- */
+.s-icard{background:var(--surf2);padding:8px}
+.s-icard .icd{width:100%;height:100%;position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr;column-gap:8px;align-content:start;padding:8px 10px;border-radius:calc(10px*var(--g2));background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);text-align:left;color:var(--ink)}
+.s-icard .icd b{font-size:13px;grid-column:1/-1}.s-icard .icd small{font-size:11px;color:var(--mute);grid-column:1/-1;padding:0;margin:0}
+.s-icard .ib{grid-column:1/-1;width:26px;height:26px;display:grid;place-items:center;font-size:16px;margin-bottom:4px}
+.s-icard[data-k="1"] .ib{border-radius:calc(7px*var(--g2));background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.s-icard[data-k="2"] .ib{border-radius:calc(7px*var(--g2));background:linear-gradient(rgba(255,255,255,.3),transparent 55%),var(--acc);color:var(--on);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 3px rgba(0,0,0,.2)}
+.s-icard[data-k="3"] .ib{border-radius:50%;corner-shape:round;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.35),transparent 45%),color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 2px 6px rgba(0,0,0,.25)}
+.s-icard[data-k="4"] .ib{grid-column:1;width:auto;height:auto;margin:0;font-size:15px}.s-icard[data-k="4"] .icd b{grid-column:2;grid-row:1}
+.s-icard[data-k="5"] .ib{position:absolute;right:-6px;bottom:-10px;width:auto;height:auto;font-size:58px;opacity:.12;margin:0}
+/* ---------- etiquetas (5) ---------- */
+.s-pil{background:var(--surf2);display:flex;flex-wrap:wrap;gap:6px;align-content:center;justify-content:center;padding:8px}
+.s-pil .tg2{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;font-size:12px;font-weight:500;color:var(--ink)}
+.s-pil[data-k="1"] .tg2,.s-pil[data-k="3"] .tg2{--dot:1}
+.s-pil .tg2::before{content:"";width:6px;height:6px;border-radius:50%;corner-shape:round;background:var(--c);display:none}
+.s-pil[data-k="1"] .tg2::before,.s-pil[data-k="3"] .tg2::before{display:block}
+.s-pil[data-k="1"] .tg2{border-radius:calc(6px*var(--g2));background:color-mix(in srgb,var(--c) 18%,transparent)}
+.s-pil[data-k="2"] .tg2{border-radius:calc(6px*var(--g2));box-shadow:inset 0 0 0 1px var(--c);color:var(--c)}
+.s-pil[data-k="3"] .tg2{padding:0 4px}
+.s-pil[data-k="4"] .tg2{border-radius:calc(3px*var(--g2));background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:inset 3px 0 0 var(--c);padding-left:10px}
+.s-pil[data-k="5"] .tg2{border-radius:calc(4px*var(--g2));background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);font:600 10.5px var(--fm);letter-spacing:.06em;text-transform:uppercase;height:22px}
 </style>
 </head>
 <body>
@@ -362,6 +396,27 @@ const CATS=[
 ]},
 {id:"hov",fixed:1,t:"Mouse em cima e foco",d:"O que o botão faz com o mouse em cima e com o Tab.",o:[
  {n:"Anel de vidro",s:"Não se mexe: anel de 2 px na cor principal a 2 px, com brilho de 28 px; o mesmo no Tab",hv:"2"}
+]},
+{id:"nota",t:"Caixa de nota",d:"A caixa de aviso no meio do texto (hoje: fundo escuro com a barra colorida na esquerda).",o:[
+ {n:"Vidro com ícone",s:"Vidro fino, ícone de info na frente, sem barra",k:"1"},
+ {n:"Tingida",s:"Fundo e borda inteira na cor principal, bem leve",k:"2"},
+ {n:"Etiqueta em cima",s:"Cartão comum com \"NOTA\" em mono, na cor principal, em cima do texto",k:"3"},
+ {n:"Terminal",s:"Borda tracejada e o texto começa com › em mono",k:"4"},
+ {n:"Faixa no topo",s:"Linha de luz na cor principal no topo do cartão, que some nas pontas",k:"5"}
+]},
+{id:"icard",t:"Ícone no cartão",d:"Como o ícone fica num cartão de opção (hoje: ícone solto em cima do título).",o:[
+ {n:"Plaquinha tingida",s:"Quadradinho na cor principal a 18%, ícone na cor do texto",k:"1"},
+ {n:"Plaquinha de gel",s:"Quadradinho cheio na cor principal com o brilho do botão",k:"2"},
+ {n:"Bolha de vidro",s:"Círculo de vidro com reflexo em cima",k:"3"},
+ {n:"Na linha do título",s:"Sem caixa: o ícone fica do lado do título, do mesmo tamanho",k:"4"},
+ {n:"Marca d'água",s:"Ícone grande e apagado no canto do cartão",k:"5"}
+]},
+{id:"pil",t:"Etiquetas",d:"Status e marcas curtas (hoje: pílula redonda tingida com bolinha).",o:[
+ {n:"Etiqueta G2",s:"Canto contínuo pequeno em vez de redondo, fundo tingido",k:"1"},
+ {n:"Contorno",s:"Só a borda de 1 px na cor, sem fundo",k:"2"},
+ {n:"Ponto e texto",s:"Sem caixa: bolinha colorida e o texto",k:"3"},
+ {n:"Barra lateral",s:"Fundo tingido com uma barrinha de 3 px na esquerda",k:"4"},
+ {n:"Mono",s:"Maiúsculas em mono, canto de 4 px, como no terminal",k:"5"}
 ]}
 ];
 const EXTRAS=[
@@ -416,6 +471,9 @@ const sample=(c,o)=>{switch(c.id){
  case"hov":return`<div class="smp s-btn s-hov">${lv}<span class="mbtn" data-hv="${o.hv}">Publicar</span><span class="sbtn" data-hv="${o.hv}">Cancelar</span></div>`;
  case"ico":return`<div class="smp s-ico">${ICONS.map(i=>`<i class="${o.c} ph-${i}"></i>`).join("")}</div>`;
  case"mov":return`<div class="smp s-mov"><div class="tr"><span></span></div></div>`;
+ case"nota":return`<div class="smp s-nota" data-k="${o.k}"><div class="nt"><i class="ph ph-info"></i><span>Os pacotes ainda não foram publicados.</span></div></div>`;
+ case"icard":return`<div class="smp s-icard" data-k="${o.k}"><div class="icd"><span class="ib"><i class="ph ph-bell"></i></span><b>Notificação</b><small>Chegou algo novo</small></div></div>`;
+ case"pil":return`<div class="smp s-pil" data-k="${o.k}"><span class="tg2" style="--c:#8FD9B6">No ar</span><span class="tg2" style="--c:#F2C46B">Revisão</span><span class="tg2" style="--c:#F27A8A">Falhou</span></div>`;
  case"win":return`<div class="smp s-win">${lv}<div class="ptb">${chrome(o.k)}</div></div>`;
 }};
 
