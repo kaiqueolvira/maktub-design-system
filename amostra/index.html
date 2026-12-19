@@ -18,7 +18,7 @@
 
 :root{--g2:1;--corner:round}
 @supports (corner-shape:superellipse(2)){:root{--g2:1.6;--corner:superellipse(1.78)}}
-/* canto contínuo (G2) em tudo; círculos e pílulas ficam redondos */
+/* canto contínuo (G2) em tudo, pílulas e círculos também; sem corner-shape, o g2.js no fim da página calcula a curva */
 :where(*,*::before,*::after){corner-shape:var(--corner)}/* canto de dentro = canto de fora − vão */.nav .mark{border-radius:max(3px,calc(var(--rb) - 12px))}.morph .opt{border-radius:calc(var(--r) - 6px)}/* G2 também nas peças internas do navegador (a regra geral não alcança) */::-webkit-slider-runnable-track{corner-shape: var(--corner)}::-webkit-slider-thumb{corner-shape: var(--corner)}::-moz-range-track{corner-shape: var(--corner)}::-moz-range-thumb{corner-shape: var(--corner)}::-moz-range-progress{corner-shape: var(--corner)}::-webkit-scrollbar-thumb{corner-shape: var(--corner)}::-webkit-scrollbar-track{corner-shape: var(--corner)}
 
 :root{color-scheme:dark;
