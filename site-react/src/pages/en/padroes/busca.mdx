@@ -1,0 +1,81 @@
+---
+title: Search with Prompt
+section: Patterns
+lead: "One search for everything: pages, things and actions. Ctrl K opens it from anywhere, and the field in the bar is just the front door."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage">
+<div class="mkprompt g grosso" role="dialog" aria-label="Example search">
+  <div class="pl"><b>mk&gt;</b><span>fin<span class="caret"></span></span></div>
+  <div class="grp">Projects</div>
+  <div class="op on"><i data-ic="wallet"></i><span><b>Fin</b>ance App</span><kbd>Enter</kbd></div>
+  <div class="grp">Pages</div>
+  <div class="op"><i data-ic="file-text"></i><span>Con<b>fi</b>g for the <b>fin</b>al review</span></div>
+  <div class="grp">Actions</div>
+  <div class="op"><i data-ic="flag-checkered"></i><span><b>Fin</b>ish build</span><kbd>Ctrl Enter</kbd></div>
+  <div class="op"><i data-ic="sparkle"></i><span>Search "fin" everywhere</span></div>
+</div>
+</div>
+<div class="bar"><button class="btn pri p" id="pbOpen"><i data-ic="magnifying-glass"></i>Open the site's Prompt</button><span>Try typing "color" or "button".</span></div>
+</div>
+
+## When to use
+
+- In every app with more than one screen. The search in the top bar and the Prompt are the same thing.
+- A search inside a list (filtering projects) is a different piece: the search field above the list, which filters right away.
+
+## The recipe
+
+1. **The door:** a field in the top bar with the magnifier icon, "Search" and the `Ctrl K` shortcut on the right. Clicking it opens the Prompt; on the phone, a magnifier icon opens it full screen.
+2. **The groups, in this order:** what matches the exact name, the person's things (projects, files), pages, actions and, last, "Search everywhere".
+3. **Up to 5 results per group**, with the matching part in bold.
+4. **Empty before typing:** recent items and the most used actions, never a blank list.
+5. **Nothing found:** "Nothing found for 'xyz'." and a suggestion ("Search everywhere" or the closest word).
+6. The search **ignores accents and case** and matches by fragment: "config" finds "Configuration".
+
+## Motion and sound
+
+- Opens with the spring in 300 ms, from 96% to 100% and from transparent to opaque; closes in 150 ms.
+- The active item changes with no animation: the arrow keys have to be instant.
+- No sound. A keyboard click in the Prompt is an idea still open.
+
+## Code
+
+<CodeTabs id="pb-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `ContentView()
+  .mkPrompt(isPresented: $prompt) { termo in
+    MkPromptSection("Projects", projetos.filtrados(por: termo)) { p in MkCommand(p.nome, icon: .wallet) { abrir(p) } }
+    MkPromptSection("Actions") { MkCommand("Finish build", icon: .flagCheckered, shortcut: "⌘↩") { finalizar() } }
+  }` },
+  { label: "Compose", lang: "kotlin", code: `MkPromptHost(
+    sections = { termo -> listOf(
+        MkSection("Projects", projetos.filtrar(termo).map { MkCommand(it.nome, Ph.Wallet) { abrir(it) } }),
+        MkSection("Actions", listOf(MkCommand("Finish build", Ph.FlagCheckered) { finalizar() })),
+    ) },
+) { App() }` },
+  { label: "React", lang: "tsx", code: `<Prompt
+  recent={recentes}
+  search={async (termo) => [
+    { group: "Projects", items: (await buscarProjetos(termo)).map((p) => ({ icon: "wallet", label: p.nome, href: p.url })) },
+    { group: "Actions", items: [{ icon: "flag-checkered", label: "Finish build", shortcut: "Ctrl Enter", run: finalizar }] },
+  ]}
+/>` },
+]} />
+
+## Accessibility
+
+- The field is a `combobox` that controls the list (`aria-controls`, `aria-activedescendant`).
+- The number of results is announced: "6 results".
+- The shortcut is written out on the front door, for people who don't know it exists.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| One search for everything | One search for pages and another for actions |
+| Recent items before typing | An empty list |
+| Show the shortcut | A secret shortcut |
+
+<script>{`document.getElementById("pbOpen").addEventListener("click",()=>document.getElementById("openPrompt").click());`}</script>

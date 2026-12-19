@@ -1,0 +1,78 @@
+---
+title: Dialog
+section: Components
+lead: "Stops everything and asks for a decision. Thick glass in the center, and the rest of the screen darkens underneath."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import CompWire from "../../../components/CompWire.jsx";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage">
+  <div class="dlg-demo g grosso">
+    <div class="bd"><h2>Delete the project?</h2><p>Finance App and its 29 tasks are gone for good. This can't be undone.</p></div>
+    <div class="ft"><button class="btn gh">Cancel</button><button class="btn dng">Delete project</button></div>
+  </div>
+</div>
+<div class="bar"><button class="btn pri p" data-open-dlg="dlg1"><i data-ic="app-window"></i>Open a real dialog</button></div>
+</div>
+
+<dialog class="dlg g grosso" id="dlg1" aria-labelledby="dlg1t">
+  <div class="bd"><h2 id="dlg1t">Leave without saving?</h2><p>The changes on this screen will be lost.</p></div>
+  <div class="ft"><button class="btn gh" data-close autofocus>Keep editing</button><button class="btn pri" data-close>Leave without saving</button></div>
+</dialog>
+
+## When to use
+
+- Confirming something that can't be undone: deleting, leaving without saving, paying.
+- A short question that blocks the next step.
+- Long forms or content: use a screen or a panel, not a dialog.
+
+## Anatomy and behavior
+
+- Thick glass, 440 px wide, 12 px corner; background darkened to 50% with a 2 px blur.
+- Enters with the soft spring, growing from 96%.
+- A title that is the question; text that states the consequence; buttons that name the action ("Delete project", not "OK").
+- The dangerous action sits on the right, in red, and focus starts on Cancel.
+- Esc and Cancel close it. Clicking outside closes it only when nothing is lost.
+
+## Code
+
+<CodeTabs id="dl-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `.mkConfirm("Delete the project?", isPresented: $confirm, message: "This can't be undone.") {
+  MkButton("Delete project", style: .danger) { deleteProject() }
+}` },
+  { label: "Compose", lang: "kotlin", code: `if (confirm) MkDialog(
+    title = "Delete the project?", text = "This can't be undone.",
+    confirm = { MkButton("Delete project", style = MkButtonStyle.Danger, onClick = ::deleteProject) },
+    dismiss = { MkButton("Cancel", style = MkButtonStyle.Ghost) { confirm = false } },
+)` },
+  { label: "Web Components", lang: "js", code: `import { confirm } from "@maktub/web";
+if (await confirm({ title: "Delete the project?", text: "This can't be undone.", action: "Delete project", danger: true })) deleteProject();` },
+  { label: "CSS", lang: "html", code: `<dialog class="dlg g grosso" aria-labelledby="t">
+  <div class="bd"><h2 id="t">Delete the project?</h2><p>This can't be undone.</p></div>
+  <div class="ft"><button class="btn gh">Cancel</button><button class="btn dng">Delete project</button></div>
+</dialog>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `title` | text | — | The question |
+| `text` | text | — | The consequence |
+| `action` | text | — | Action label |
+| `danger` | boolean | `false` | Action in red |
+
+## Accessibility
+
+- Native `<dialog>` with `showModal()`: focus stays trapped and returns to the button that opened it.
+- Title tied in with `aria-labelledby`.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Buttons with a verb | "Yes" and "No" |
+| One dialog at a time | A dialog that opens another dialog |
+
+<CompWire />

@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <!-- aplica o último tema antes de desenhar, pra não piscar -->
   <script>
+    if (location.pathname === "/en" || location.pathname.startsWith("/en/")) document.documentElement.lang = "en";
     try {
       const d = JSON.parse(localStorage.getItem("mk-site-vars") || "null");
       if (d && !(d.auto && matchMedia("(prefers-color-scheme: dark)").matches !== (d.sc === "dark"))) {

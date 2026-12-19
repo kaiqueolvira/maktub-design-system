@@ -1,0 +1,73 @@
+---
+title: Color
+section: Foundations
+lead: Mocha in dark, Latte in light, the system color as the accent and Sky when there is none. Every pair of colors passes the contrast ruler.
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import PaletteLive from "../../../components/PaletteLive.jsx";
+import { SYSTEM_COLOR } from "../../../data/samples.js";
+import THEME from "../../../generated/theme.json";
+
+## The current theme
+
+These are the colors the site is using right now. Change the theme with the palette button at the top of the page and they change here too.
+
+<PaletteLive />
+
+## The default
+
+- **Automatic theme.** Catppuccin **Mocha** when the system is dark, **Latte** when it is light. It switches instantly if the person changes it.
+- **Accent color.** The system's highlight color, when the device has one. Without it, **Sky**.
+- **Options.** Macchiato and Frappé, the extras (Ubuntu, light Aero and Phosphor), 12 famous VS Code themes and the custom palette maker.
+
+## System color
+
+Android, Windows, Mac and GNOME let the person pick a highlight color. Maktub uses that color as the accent and as the background color. First it adjusts it to be legible: it lightens it in Mocha and darkens it in Latte until it passes 4.5:1 against the background, and the text on top of it also passes 4.5:1.
+
+| Where | Where it comes from | Without a system color |
+|---|---|---|
+| Android 12 or newer | Material You | Android 11 or older: Sky |
+| Windows 10 and 11 | Windows accent color | — |
+| Mac | `NSColor.controlAccentColor` | — |
+| Linux (GNOME 47+) | `org.freedesktop.appearance` portal | Old versions: Sky |
+| iPhone and iPad | Does not exist | Always Sky |
+| Web | CSS color `AccentColor` | Browser that hides the color: Sky |
+
+<CodeTabs items={SYSTEM_COLOR} id="syscolor" />
+
+## The 14 tones
+
+In Latte each tone uses a darker version, so it passes 4.5:1 as text and with white text on top.
+
+<table>
+  <thead><tr><th>Tone</th><th>Mocha</th><th>Latte</th></tr></thead>
+  <tbody>
+    {THEME.accents.map((a) => (
+      <tr>
+        <td>{a.n}</td>
+        <td><span style={`display:inline-block;width:14px;height:14px;border-radius: calc(4px * var(--g2));vertical-align:-2px;margin-right:8px;background:${a.dark}`}></span><code>{a.dark}</code></td>
+        <td><span style={`display:inline-block;width:14px;height:14px;border-radius: calc(4px * var(--g2));vertical-align:-2px;margin-right:8px;background:${a.light}`}></span><code>{a.light}</code></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Background color
+
+Separate from the accent. It paints the lava, the bubble rays and the LCD without touching the buttons. With no choice, it follows the accent; it can also follow the system color.
+
+## Events
+
+The background reacts to what happens: **green** when it works, **red** when it fails, **yellow** for a warning. Each palette uses its own green, red and yellow. The color lasts 2.4 s and fades back.
+
+<div class="evbar"><button data-ev="ok">It worked</button><button data-ev="err">It failed</button><button data-ev="warn">Warning</button></div>
+
+## The ruler
+
+| What | Minimum |
+|---|---|
+| Text and soft text against background and surfaces | 4.5:1 |
+| Text on top of the accent color | 4.5:1 |
+| Accent color used as text | 4.5:1 |
+| Icons, field borders and highlights | 3:1 |
+| Text directly on the live background | 4.5:1, with the protective shadow |

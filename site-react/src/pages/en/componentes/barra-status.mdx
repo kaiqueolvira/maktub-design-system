@@ -1,0 +1,63 @@
+---
+title: Status bar
+section: Components
+lead: "The thin strip at the bottom of the window, vim style: mode, context and what is going on, in Mono. It is one of Maktub's special touches."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import CompWire from "../../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="display:block">
+  <div style="width:min(640px,100%);border-radius:var(--r);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)">
+    <div style="height:90px;background:var(--solid);display:grid;place-items:center;color:var(--mute);font-size:14px">App content</div>
+    <div class="sbar" role="status"><span class="m">NORMAL</span><span class="b">main</span><span>Finance App</span><span class="sp"></span><span class="ok">● synced</span><span>UTF-8</span><span class="b">72%</span></div>
+  </div>
+</div>
+</div>
+
+## When to use
+
+- Desktop and tablet apps with a lot of context: editors, dashboards, tools.
+- On the phone, only in tool apps; the rest use the system bar.
+- It is not the place for an important action: it is corner information.
+
+## Anatomy and behavior
+
+- 26 px tall, 12 px Mono, on background 2 with a line on top.
+- The first block is the mode, in the accent color; the others are pills at 8% of the text color.
+- Left: where the person is. Right: state (synced, error, language, progress).
+- The state can change color (green, red) along with the background events.
+
+This site's footer is a real status bar: look at the bottom.
+
+## Code
+
+<CodeTabs id="st-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkStatusBar {
+  MkStatusSegment("NORMAL", style: .mode)
+  MkStatusSegment(projeto.nome)
+  Spacer()
+  MkStatusSegment("synced", state: .ok)
+}` },
+  { label: "Compose", lang: "kotlin", code: `MkStatusBar(start = { MkStatusMode("NORMAL"); Text(projeto.nome) }, end = { MkStatusState("synced", ok = true) })` },
+  { label: "Rust", lang: "rust", code: `MkStatusBar { mode: "NORMAL"; left: [projeto.nome]; right: ["synced", "UTF-8"]; }` },
+  { label: "Web Components", lang: "html", code: `<mk-statusbar>
+  <span slot="mode">NORMAL</span>
+  <span>Finance App</span>
+  <span slot="end" state="ok">synced</span>
+</mk-statusbar>` },
+  { label: "CSS", lang: "html", code: `<div class="sbar"><span class="m">NORMAL</span><span>Finance App</span><span class="sp"></span><span class="ok">● synced</span></div>` }
+]} />
+
+## Accessibility
+
+- It is a `role="status"` region: state changes are read without interrupting.
+- The bar's text passes 4.5:1, even when small.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Short, useful information | Buttons hidden in the bar |
+
+<CompWire />

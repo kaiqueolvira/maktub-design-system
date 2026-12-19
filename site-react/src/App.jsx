@@ -8,7 +8,8 @@ import StatusBar from "./components/StatusBar.jsx";
 import Prompt from "./components/Prompt.jsx";
 import Docs from "./components/Docs.jsx";
 import Home from "./Home.jsx";
-import { PAGES, READY } from "./data/nav.js";
+import HomeEn from "./HomeEn.jsx";
+import { langOf, pagesFor, t } from "./i18n.js";
 import { initShell } from "./scripts/ui.js";
 import { initPage } from "./scripts/page.js";
 import { paint } from "./scripts/icons.js";
@@ -26,7 +27,12 @@ const retry = (href, load) => () => load().then((m) => { sessionStorage.removeIt
 const PAGE = Object.fromEntries(Object.entries(LOADERS).map(([href, load]) => [href, lazy(() => retry(href, load)().then((m) => ({
   default: () => <Docs {...m.frontmatter}><m.default /></Docs>,
 })))]));
+// as páginas dos dois idiomas: /x/ em português e /en/x/ em inglês
+const PAGES = [...pagesFor("pt"), ...pagesFor("en")];
 const META = Object.fromEntries(PAGES.map((p) => [p.href, p]));
+const LANG = langOf(location.pathname); // a troca de idioma recarrega a página
+const L = t(LANG);
+const READY = pagesFor(LANG).filter((p) => p.pronto);
 const norm = (p) => (p.endsWith("/") ? p : p + "/");
 
 function MdxPage({ href }) {
@@ -34,7 +40,7 @@ function MdxPage({ href }) {
   const m = META[href] ?? {};
   // o título e o resumo vêm do frontmatter; enquanto carrega, usa o que está no mapa do site
   return (
-    <Suspense fallback={<Docs title={m.t} section={m.sec} lead={m.d}><p className="mute">Carregando…</p></Docs>}>
+    <Suspense fallback={<Docs title={m.t} section={m.sec} lead={m.d}><p className="mute">{LANG === "en" ? "Loading…" : "Carregando…"}</p></Docs>}>
       <C />
     </Suspense>
   );
@@ -48,8 +54,8 @@ class Guard extends Component {
   render() {
     if (!this.state.err) return this.props.children;
     return (
-      <Docs title="Esta página quebrou" section="Maktub" lead="Algo no conteúdo deu erro ao desenhar.">
-        <div className="alert" role="alert"><i data-ic="x-circle"></i><div><b>Erro</b><p><code>{String(this.state.err.message || this.state.err)}</code></p></div></div>
+      <Docs title={LANG === "en" ? "This page broke" : "Esta página quebrou"} section="Maktub" lead={LANG === "en" ? "Something in the content failed to render." : "Algo no conteúdo deu erro ao desenhar."}>
+        <div className="alert" role="alert"><i data-ic="x-circle"></i><div><b>{LANG === "en" ? "Error" : "Erro"}</b><p><code>{String(this.state.err.message || this.state.err)}</code></p></div></div>
       </Docs>
     );
   }
@@ -58,13 +64,18 @@ class Guard extends Component {
 function Soon({ href }) {
   const p = META[href];
   return (
-    <Docs title={p.t} section={p.sec} lead="Esta página ainda está sendo escrita.">
-      <p>Ela entra numa das próximas versões do site. Enquanto isso, dá pra ver o que já está pronto:</p>
+    <Docs title={p.t} section={p.sec} lead={LANG === "en" ? "This page is still being written." : "Esta página ainda está sendo escrita."}>
+      <p>{LANG === "en" ? "It comes in one of the next versions of the site. Meanwhile, here is what is ready:" : "Ela entra numa das próximas versões do site. Enquanto isso, dá pra ver o que já está pronto:"}</p>
       <ul>{READY.map((r) => <li key={r.href}><a href={r.href}>{r.t}</a> <span className="mute">· {r.sec}</span></li>)}</ul>
     </Docs>
   );
 }
 function NotFound() {
+  if (LANG === "en") return (
+    <Docs title="Page not found" section="Maktub" lead="This address does not exist on the site.">
+      <p>Use the Prompt (<kbd>Ctrl K</kbd>) to find what you are looking for, or go back <a href="/en/">home</a>.</p>
+    </Docs>
+  );
   return (
     <Docs title="Página não encontrada" section="Maktub" lead="Esse endereço não existe no site.">
       <p>Use o Prompt (<kbd>Ctrl K</kbd>) pra achar o que procura, ou volte pro <a href="/">início</a>.</p>
@@ -77,7 +88,7 @@ export default function App() {
   const nav = useNavigate();
   const here = norm(loc.pathname);
   const main = useRef(null);
-  const section = here === "/" ? "Maktub" : META[here]?.sec ?? "Maktub";
+  const section = here === "/" || here === "/en/" ? "Maktub" : META[here]?.sec ?? "Maktub";
 
   // moldura pronta: liga painel de tema, menu e Prompt uma vez
   useEffect(() => { initShell(); }, []);
@@ -87,7 +98,7 @@ export default function App() {
     const go = (e) => {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = e.target.closest("a[href]");
-      if (!a || a.target || a.hasAttribute("download")) return;
+      if (!a || a.target || a.hasAttribute("download") || a.hasAttribute("data-reload")) return;
       const u = new URL(a.href, location.href);
       if (u.origin !== location.origin || /\.[a-z0-9]+$/i.test(u.pathname)) return;
       e.preventDefault();
@@ -113,7 +124,7 @@ export default function App() {
   }, [here]);
   useEffect(() => {
     const t = META[here]?.t;
-    document.title = here === "/" ? "Maktub: sóbrio na interface, vivo no fundo" : t ? `${t} · Maktub` : "Maktub";
+    document.title = here === "/" || here === "/en/" ? L.tagline : t ? `${t} · Maktub` : "Maktub";
     // o conteúdo pode chegar depois (página carregando): repete quando mudar
     const run = () => { if (main.current) { initPage(main.current); paint(main.current); } };
     run();
@@ -125,11 +136,12 @@ export default function App() {
 
   return (
     <>
-      <a className="skip" href="#conteudo">Pular pro conteúdo</a>
+      <a className="skip" href="#conteudo">{L.skip}</a>
       <TopBar section={section} />
       <main id="conteudo" ref={main}>
         <Guard k={here}><Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/en/" element={<HomeEn />} />
           {PAGES.map((p) => <Route key={p.href} path={p.href} element={PAGE[p.href] ? <MdxPage href={p.href} /> : <Soon href={p.href} />} />)}
           <Route path="*" element={<NotFound />} />
         </Routes></Guard>

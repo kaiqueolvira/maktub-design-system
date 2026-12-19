@@ -1,0 +1,66 @@
+---
+title: Top bar
+section: Components
+lead: "The bar at the top of the screen, in thin glass. It carries the title, back and up to three actions."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import CompWire from "../../../components/CompWire.jsx";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:14px;width:min(560px,100%)">
+    <div class="g fino mkbar"><button class="btn gh ico" aria-label="Back"><i data-ic="caret-left"></i></button><b>Finance App</b><span class="sp"></span><button class="btn gh ico" aria-label="Search"><i data-ic="magnifying-glass"></i></button><button class="btn gh ico" aria-label="More options"><i data-ic="dots-three"></i></button></div>
+    <div class="g fino mkbar"><b style="font-size:22px">Projects</b><span class="sp"></span><button class="btn pri p"><i data-ic="plus"></i>New</button></div>
+  </div>
+</div>
+</div>
+
+<style>{`.mkbar{display:flex;align-items:center;gap:6px;height:52px;padding:0 8px 0 10px;border-radius:var(--rb)}.mkbar b{padding-left:4px}.mkbar .sp{flex:1}`}</style>
+
+## When to use
+
+- On every screen that is not a tab's home: title and back.
+- On the home screen, the large title and the main action.
+
+## Anatomy and behavior
+
+- Thin glass, 52 px tall (56 on Android), fixed at the top.
+- When scrolling, the large title shrinks into the bar, with the soft spring.
+- At most 3 actions on the right; the rest go into the more options menu.
+- On Mac and Windows, the bar merges with the window's title bar.
+
+## Code
+
+<CodeTabs id="bs-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `NavigationStack {
+  ProjetosView()
+    .navigationTitle("Projects")
+    .toolbar { MkButton("New", icon: .plus, style: .primary) { novo() } }
+}
+.mkToolbarGlass()` },
+  { label: "Compose", lang: "kotlin", code: `Scaffold(topBar = { MkTopBar(title = "Projects", navigationIcon = { MkBack(onBack) }, actions = { MkIconButton(Ph.MagnifyingGlass, "Search") {} }) }) { ... }` },
+  { label: "Web Components", lang: "html", code: `<mk-bar title="Finance App" back>
+  <mk-button slot="end" icon="magnifying-glass" label="Search"></mk-button>
+</mk-bar>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `title` | text | — | Title |
+| `back` | boolean | `false` | Shows back |
+| `large` | boolean | `false` | Large title that shrinks on scroll |
+
+## Accessibility
+
+- It is a `header` with the title as the screen's `h1`.
+- Back is called "Back", not "arrow".
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| One clear main action | Five icons in a row |
+
+<CompWire />

@@ -1,0 +1,64 @@
+---
+title: Breadcrumb
+section: Components
+lead: "Shows where the person is inside a deep hierarchy and lets them go back to any level with one click."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import CompWire from "../../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <nav aria-label="Breadcrumb">
+    <ol class="trail">
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Finance App</a></li>
+      <li><a href="#">Screens</a></li>
+      <li><span aria-current="page">Monthly summary</span></li>
+    </ol>
+  </nav>
+</div>
+</div>
+
+## When to use
+
+- Hierarchies of three levels or more: folders, settings, documentation.
+- With two levels, the back button in the top bar is enough.
+- On a phone, it shows only the level above, like a back button with a name.
+
+## Anatomy and behavior
+
+- 14 px text in the soft text color, separated by `/` in Mono, like a terminal path.
+- The last level is the current page, in weight 500 and without a link.
+- Long breadcrumbs hide the middle in a "…" that opens the list.
+
+## Code
+
+<CodeTabs id="tr-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkBreadcrumb(path: ["Projects", "Finance App", "Screens"], current: "Monthly summary") { nivel in ir(nivel) }` },
+  { label: "Compose", lang: "kotlin", code: `MkBreadcrumb(path = listOf("Projects", "Finance App", "Screens"), current = "Monthly summary", onNavigate = ::ir)` },
+  { label: "Web Components", lang: "html", code: `<mk-trail>
+  <a href="/projetos">Projects</a>
+  <a href="/projetos/financeiro">Finance App</a>
+  <span>Monthly summary</span>
+</mk-trail>` },
+  { label: "CSS", lang: "html", code: `<nav aria-label="Breadcrumb">
+  <ol class="trail">
+    <li><a href="/projetos">Projects</a></li>
+    <li><span aria-current="page">Monthly summary</span></li>
+  </ol>
+</nav>` }
+]} />
+
+## Accessibility
+
+- It is a `nav` with a name and an ordered list.
+- The current level has `aria-current="page"`.
+- The separators are decorative and are not read.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Names that match the page titles | Use the breadcrumb as the only navigation |
+
+<CompWire />

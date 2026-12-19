@@ -1,0 +1,107 @@
+---
+title: Notifications and events
+section: Patterns
+lead: "Three ways to let people know, from calmest to strongest: the background changes color, a toast appears, a system notification plays. And saver mode, which calms everything down."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+
+<div class="preview wall" data-bubbles="10">
+<div class="stage" style="flex-direction:column;gap:12px">
+<div class="pnf-row">
+  <button class="btn sec glass g fino" data-ev="ok"><i data-ic="check-circle"></i>Background only</button>
+  <button class="btn sec glass g fino" id="pnfToast"><i data-ic="chat-centered-text"></i>Background and toast</button>
+  <button class="btn sec glass g fino" id="pnfErr"><i data-ic="x-circle"></i>It failed</button>
+</div>
+<div class="pnf-noti g grosso" role="img" aria-label="Example of a system notification">
+  <span class="pnf-app"><i data-ic="hammer"></i></span>
+  <span class="pnf-tx"><b>Build finished</b><span>Finance App is ready for iOS and Android.</span></span>
+  <small>now</small>
+</div>
+</div>
+</div>
+
+<div class="toasts" id="pnfToasts" role="status" aria-live="polite"></div>
+
+<style>{`
+.pnf-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pnf-noti{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:start;width:min(380px,100%);padding:12px 14px;border-radius:var(--rb)}
+.pnf-app{width:40px;height:40px;border-radius:var(--r);display:grid;place-items:center;font-size:22px;background:linear-gradient(in oklch, rgba(255,255,255,.3),transparent 55%),var(--accent);color:var(--on-accent)}
+.pnf-tx{display:grid;gap:2px;font-size:14px}
+.pnf-tx span{color:var(--mute)}
+.pnf-noti small{color:var(--mute);font-size:12px}
+.pnf-lv td:first-child{white-space:nowrap;font-weight:500}
+`}</style>
+
+## The ladder
+
+| Level | When | What happens |
+|---|---|---|
+| 1. Background only | Something small worked and the person is watching (saved, copied) | The background turns green for 2.4 s and goes back. Nothing else |
+| 2. Background and toast | The result needs a word (sent, published, failed) | A glass toast in the corner and the background together |
+| 3. System notification | Something the person left running has finished, with the app closed or in the background | The system notification, with the notification sound |
+
+- Go up a step only when the one below isn't enough.
+- Error from something the person did: level 2, with the red background and a toast saying what to do. If it blocks their work, an alert on the screen itself.
+- Warning (low battery, almost out of space): yellow background and a toast, no sound.
+
+## Sound and vibration
+
+| Moment | Sound | Vibration |
+|---|---|---|
+| Switch | Crystal click, if sound is on | Light |
+| Success | Two rising taps, if sound is on | Light |
+| Error | Two falling taps, if sound is on | Light, twice |
+| Notification | Always plays, at the system volume | The system's own |
+
+- Interface sound comes **off**. Only the notification plays by default.
+- The device's silent mode mutes everything, notifications included.
+- No looping sounds and no sounds for events the person didn't cause.
+
+## Saver mode
+
+- It turns on by itself at **20% battery or less when unplugged**, or with the system's saver mode on (Low Power on iPhone and Mac, Battery Saver on Android and Windows).
+- The background becomes the **LCD**: just the CRT lines over a gradient, with no animation.
+- Events still work: the LCD turns green, red or yellow for 2.4 s, without the animated glow.
+- Tell people once, with a warning toast: "Low battery: the background became the LCD to save power." Don't tell them again on the same charge.
+- When charging, the background the person picked comes back, with no notice.
+
+## Code
+
+<CodeTabs id="pnf-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `mk.event(.success)                                   // 1. background only
+mk.toast(.success, "Project published")               // 2. background and toast
+mk.toast(.error, "Couldn't publish", detail: "No connection",
+         action: ("Try again", publicar))
+MkNotification("Build finished", body: "Finance App is ready for iOS and Android.").send()  // 3.` },
+  { label: "Compose", lang: "kotlin", code: `mk.event(MkEvent.Success)
+mk.toast(MkEvent.Success, "Project published")
+mk.toast(MkEvent.Error, "Couldn't publish", detail = "No connection", action = "Try again" to ::publicar)
+MkNotification(context, "Build finished", "Finance App is ready for iOS and Android.").send()` },
+  { label: "Web Components", lang: "js", code: `import { event, toast, saver } from "@maktub/web";
+event("ok");                                          // 1. background only
+toast("ok", "Project published");                     // 2. background and toast
+saver.on("change", (ligado) => ligado && toast("warn", "Low battery", { detail: "The background became the LCD to save power" }));` },
+]} />
+
+## Accessibility
+
+- Color is never the only notice: the green background is an extra, and anyone who needs confirmation gets a toast.
+- Toasts in an `aria-live="polite"` region; errors that block work in `role="alert"`.
+- With reduced motion, the background changes color without the animated glow.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Background only for small things | A toast for every click |
+| A notification for what the person left running | An advertising notification |
+| Tell about saver mode once | Tell every minute |
+
+<script>{`
+const P={ok:["check-circle","Project published","Finance App"],err:["x-circle","Couldn't publish","No connection. Try again in a moment"]};
+const show=k=>{const [ic,t,d]=P[k];const el=document.createElement("div");el.className="toast g grosso";el.innerHTML='<i data-ic="'+ic+'" style="--c:var(--'+k+')"></i><span class="tx">'+t+'<small>'+d+'</small></span>';
+ const box=document.getElementById("pnfToasts");box.append(el);while(box.children.length>3)box.firstChild.remove();
+ const ev=document.createElement("button");ev.hidden=true;ev.dataset.ev=k;document.body.append(ev);ev.click();ev.remove();setTimeout(()=>el.remove(),4000)};
+document.getElementById("pnfToast").addEventListener("click",()=>show("ok"));
+document.getElementById("pnfErr").addEventListener("click",()=>show("err"));
+`}</script>

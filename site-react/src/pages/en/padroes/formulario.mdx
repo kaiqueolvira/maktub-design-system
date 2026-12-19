@@ -1,0 +1,123 @@
+---
+title: Form
+section: Patterns
+lead: Fields in one column, label on top, error below and a single primary button. The form is solid; glass stays out.
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+
+<div class="preview"><div class="stage" style="display:block">
+<form class="pf-form card" id="pfForm" novalidate>
+  <h3>New project</h3>
+  <div class="field"><label for="pfNome">Project name</label><div class="inp"><i data-ic="folder-simple"></i><input id="pfNome" placeholder="Finance App" autocomplete="off" /></div></div>
+  <div class="field" id="pfMailF"><label for="pfMail">Owner's email</label><div class="inp"><i data-ic="at"></i><input id="pfMail" type="email" placeholder="name@company.com" aria-describedby="pfMailE" /></div><small id="pfMailE">Only used for project notices.</small></div>
+  <div class="field"><label for="pfDesc">Description <span class="pf-opt">(optional)</span></label><textarea class="inp" id="pfDesc" rows="3" placeholder="What it's for, in one sentence"></textarea></div>
+  <label class="cr"><input type="checkbox" class="ck" checked />Notify me when the build finishes</label>
+  <div class="pf-act">
+    <button type="button" class="btn gh">Cancel</button>
+    <button type="submit" class="btn pri"><i data-ic="plus"></i>Create project</button>
+  </div>
+</form>
+</div>
+<div class="bar"><span>Try it: leave the email without the domain and click Create project.</span></div>
+</div>
+
+<style>{`
+.pf-form{max-width:440px;margin:0 auto;gap:16px}
+.pf-form h3{font-size:20px}
+.pf-opt{color:var(--mute);font-weight:400}
+.pf-act{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+`}</style>
+
+## When to use
+
+- Creating or editing something with more than one piece of data: a project, an account, a setting.
+- With a single field (search, rename), you don't need a form: the field and a button are enough.
+- To pick an option that applies right away, use a switch, not a form with Save.
+
+## The recipe
+
+1. **Title** at 20 px, saying what will happen: "New project", not "Form".
+2. **Fields in a single column**, in the order people think about them. 16 px between fields, 8 px between the label and the box.
+3. **Label on top, always visible.** Optional fields are marked; required ones don't need an asterisk when almost everything is required.
+4. **Help below** only when it clears up a real doubt.
+5. **Buttons at the end, on the right:** the primary last ("Create project"), the ghost before it ("Cancel"). One primary per form.
+6. Everything on a solid surface, 12 px corner for a panel or 8 px for a card. Glass only if the form is inside a dialog.
+
+## Validation
+
+- Check the field **when the person leaves it**, not on every keystroke.
+- On submit, check everything, put focus on the **first** field with an error and show the message below it.
+- The message says how to fix it: "The domain after the @ is missing.", never "Invalid email".
+- It worked: success toast, the background turns green for 2.4 s and a light vibration. It failed on the server: the form stays as it is, with the data, and an alert on top.
+- The primary button is never disabled while waiting for the form to be right: the person clicks and finds out what's missing.
+
+## Texts
+
+| Instead of | Use |
+|---|---|
+| Submit | Create project |
+| Required field | Write the project name |
+| Invalid email | The domain after the @ is missing |
+| Error saving | Couldn't save. Check your connection and try again |
+
+## Code
+
+<CodeTabs id="pf-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Form {
+  MkTextField("Project name", text: $nome, icon: .folderSimple)
+  MkTextField("Owner's email", text: $email, error: erroEmail)
+  Toggle("Notify me when the build finishes", isOn: $avisar).toggleStyle(.mkCheckbox)
+}
+.formStyle(.maktub)
+.toolbar {
+  Button("Cancel") { fechar() }.buttonStyle(.maktub(.ghost))
+  Button("Create project", systemImage: "plus") { criar() }.buttonStyle(.maktub(.primary))
+}` },
+  { label: "Compose", lang: "kotlin", code: `Column(verticalArrangement = Arrangement.spacedBy(Mk.space16)) {
+    MkTextField(value = nome, onValueChange = { nome = it }, label = "Project name", icon = Ph.FolderSimple)
+    MkTextField(value = email, onValueChange = { email = it }, label = "Owner's email", error = erroEmail)
+    MkCheckbox(checked = avisar, onCheckedChange = { avisar = it }, label = "Notify me when the build finishes")
+    Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(Mk.space8)) {
+        MkButton(onClick = { fechar() }, variant = MkVariant.Ghost) { Text("Cancel") }
+        MkButton(onClick = { criar() }, variant = MkVariant.Primary) { Text("Create project") }
+    }
+}` },
+  { label: "Web Components", lang: "html", code: `<form class="card">
+  <mk-field label="Project name" icon="folder-simple" required></mk-field>
+  <mk-field label="Owner's email" type="email" help="Only used for project notices."></mk-field>
+  <mk-checkbox checked>Notify me when the build finishes</mk-checkbox>
+  <mk-button variant="ghost">Cancel</mk-button>
+  <mk-button variant="primary" type="submit" icon="plus">Create project</mk-button>
+</form>` },
+  { label: "React", lang: "tsx", code: `<form onSubmit={criar} className="card">
+  <Field label="Project name" icon="folder-simple" value={nome} onChange={setNome} />
+  <Field label="Owner's email" error={erroEmail} value={email} onChange={setEmail} />
+  <Checkbox checked={avisar} onChange={setAvisar}>Notify me when the build finishes</Checkbox>
+  <Button variant="ghost" onClick={fechar}>Cancel</Button>
+  <Button variant="primary" type="submit" icon="plus">Create project</Button>
+</form>` },
+]} />
+
+## Accessibility
+
+- Every field has a linked label; errors use `aria-invalid` and `aria-describedby`.
+- Enter submits; Tab follows the visual order.
+- After submitting with an error, focus goes to the first wrong field and the screen reader reads the message.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| One column, in the order people think | Side-by-side fields that have nothing to do with each other |
+| A button with a verb and an object | "OK", "Submit" |
+| Keep what the person typed when there's an error | Clear the form |
+
+<script>{`
+const f=document.getElementById("pfForm");
+f.addEventListener("submit",e=>{e.preventDefault();const m=document.getElementById("pfMail"),fl=document.getElementById("pfMailF"),s=document.getElementById("pfMailE");
+ const ok=/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(m.value);
+ fl.classList.toggle("err",!ok);m.setAttribute("aria-invalid",String(!ok));
+ s.textContent=ok?"Only used for project notices.":(m.value.includes("@")?"The domain after the @ is missing.":"Write the email with an @, like name@company.com.");
+ const ev=document.createElement("button");ev.hidden=true;ev.dataset.ev=ok?"ok":"err";document.body.append(ev);ev.click();ev.remove();
+ if(!ok)m.focus();});
+`}</script>

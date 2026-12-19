@@ -1,0 +1,64 @@
+---
+title: Search
+section: Components
+lead: "A field to search inside what is on the screen, with the magnifier, a clear button and the Prompt shortcut when the search is global."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import CompWire from "../../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:14px;width:min(420px,100%)">
+    <div class="inp" role="search"><i data-ic="magnifying-glass"></i><input type="search" aria-label="Search projects" placeholder="Search projects" value="fin" /><button class="btn gh ico p" aria-label="Clear search"><i data-ic="x"></i></button></div>
+    <button class="inp" style="cursor:pointer;color:var(--mute);font:inherit;border:0" onclick="document.getElementById('openPrompt').click()"><i data-ic="magnifying-glass"></i><span style="flex:1;text-align:left">Search everything</span><kbd>Ctrl K</kbd></button>
+  </div>
+</div>
+</div>
+
+## When to use
+
+- **Local search:** filters a list or table that is already on the screen, as you type.
+- **Global search:** a field that opens the Prompt, to search the whole app.
+- One search per screen, at the top of the content it filters.
+
+## Anatomy and behavior
+
+- Magnifier on the left; the clear X shows up when there is text.
+- Filters as you type, after a 150 ms wait; no search button.
+- No results: say what was searched and suggest clearing the filter (see [Empty, error and loading](/en/padroes/estados/)).
+- Esc clears the text; with an empty field, Esc drops the focus.
+
+## Code
+
+<CodeTabs id="bu-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `List(filtered) { ... }
+  .searchable(text: $query, prompt: "Search projects")   // with the Maktub look` },
+  { label: "Compose", lang: "kotlin", code: `MkSearchField(query = query, onQueryChange = { query = it }, placeholder = "Search projects")` },
+  { label: "Web Components", lang: "html", code: `<mk-search label="Search projects" for="lista-projetos"></mk-search>
+<mk-search global></mk-search>  <!-- opens the Prompt -->` },
+  { label: "CSS", lang: "html", code: `<div class="inp" role="search">
+  <i class="ph ph-magnifying-glass"></i>
+  <input type="search" aria-label="Search projects">
+</div>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `label` | text | — | Field name; becomes the placeholder |
+| `for` | id | — | List or table it filters |
+| `global` | boolean | `false` | Opens the Prompt instead of filtering |
+
+## Accessibility
+
+- `role="search"` on the container and a name on the field.
+- The number of results is announced after typing stops.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Filter as you type | A "Search" button next to the magnifier |
+
+<CompWire />

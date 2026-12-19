@@ -1,0 +1,77 @@
+---
+title: Sidebar
+section: Components
+lead: "The main navigation on the desktop and on a landscape tablet. A glass list with the app's sections, which collapses to icons only."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import CompWire from "../../../components/CompWire.jsx";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage" style="gap:20px;align-items:flex-start">
+  <nav class="g side-demo" aria-label="Example navigation">
+    <ul class="list" style="margin:0;background:none;box-shadow:none">
+      <li class="lh">App</li>
+      <li><a class="li" href="#"><i data-ic="house"></i>Home</a></li>
+      <li><a class="li" href="#" aria-current="true"><i data-ic="folder-simple"></i>Projects<span class="end">3</span></a></li>
+      <li><a class="li" href="#"><i data-ic="chart-line"></i>Reports</a></li>
+      <li class="sep" role="separator"></li>
+      <li><a class="li" href="#"><i data-ic="gear"></i>Settings</a></li>
+    </ul>
+  </nav>
+  <nav class="g side-demo mini" aria-label="Collapsed navigation">
+    <ul class="list" style="margin:0;background:none;box-shadow:none">
+      <li><a class="li" href="#" aria-label="Home" data-tip="Home"><i data-ic="house"></i></a></li>
+      <li><a class="li" href="#" aria-label="Projects" aria-current="true" data-tip="Projects"><i data-ic="folder-simple"></i></a></li>
+      <li><a class="li" href="#" aria-label="Reports" data-tip="Reports"><i data-ic="chart-line"></i></a></li>
+    </ul>
+  </nav>
+</div>
+</div>
+
+<style>{`.side-demo{width:230px;padding:6px;border-radius:var(--rb);align-self:stretch}.side-demo.mini{width:auto}.side-demo.mini .li{justify-content:center;padding:0;width:44px}`}</style>
+
+## When to use
+
+- Apps with 3 to 8 sections, from 840 px of width.
+- Below 840 px, it becomes the [tab bar](/en/componentes/barra-abas/) or a menu.
+
+## Anatomy and behavior
+
+- Regular glass, 240 px wide; collapsed, 64 px with icons and tooltips only.
+- Items from the [list](/en/componentes/lista/): the current section has an accent color background and a filled icon.
+- Group titles and separators organize; settings go at the end.
+- Collapsing and opening animates the width with the soft spring.
+
+## Code
+
+<CodeTabs id="bl-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `NavigationSplitView {
+  List(Secao.allCases, selection: $secao) { MkRow($0.nome, icon: $0.icone) }
+    .listStyle(.mkSidebar)
+} detail: { ... }` },
+  { label: "Compose", lang: "kotlin", code: `MkNavigationRail(selected = secao, onSelect = { secao = it }, items = Secao.entries, expanded = largura >= 840.dp)` },
+  { label: "Web Components", lang: "html", code: `<mk-sidebar>
+  <mk-row icon="house" href="/">Home</mk-row>
+  <mk-row icon="folder-simple" href="/projetos" current>Projects</mk-row>
+</mk-sidebar>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `collapsed` | boolean | `false` | Icons only |
+| `items` | list | — | The sections |
+
+## Accessibility
+
+- It is a `nav` with a name; the current section has `aria-current`.
+- When collapsed, each icon keeps its name for the screen reader.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Up to 8 sections | A sidebar and a tab bar at the same time |
+
+<CompWire />

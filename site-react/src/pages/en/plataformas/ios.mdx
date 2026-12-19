@@ -1,0 +1,81 @@
+---
+title: iPhone and iPad
+section: Platforms
+lead: SwiftUI underneath, the Maktub look on top. Gestures, back and menus follow iOS; the glass, the colors and the live background are Maktub's.
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+
+## Install
+
+<CodeTabs id="ios-install" items={[
+  { label: "Swift Package", lang: "swift", code: `// Package.swift
+.package(url: "https://github.com/maktub/maktub-swift", from: "0.1.0")
+// and in the target: .product(name: "Maktub", package: "maktub-swift")` },
+]} />
+
+Works from iOS and iPadOS 17. The same package serves the [Mac](/en/plataformas/mac/).
+
+## What changes in behavior
+
+| Topic | On iPhone and iPad |
+|---|---|
+| Back | Edge gesture and the `NavigationStack` back button |
+| Navigation | Tab bar at the bottom on iPhone; sidebar (`NavigationSplitView`) on iPad |
+| Menus | Native `Menu` and `contextMenu`, with Maktub glass |
+| Dialogs | Native `sheet` and `confirmationDialog`; the content uses Maktub components |
+| Prompt | ⌘K with a physical keyboard on iPad; on iPhone, through the search button, full screen |
+| Minimum touch target | **44 × 44 pt** |
+| Vibration | Light `sensoryFeedback` on the switch, on success and on error |
+
+## Native components underneath
+
+Maktub components are styles on top of SwiftUI controls, so screen reader, keyboard and Dynamic Type work with no extra effort.
+
+| Maktub | SwiftUI |
+|---|---|
+| Button | `Button` with `.buttonStyle(.maktub)` |
+| Switch | `Toggle` with `.toggleStyle(.maktub)` |
+| Text field | `TextField` |
+| List | `List` with `.listStyle(.maktub)` |
+| Toast | Custom overlay, announced with `AccessibilityNotification.Announcement` |
+
+## Glass and Liquid Glass
+
+- Maktub uses its own **Terminal glass** for everything that is its own.
+- Native **Liquid Glass** stays only where the system requires it: system bars, the tab bar and a few standard controls. You can't swap it, and it isn't worth fighting.
+- **Reduce transparency** (`accessibilityReduceTransparency`): the glass becomes solid and the live background stops.
+- **Increase contrast**: full border, no CRT lines and no grain.
+
+## System color
+
+iOS has no accent color chosen by the person and doesn't let the app read the tone of icons. So on iPhone and iPad the accent color is **always Sky** (`#89DCEB` in Mocha, `#006EAB` in Latte), unless the person picks another one inside the app.
+
+## Live background and battery
+
+- The lava and bubbles run on Metal, at 30 frames per second at most.
+- **Pauses on its own** when the app goes to the background, when the screen is covered by a full sheet and with **Reduce Motion**.
+- **Low Power Mode** (`ProcessInfo.processInfo.isLowPowerModeEnabled`): the background becomes the LCD, which doesn't animate. It comes back when the mode turns off.
+
+## In code
+
+<CodeTabs id="ios-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `import SwiftUI
+import Maktub
+
+@main
+struct MeuApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+                .maktub()            // Mocha/Latte theme from the system, Sky, lava
+                .mkPrompt(commands: comandos)
+        }
+    }
+}
+
+// the live background already listens to Low Power Mode; to read it by hand:
+let economia = ProcessInfo.processInfo.isLowPowerModeEnabled
+NotificationCenter.default.addObserver(
+    forName: .NSProcessInfoPowerStateDidChange, object: nil, queue: .main
+) { _ in MkWall.shared.saver = ProcessInfo.processInfo.isLowPowerModeEnabled }` },
+]} />

@@ -1,0 +1,64 @@
+---
+title: Mac
+section: Platforms
+lead: The same Swift package as the iPhone, with the Mac way of doing things. Windows, menu bar, shortcuts and the system accent color.
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+
+## Install
+
+<CodeTabs id="mac-install" items={[
+  { label: "Swift Package", lang: "swift", code: `// Package.swift
+.package(url: "https://github.com/maktub/maktub-swift", from: "0.1.0")` },
+]} />
+
+Works from macOS 14.
+
+## What changes in behavior
+
+| Topic | On Mac |
+|---|---|
+| Navigation | Sidebar (`NavigationSplitView`) and the window toolbar |
+| Menus | The system menu bar; every Prompt command is also in a menu |
+| Prompt | ⌘K opens in any window |
+| Pointer | Buttons, checkbox, switch, slider, fields and cards get the glass ring on hover (the same one as keyboard focus) |
+| Size | Controls 28 to 32 pt tall, minimum click area of 24 pt |
+| Keyboard | Tab moves through every control; Esc closes dialogs and the Prompt |
+
+## Glass and Liquid Glass
+
+- Maktub Terminal glass on bars, custom menus, dialogs and toasts.
+- Native Liquid Glass only where the system requires it: the title bar, the standard toolbar and system controls.
+- **Reduce transparency** (`NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency`): solid glass and a still background.
+- **Increase contrast**: full border, no CRT and no grain.
+
+## System color
+
+The accent color picked in System Settings becomes the accent color and the default background color.
+
+- It comes from `NSColor.controlAccentColor`.
+- It changes on its own: Maktub listens to `NSSystemColorsDidChangeNotification`.
+- It's adjusted to pass 4.5:1: lighter in Mocha and darker in Latte, and the text on top of it passes too.
+- With the "Multicolor" color, the Mac returns blue. Maktub takes that blue as the person's choice.
+
+## Live background and battery
+
+- Lava and bubbles on Metal; they pause when the window is minimized, hidden or fully covered.
+- **Low Power Mode** (`ProcessInfo.processInfo.isLowPowerModeEnabled`): the background becomes the LCD.
+- **Reduce Motion**: the background stays still in place.
+
+## In code
+
+<CodeTabs id="mac-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `import AppKit
+import Maktub
+
+// the system color (Maktub already does this on its own)
+var cor = NSColor.controlAccentColor
+NotificationCenter.default.addObserver(
+    forName: NSColor.systemColorsDidChangeNotification, object: nil, queue: .main
+) { _ in cor = NSColor.controlAccentColor }
+
+WindowGroup { ContentView().maktub() }
+    .commands { MkPromptCommands() }   // ⌘K in the menu bar` },
+]} />

@@ -1,0 +1,70 @@
+---
+title: Glass and materials
+section: Foundations
+lead: Terminal glass has little blur, an accent-color border and CRT lines. It goes on what floats; content goes on solid.
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+
+## The materials
+
+<div class="mats wall" data-bubbles="10">
+  <div class="mat g fino"><h3>Thin</h3><p>Bars and small menus</p><code>blur 2 · 80%</code></div>
+  <div class="mat g"><h3>Regular</h3><p>The default: bars, toasts, panels</p><code>blur 4 · 88%</code></div>
+  <div class="mat g grosso"><h3>Thick</h3><p>Dialogs and the Prompt</p><code>blur 8 · 94%</code></div>
+  <div class="mat solido"><h3>Solid</h3><p>Content and reading</p><code>surface 100%</code></div>
+</div>
+
+<style>{`
+.mats{border-radius:var(--rb);padding:clamp(16px,4vw,32px);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.mat{min-height:160px;padding:16px;display:flex;flex-direction:column;gap:4px;border-radius:var(--rb)}
+.mat h3{font-size:20px;font-weight:700;margin:0}
+.mat p{font-size:14px;color:var(--mute)!important;margin:0}
+.mat code{margin-top:auto;font-size:13px;color:var(--mute)}
+.vtab td:first-child{white-space:nowrap}
+`}</style>
+
+## The recipe
+
+| Part | Value |
+|---|---|
+| Background | The palette surface at 80, 88 or 94% |
+| Blur | 2, 4 or 8 px, saturation 100% |
+| Border | 1 px in the accent color at 50% |
+| Glow | 28 px in the accent color at 14% |
+| CRT lines | White at 4%, 1 px every 3 px |
+| Grain | Fractal noise at 9%, on top |
+| Refraction and reflection | None |
+
+## Where to use it
+
+| Glass | Solid |
+|---|---|
+| Top bar and tab bar | Lists, cards and tables |
+| Menus, popovers and the Prompt | Long text and forms |
+| Dialogs and toasts | Any area with a lot of reading |
+| Buttons on top of the live background | Areas that scroll under other areas |
+
+**On Apple:** Maktub uses its own glass. Native Liquid Glass stays only where the system requires it (system bars and some controls).
+
+## Accessibility
+
+- **Reduce transparency:** glass becomes solid and the backgrounds stop.
+- **High contrast:** full border, no CRT lines and no grain.
+- Small text on top of glass gets one weight heavier.
+
+## In code
+
+<CodeTabs id="glass-code" items={[
+  { label: "CSS", lang: "css", code: `.barra {
+  background: color-mix(in oklch, var(--surf) 88%, transparent);
+  backdrop-filter: blur(4px);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent) 50%, transparent),
+              0 0 28px color-mix(in oklch, var(--accent) 14%, transparent);
+}
+/* or just: <nav class="g">, <div class="g fino">, <dialog class="g grosso"> */` },
+  { label: "SwiftUI", lang: "swift", code: `Toolbar { ... }
+  .mkGlass(.regular)   // becomes solid with "Reduce transparency"` },
+  { label: "Compose", lang: "kotlin", code: `Box(Modifier.mkGlass(MkGlass.Regular)) { ... }  // uses RenderEffect on Android 12+` },
+  { label: "Rust", lang: "rust", code: `// Windows 11: Mica/Acrylic underneath, Maktub's border and CRT on top
+MkGlass { thickness: regular; /* ... */ }` },
+]} />
