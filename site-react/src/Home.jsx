@@ -15,7 +15,7 @@ export default function Home() {
       <section className="hero wall" data-bubbles="18">
         <div className="wrap">
           <div className="onwall" style={{ maxWidth: 760 }}>
-            <h1>Maktub</h1>
+            <h1><span className="gota" aria-hidden="true"></span>Maktub</h1>
             <p className="lead">Um design system autoral pra iPhone, iPad, Mac, Android, Windows e web. Sóbrio na interface, vivo no fundo: vidro com alma de terminal na frente, lava lamp atrás.</p>
           </div>
           <div className="acts">

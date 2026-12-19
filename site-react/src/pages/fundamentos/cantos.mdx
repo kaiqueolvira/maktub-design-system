@@ -80,6 +80,8 @@ Todo canto do Maktub é **G2**. No canto comum (G1), a reta encontra um quarto d
 
 **Tudo que tem raio é G2, sem exceção:** botões, cards, campos, etiquetas, chips, pílulas (switch, progresso, slider) e até os círculos (avatar, bolinhas, rádio, a bolinha do switch). A pílula vira a cápsula contínua, como a do iOS, e o círculo vira o squircle, como o ícone de app.
 
+**Canto de dentro = canto de fora − vão.** Quando uma peça fica dentro de outra, o raio dela é o raio de fora menos o espaço entre as duas bordas, com o G2 já aplicado. Assim as duas curvas ficam paralelas. Um botão num trilho de 3 px usa `calc(var(--r) - 3px)`, não um token menor fixo.
+
 ## No código
 
 <CodeTabs id="rad-code" items={[
