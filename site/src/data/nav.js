@@ -45,6 +45,7 @@ export const NAV = [
       { t: "Etiqueta", href: "/componentes/etiqueta/", pronto: true, d: "Classificar e marcar situação" },
       { t: "Avatar", href: "/componentes/avatar/", pronto: true, d: "Foto ou iniciais com cor fixa" },
       { t: "Bloco de código", href: "/componentes/codigo/", pronto: true, d: "Código pra ler e copiar" },
+      { t: "Diagrama", href: "/componentes/diagrama/", pronto: true, d: "Arrastar, zoom e minimapa" },
       { t: "Toast", href: "/componentes/toast/", pronto: true, d: "Aviso em vidro que mexe no fundo" },
       { t: "Alerta", href: "/componentes/alerta/", pronto: true, d: "Mensagem que fica até resolver" },
       { t: "Diálogo", href: "/componentes/dialogo/", pronto: true, d: "Para tudo e pede uma decisão" },

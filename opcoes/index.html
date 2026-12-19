@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <style>
+/* barra de rolagem: fina de vidro (decidido) */::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 28%,transparent);border-radius:99px}::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--ink) 50%,transparent)}@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}}
+
 :root{--g2:1;--corner:round}
 @supports (corner-shape:superellipse(2)){:root{--g2:1.6;--corner:superellipse(1.78)}}
 /* canto contínuo (G2) em tudo; círculos e pílulas ficam redondos */
@@ -391,7 +393,6 @@ button{font:inherit;color:inherit}
 <header class="band top">
   <h1>Monte o Maktub por partes</h1>
   <p class="lead">Cada linha tem opções. Clica na que você gostar e a prévia junta tudo. As amostras de cada linha já usam o que você escolheu nas outras. No fim, copia suas escolhas e me manda.</p>
-  <p class="lead" style="margin-top:10px"><b>Novo pra escolher:</b> <a href="#c-scr">barra de rolagem</a> e <a href="#c-zoom">controle de diagrama</a>, logo abaixo do "Já decidido".</p>
   <div class="presets" id="presets"><span>Começar de um estilo:</span></div>
 </header>
 
@@ -496,18 +497,10 @@ const CATS=[
 {id:"pil",fixed:1,t:"Etiquetas",d:"Decidido.",o:[
  {n:"Mono",s:"Maiúsculas em mono, canto de 4 px, como no terminal",k:"5"}
 ]},
-{id:"scr",t:"Barra de rolagem",d:"A barra que aparece quando o conteúdo passa do tamanho, em pé e deitada. Rola a amostra pra sentir.",o:[
- {n:"Fina de vidro",s:"6 px, translúcida na cor do texto, fica mais forte com o mouse",k:"1"},
- {n:"Some quando parada",s:"Só aparece com o mouse em cima; em cima dela engrossa e pega a cor principal",k:"2"},
- {n:"Na cor principal",s:"Puxador de gel na cor principal sobre um trilho bem leve",k:"3"},
- {n:"Terminal",s:"Trilho pontilhado e puxador quadrado com contorno na cor principal",k:"4"},
- {n:"Trilho aparente",s:"Trilho de canto G2 com linha fina e o puxador dentro dele",k:"5"}
+{id:"scr",fixed:1,t:"Barra de rolagem",d:"Decidido.",o:[
+ {n:"Fina de vidro",s:"6 px, translúcida na cor do texto, fica mais forte com o mouse",k:"1"}
 ]},
-{id:"zoom",t:"Controle de diagrama",d:"O controle de mover e dar zoom, como o de diagrama no README do GitHub. Clica nos botões e arrasta o desenho.",o:[
- {n:"Cruz (como no GitHub)",s:"Setas em cruz com o voltar no meio e o zoom do lado; tela cheia no canto",k:"1"},
- {n:"Barra de vidro",s:"Uma barrinha de vidro embaixo: menos, porcentagem, mais, voltar e tela cheia",k:"2"},
- {n:"Linha de status",s:"Uma linha estilo terminal embaixo, com o modo e os comandos em mono",k:"3"},
- {n:"Coluna do lado",s:"Botões de vidro em pé na direita: mais, menos, centralizar e tela cheia",k:"4"},
+{id:"zoom",fixed:1,t:"Controle de diagrama",d:"Decidido.",o:[
  {n:"Minimapa",s:"Um mapinha do desenho com a área que aparece marcada, e o zoom embaixo",k:"5"}
 ]}
 ];
