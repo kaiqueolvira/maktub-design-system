@@ -87,7 +87,7 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
   - **Windows (Slint):** `corner_path(w, h, r)`, que vem no arquivo de tokens do Rust e vira o `commands` de um `Path`.
   - **Web:** `corner-shape: var(--corner)` junto do raio. Onde o navegador tem `corner-shape`, o raio cresce 1,6 × e o canto vira `superellipse(1.78)`, que passa pelo mesmo ponto do círculo na diagonal; onde não tem, fica o canto de círculo com o raio normal.
   - **FigCraft:** "corner smoothing" de 60%.
-  - **Tudo que tem raio é G2, pílulas também** (switch, barra de progresso, slider, chips, botões redondos): a pílula vira a cápsula contínua. Só o círculo perfeito (avatar, bolinhas, rádio, bolinha do switch) fica redondo, porque círculo não tem canto. Critério do kit.
+  - **Tudo que tem raio é G2, sem exceção:** pílulas (switch, progresso, slider, chips, botões redondos) viram a cápsula contínua e círculos (avatar, bolinhas, rádio, bolinha do switch) viram squircle. Critério do kit.
 
 ### Botão principal: Gel leve (decidido)
 - Corte de bala (os anos 2000 revisitados), com metade do brilho.

@@ -12,10 +12,8 @@
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0 }
 /* canto contínuo (G2) em tudo: onde o navegador tem corner-shape, todo canto vira superelipse (tokens.css aumenta os
-   raios na mesma conta). Círculos e pílulas continuam redondos. Sem corner-shape, fica o canto de círculo de sempre */
+   raios na mesma conta). Círculos e pílulas também: tudo que tem raio é G2. Sem corner-shape, fica o canto de círculo de sempre */
 :where(*, *::before, *::after) { corner-shape: var(--corner) }
-:where(.mdots i, .bub i, .bub i::after, .sw2::after, .ck.rd, .ck.rd::after, .tag .x, .av, .av img, .av .on, .term .hd i.d, .dot, .evbar button::before, .round) { corner-shape: round }
-:where(.tag.sq, .av.sq, .av.sq img) { corner-shape: var(--corner) }
 [hidden] { display: none !important }
 button { font: inherit; color: inherit }
 /* anel de vidro: o mesmo anel no foco do teclado e no mouse em cima de todo controle.
