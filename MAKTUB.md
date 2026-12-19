@@ -100,10 +100,10 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
 - **Variações:** primário, secundário, vidro, fantasma e perigo.
 
 ### Nota, ícone no cartão e etiquetas (decidido)
-Escolhidos entre 5 opções cada no escolhedor.
-- **Caixa de nota e alerta: faixa no topo.** Cartão comum (superfície 2, borda de 1 px da linha) com uma linha de luz de 2 px no topo, na cor principal (ou na cor do estado no alerta), que some nas pontas. Nada de barra colorida na esquerda.
-- **Ícone no cartão: plaquinha de gel.** Quadradinho de 40 px com canto contínuo de 6 px, cheio na cor principal com o brilho do botão primário (reflexo em cima, borda 1 px mais escura e sombra curta). O ícone usa a cor de texto da plaquinha. Nada de ícone solto em cima do título.
-- **Etiquetas: etiqueta G2.** Canto contínuo pequeno (6 px), fundo tingido, bolinha ou ícone na frente. Nunca pílula redonda. Pílula fica só pro que é controle redondo de verdade (switch, barra de progresso).
+Escolhidos entre 5 opções cada no escolhedor (na segunda rodada).
+- **Caixa de nota e alerta: Terminal.** Borda tracejada de 1 px na cor principal (ou na cor do estado no alerta) a 55–60%, fundo quase sem cor (texto a 4%), canto de 4 px. A nota é em Mono e começa com `›` na cor principal. O alerta mantém o ícone do estado e tem o título em Mono. Nada de barra colorida na esquerda.
+- **Ícone no cartão: na linha do título.** Sem caixa: o ícone fica do lado esquerdo do título, do tamanho dele (22 px) e na mesma cor. Nada de plaquinha nem de ícone solto em cima do título.
+- **Etiquetas: Mono.** Maiúsculas em Mono, 11 px, peso 600, espaçamento de 0,06 em, 22 px de altura e canto de 4 px. Fundo na cor do estado a 12–14%, e texto e ícone na cor do estado puxada pro texto (72%). Vale pra chips também. Nunca pílula redonda; pílula fica só pro switch e pra barra de progresso.
 
 ### Movimento: Mola suave (decidido)
 - `cubic-bezier(.34, 1.2, .64, 1)`, 420 ms, em tudo que se toca.
