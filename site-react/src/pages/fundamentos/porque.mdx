@@ -1,0 +1,143 @@
+---
+title: O porquê de cada escolha
+section: Fundamentos
+lead: Cada número do Maktub tem um motivo. Aqui está o motivo de cada um, separando o que vem de pesquisa e norma, o que segue a convenção das plataformas e o que é gosto, com a fonte de cada coisa.
+---
+
+## Como ler esta página
+
+Cada escolha leva um selo dizendo de onde vem o motivo:
+
+- **Evidência:** pesquisa publicada, norma (WCAG) ou um fato técnico que dá pra medir.
+- **Convenção:** o que as plataformas e a indústria já fazem. Seguir evita que a pessoa estranhe.
+- **Gosto:** escolha de identidade. Não tem estudo por trás, e tudo bem. Ela só não pode quebrar as outras duas.
+
+Quando gosto e evidência brigam, ganha a evidência. É o princípio 2: legível antes de bonito.
+
+## Cor
+
+| Escolha | Por quê | Selo |
+|---|---|---|
+| Texto a 4,5:1, ícones e cor principal a 3:1 | É o mínimo AA da WCAG. A norma explica que 4,5:1 compensa a perda de contraste de quem enxerga mais ou menos 20/40, comum com a idade. 3:1 é a régua da WCAG pra elementos gráficos e texto grande. [1] [2] | Evidência |
+| Conferido par a par, em todas as 19 paletas | Contraste só existe entre duas cores. Um texto que passa contra o fundo pode falhar contra a superfície do card. Foi assim que sete cores de evento reprovadas apareceram e foram corrigidas. | Evidência |
+| Mocha no escuro, Latte no claro, seguindo o sistema | Texto escuro sobre fundo claro é lido com menos erro em ambiente iluminado (estudo de Piepenbrock e outros, 2013). O escuro é melhor à noite e é a escolha que a pessoa já fez no aparelho. Seguir o sistema acerta os dois casos. [3] | Evidência |
+| Fundo quase preto (`#11111B`) e texto quase branco (`#CDD6F4`) | Branco puro sobre preto puro "vaza" e borra pra muita gente com astigmatismo. O guia de tema escuro do Material recomenda fundo cinza-escuro e cores menos saturadas pelo mesmo motivo. [4] | Convenção |
+| Catppuccin como paleta oficial | Tons pastel já pensados pra escuro e claro, com quatro sabores e uma comunidade enorme. Quem programa já conhece a paleta do editor e do terminal. | Gosto + Convenção |
+| Sky como cor principal padrão | Azul é a cor que as pessoas já leem como "dá pra clicar" (links). E o eixo azul–amarelo continua visível pra quem tem daltonismo vermelho–verde, que é cerca de 8% dos homens. [5] | Evidência |
+| Sky do Latte escurecido (`#006EAB`) | O Sky original do Latte (`#04A5E5`) não passa de 4,5:1 contra o fundo claro. A regra (4,5) venceu o tom original. | Evidência |
+| A cor do sistema vira a cor principal | A pessoa já escolheu essa cor no aparelho. O app combina com o resto do sistema e respeita uma preferência que já existe. | Convenção |
+| Cor do sistema ajustada até passar de 4,5:1 | Cor escolhida pela pessoa não é cor testada. O ajuste mantém o tom e garante a leitura. | Evidência |
+| Estado sempre com ícone e texto, nunca só cor | A WCAG proíbe passar informação só pela cor (1.4.1). O verde e o vermelho ajudam, mas não carregam a mensagem sozinhos. [6] | Evidência |
+
+## Tipografia
+
+| Escolha | Por quê | Selo |
+|---|---|---|
+| Ubuntu Sans | Fonte humanista, de aberturas largas, que segura a leitura em tamanhos pequenos e telas de baixa densidade. Tem licença livre, Mono no mesmo desenho e a herança Ubuntu que faz parte da origem do Maktub. | Evidência + Gosto |
+| Corpo 16/24 | 16 px é o padrão dos navegadores e o corpo do Material. Entrelinha de 1,5 é a recomendação da WCAG pra blocos de texto (1.4.8). [7] | Evidência |
+| Títulos com entrelinha 1,2 e −1% de espaço entre letras | Em tamanho grande, as letras parecem mais soltas do que são. Apertar compensa isso, como as fontes de sistema da Apple fazem com o tracking por tamanho. | Convenção |
+| Texto pequeno sobre vidro ganha um peso | Atrás do vidro sempre tem algo se mexendo, e esse ruído derruba o contraste real. Traço mais grosso devolve o que o fundo tirou. | Evidência |
+| Mono nos detalhes | Na Mono todo caractere tem a mesma largura: números alinham em coluna, código fica legível e a alma de terminal aparece onde faz sentido. | Evidência + Gosto |
+
+## Ícones
+
+| Escolha | Por quê | Selo |
+|---|---|---|
+| Phosphor | Mais de mil ícones, cada um em seis pesos desenhados sobre o mesmo esqueleto, mais o preenchido. A equação só funciona com uma biblioteca assim. | Evidência |
+| Peso calculado pela equação `t = s·(0,06 + 0,06·N) + 0,4` | O ícone deve ter o mesmo peso visual do texto ao lado. Peso fixo fica grosso demais perto de título leve e fino demais perto de texto pequeno. A equação liga o traço do ícone à haste da letra. | Evidência |
+| Negrito abaixo de 12 px | Traço com menos de 1 pixel vira cinza no antialiasing e perde contraste. Em tamanho pequeno, o peso mais grosso é o que continua nítido. | Evidência |
+| Selecionado = preenchido | O selecionado muda de forma, não só de cor. Assim funciona pra quem não distingue cores (WCAG 1.4.1). [6] | Evidência |
+
+## Espaço e grade
+
+| Escolha | Por quê | Selo |
+|---|---|---|
+| Grade de 4 px | Múltiplos de 4 dão pixel inteiro em todas as densidades comuns: 0,75×, 1,25×, 1,5×, 1,75×, 2×, 3× e 4× (4 × 1,25 = 5; 4 × 1,5 = 6). Sem meio pixel, sem borda borrada. | Evidência |
+| Quebras em 600, 840 e 1200 px | São as classes de janela do Material 3 (compacta, média, expandida, grande). Os mesmos números servem no Android e no resto. [8] | Convenção |
+| Toque mínimo de 44 pt (iOS) e 48 dp (Android) | É o que cada plataforma pede. Pela lei de Fitts, alvo maior é alvo mais rápido e com menos erro. 48 dp dá uns 9 mm, mais ou menos a ponta de um dedo. [9] [10] | Evidência + Convenção |
+
+## Cantos
+
+| Escolha | Por quê | Selo |
+|---|---|---|
+| Cantos arredondados (6, 8 e 12 px) | As pessoas preferem formas curvas a formas com quinas, que são lidas como mais agressivas (Bar e Neta, 2006). [11] | Evidência |
+| Raio maior conforme o tamanho | Raio fixo some num painel grande e engole um botão pequeno. A escala mantém a proporção. | Convenção |
+| Canto dentro de canto: raio de dentro = raio de fora − margem | É geometria: só assim as duas curvas ficam concêntricas e a distância entre elas fica igual em toda a volta. | Evidência |
+| Pílula só em etiquetas | Forma diferente pra papel diferente: quem vê uma pílula sabe que é etiqueta, não botão. | Convenção |
+
+## Vidro e materiais
+
+| Escolha | Por quê | Selo |
+|---|---|---|
+| Vidro só no que flutua, sólido no conteúdo | O vidro mostra camada: o que está por cima e é passageiro. O Fluent da Microsoft usa a mesma regra pro acrílico, que fica em superfícies temporárias. Texto longo em vidro cansa. [12] | Convenção |
+| Pouco blur (2 a 8 px) e fundo a 80–94% | Vidro muito transparente perde a leitura. Quando o Liquid Glass saiu, as críticas de legibilidade levaram a Apple a criar a opção "Tingido", mais opaca, no iOS 26.1. O Maktub já nasceu do lado opaco. [13] | Evidência |
+| Borda na cor principal | Com o vidro quase opaco, a borda colorida é o que separa a peça do fundo e mantém o elemento visível em qualquer paleta. | Gosto + Evidência |
+| Linhas de CRT a 4% | Textura de terminal fraca demais pra mexer no contraste do texto. | Gosto |
+| Granulado no fundo | Degradê suave em tela de 8 bits por canal mostra faixas. Ruído fino quebra essas faixas (dithering). Além de bonito, corrige um defeito. | Evidência |
+| Reduzir transparência deixa o vidro sólido; alto contraste deixa a borda cheia e tira CRT e granulado | Quem liga esses ajustes no sistema precisa deles. O sistema avisa, e o Maktub obedece. | Evidência |
+
+## Movimento
+
+| Escolha | Por quê | Selo |
+|---|---|---|
+| Mola suave, 420 ms, com um leve passar do ponto | Coisas físicas não param seco. A mola parece natural, e desde o iOS 17 o SwiftUI anima com mola por padrão. | Convenção |
+| 150 ms pra respostas secas | Abaixo de mais ou menos 0,1 s a resposta parece instantânea (Nielsen). 150 ms é rápido o bastante pra parecer reflexo e ainda dá pra ver. [14] | Evidência |
+| Sobe no mouse, encolhe pra 96% no clique | Todo gesto precisa de resposta (Norman). Sem ela, a pessoa clica de novo. | Evidência |
+| Movimento reduzido vira só fade de 150 ms | Movimento grande dá enjoo e tontura em quem tem distúrbio vestibular. A WCAG (2.3.3) e os sistemas oferecem esse ajuste. [15] | Evidência |
+| Sem brilho seguindo o cursor | Efeito que persegue o olho tira atenção do conteúdo (princípio 6). | Gosto |
+
+## Componentes
+
+| Escolha | Por quê | Selo |
+|---|---|---|
+| Botão principal em gel leve | O primário precisa ser a coisa mais diferente da tela. Item que se destaca é notado primeiro (efeito de isolamento, von Restorff). O gel é o jeito Maktub de destacar, com metade do brilho dos anos 2000 pra não exagerar. | Evidência + Gosto |
+| Um primário por área | Se dois gritam, nenhum é ouvido. Hierarquia exige um só no topo. | Convenção |
+| Anel de foco de 2 px a 2 px de distância | Visível em qualquer fundo e dentro do que a WCAG 2.2 pede pra aparência de foco (2.4.13). [16] | Evidência |
+| Prompt com Ctrl K | Reconhecer é mais fácil que lembrar (heurística de Nielsen). Digitar o que se quer e escolher na lista é mais rápido que procurar no menu. Ctrl K já é o atalho de Slack, Linear e GitHub. [17] | Evidência + Convenção |
+| Barra de status estilo vim | A primeira heurística de Nielsen é deixar o estado do sistema sempre visível. A barra faz isso com a cara de terminal. [17] | Evidência + Gosto |
+| A mesma cara, o comportamento de cada plataforma | A pessoa passa a maior parte do tempo em outros apps e espera que voltar, menus e gestos funcionem como lá (lei de Jakob). | Evidência |
+
+## Fundo vivo
+
+| Escolha | Por quê | Selo |
+|---|---|---|
+| Lava lamp como padrão | É a identidade: interface calma, fundo vivo. No máximo três cores vizinhas, coberto por vidro jateado, então o movimento fica no canto do olho e não na frente do texto. | Gosto |
+| Eventos mudam a cor do fundo por 2,4 s | A visão periférica é muito sensível a mudança de cor e de luz. Dá pra perceber o resultado sem olhar pra ele. Mas o evento nunca é o único aviso: vem sempre com um toast (WCAG 1.4.1). [6] | Evidência |
+| Texto direto no fundo vivo leva sombra escura | O fundo muda sem parar, e a sombra garante 4,5:1 em qualquer quadro da animação. | Evidência |
+| LCD automático com 20% de bateria fora da tomada | WebGL usa a GPU e gasta bateria. 20% é o mesmo ponto em que o iPhone oferece o modo de pouca energia e em que a economia de bateria do Windows liga por padrão. | Convenção |
+| Lava a 30 quadros, pausando fora da tela | Um fundo não precisa de 60 quadros. Metade dos quadros é metade do trabalho da GPU, e ninguém vê a diferença num movimento lento. | Evidência |
+
+## Som e vibração
+
+| Escolha | Por quê | Selo |
+|---|---|---|
+| Som desligado por padrão (menos a notificação) | Som que ninguém pediu incomoda e é a primeira coisa que as pessoas desligam. A notificação é a exceção porque precisa chamar quem não está olhando. | Convenção |
+| Vibração leve só no switch, no sucesso e no erro | Vibração em tudo vira ruído. Nos momentos de confirmação, ela avisa sem a pessoa olhar. | Convenção |
+
+## Tokens
+
+| Escolha | Por quê | Selo |
+|---|---|---|
+| Um JSON no formato do W3C Design Tokens gera CSS, Tailwind, Swift, Kotlin, Rust e o FigCraft | Uma fonte só não deixa as plataformas se desencontrarem. O arquivo segue a versão estável 2025.10 do formato do Design Tokens Community Group do W3C, e o build confere isso a cada vez (`npm run tokens:check`). É o "está escrito" do [nome](/fundamentos/nome/). [18] | Evidência |
+| Versionamento semântico | Quem usa sabe pelo número se a versão nova quebra algo ou não. | Convenção |
+
+## Fontes
+
+1. [WCAG 2.2: entendendo o 1.4.3 (Contraste mínimo)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+2. [WCAG 2.2: entendendo o 1.4.11 (Contraste de elementos não textuais)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+3. Piepenbrock, C., Mayr, S., Mund, I. e Buchner, A. (2013). *Positive display polarity is advantageous for both younger and older adults.* Ergonomics, 56(7).
+4. [Material Design: tema escuro](https://m2.material.io/design/color/dark-theme.html)
+5. [Colour Blind Awareness: tipos de daltonismo](https://www.colourblindawareness.org/colour-blindness/)
+6. [WCAG 2.2: entendendo o 1.4.1 (Uso de cor)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
+7. [WCAG 2.2: entendendo o 1.4.8 (Apresentação visual)](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)
+8. [Material 3: classes de tamanho de janela](https://m3.material.io/foundations/layout/applying-layout/window-size-classes)
+9. [Apple Human Interface Guidelines: acessibilidade](https://developer.apple.com/design/human-interface-guidelines/accessibility)
+10. Fitts, P. M. (1954). *The information capacity of the human motor system in controlling the amplitude of movement.* Journal of Experimental Psychology, 47(6).
+11. Bar, M. e Neta, M. (2006). *Humans prefer curved visual objects.* Psychological Science, 17(8).
+12. [Microsoft Fluent: material acrílico](https://learn.microsoft.com/windows/apps/design/style/acrylic)
+13. [9to5Mac: a nova opção do Liquid Glass no iOS 26.1](https://9to5mac.com/2025/10/21/ios-26-1s-new-liquid-glass-setting-is-a-win-for-apple-and-users-alike/)
+14. [Nielsen Norman Group: os três limites de tempo de resposta](https://www.nngroup.com/articles/response-times-3-important-limits/)
+15. [WCAG 2.2: entendendo o 2.3.3 (Animação por interação)](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
+16. [WCAG 2.2: entendendo o 2.4.13 (Aparência do foco)](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)
+17. [Nielsen Norman Group: as 10 heurísticas de usabilidade](https://www.nngroup.com/articles/ten-usability-heuristics/)
+18. [W3C Design Tokens Community Group: formato 2025.10](https://www.designtokens.org/tr/2025.10/format/)
