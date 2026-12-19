@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<g data-color="green" data-material="gloss"><path d="M120 150h16v106h-16z"/><path d="M136 210c20-30 52-36 76-28-14 28-46 40-76 28z"/></g>
+<g data-color="sun" data-material="gloss"><ellipse cx="180.0" cy="96.0" rx="30" ry="18" transform="rotate(0 180.0 96.0)"/><ellipse cx="167.8" cy="129.4" rx="30" ry="18" transform="rotate(40 167.8 129.4)"/><ellipse cx="137.0" cy="147.2" rx="30" ry="18" transform="rotate(80 137.0 147.2)"/><ellipse cx="102.0" cy="141.0" rx="30" ry="18" transform="rotate(120 102.0 141.0)"/><ellipse cx="79.1" cy="113.8" rx="30" ry="18" transform="rotate(160 79.1 113.8)"/><ellipse cx="79.1" cy="78.2" rx="30" ry="18" transform="rotate(200 79.1 78.2)"/><ellipse cx="102.0" cy="51.0" rx="30" ry="18" transform="rotate(240 102.0 51.0)"/><ellipse cx="137.0" cy="44.8" rx="30" ry="18" transform="rotate(280 137.0 44.8)"/><ellipse cx="167.8" cy="62.6" rx="30" ry="18" transform="rotate(320 167.8 62.6)"/></g>
+<g data-color="#8A5A2B" data-material="gloss"><circle cx="128" cy="96" r="34"/></g>
+</svg>

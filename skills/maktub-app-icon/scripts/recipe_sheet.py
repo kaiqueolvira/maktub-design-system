@@ -30,7 +30,13 @@ def parse(recipe):
     for part in filter(None, (p.strip() for p in rest.split(","))):
         k, _, v = part.partition("=")
         v = v.strip().strip("'\"")
-        kw[k.strip()] = BOOL.get(v.lower(), v)
+        if v.lower() in BOOL:
+            kw[k.strip()] = BOOL[v.lower()]
+        else:
+            try:
+                kw[k.strip()] = float(v)
+            except ValueError:
+                kw[k.strip()] = v
     return path.strip(), kw
 
 
@@ -48,6 +54,15 @@ def main():
     rows = (len(a.recipes) + a.cols - 1) // a.cols
     sheet = Image.new("RGBA", (a.cols * cell, rows * cell), a.bg)
     draw = ImageDraw.Draw(sheet)
+    from PIL import ImageFont
+    font = None
+    for f in ("arial.ttf", "DejaVuSans.ttf", "Helvetica.ttc"):
+        try:
+            font = ImageFont.truetype(f, 15)
+            break
+        except OSError:
+            pass
+    font = font or ImageFont.load_default()
     tmp = tempfile.mkdtemp()
     try:
         for i, rec in enumerate(a.recipes):
@@ -68,9 +83,9 @@ def main():
                     sheet.alpha_composite(im, (x0 + 260, y0 + 30 + off))
             label = (a.labels[i] if a.labels and i < len(a.labels)
                      else f"{os.path.splitext(os.path.basename(path))[0]} · " + ", ".join(f"{k}={v}" for k, v in kw.items()))
-            draw.text((x0 + 14, y0 + cell - 64), label[:52], fill=(40, 42, 54, 255))
+            draw.text((x0 + 14, y0 + cell - 64), label[:52], fill=(40, 42, 54, 255), font=font)
             if len(label) > 52:
-                draw.text((x0 + 14, y0 + cell - 48), label[52:104], fill=(40, 42, 54, 255))
+                draw.text((x0 + 14, y0 + cell - 48), label[52:104], fill=(40, 42, 54, 255), font=font)
         sheet.save(a.out)
         print("wrote", a.out)
     finally:
