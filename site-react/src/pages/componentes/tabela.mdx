@@ -1,0 +1,65 @@
+---
+title: Tabela
+section: Componentes
+lead: "Dados em linhas e colunas pra comparar. Superfície sólida, números à direita em Mono e linhas que marcam ao passar o mouse."
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+import CompWire from "../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="display:block;overflow-x:auto">
+  <table class="tbl" style="max-width:600px">
+    <thead><tr><th scope="col">Projeto</th><th scope="col">Plataforma</th><th scope="col">Situação</th><th scope="col" class="num">Progresso</th></tr></thead>
+    <tbody>
+      <tr><td>App Financeiro</td><td>iOS, Android</td><td><span class="tag ok"><i data-ic="check-circle"></i>Em dia</span></td><td class="num">72%</td></tr>
+      <tr aria-selected="true"><td>Site Maktub</td><td>Web</td><td><span class="tag warn"><i data-ic="warning"></i>Atrasado</span></td><td class="num">45%</td></tr>
+      <tr><td>Painel Windows</td><td>Windows</td><td><span class="tag">Parado</span></td><td class="num">8%</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+## Quando usar
+
+- Dados que a pessoa compara entre linhas: números, datas, situações.
+- Poucos campos por item, ou leitura no celular: use cards ou uma lista.
+
+## Anatomia e comportamento
+
+- Cabeçalho em 13 px no texto suave; células com 10 por 14 px de espaço.
+- Números à direita, em Mono com algarismos do mesmo tamanho.
+- Linha selecionada com fundo na cor principal a 12%.
+- Ordenar: clicar no cabeçalho, com uma seta mostrando a direção.
+- No celular, a tabela rola de lado e a primeira coluna fica parada.
+
+## Código
+
+<CodeTabs id="tb-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Table(projetos, selection: $selecionado) {
+  TableColumn("Projeto", value: \\.nome)
+  TableColumn("Progresso") { Text($0.progresso, format: .percent).monospacedDigit() }
+}
+.mkTableStyle()` },
+  { label: "Compose", lang: "kotlin", code: `MkTable(rows = projetos, columns = listOf(MkColumn("Projeto") { it.nome }, MkColumn("Progresso", numeric = true) { "\${it.progresso}%" }))` },
+  { label: "Web Components", lang: "html", code: `<mk-table sortable>
+  <table>...</table>
+</mk-table>` },
+  { label: "CSS", lang: "html", code: `<table class="tbl">
+  <thead><tr><th scope="col">Projeto</th><th scope="col" class="num">Progresso</th></tr></thead>
+  <tbody><tr><td>App Financeiro</td><td class="num">72%</td></tr></tbody>
+</table>` }
+]} />
+
+## Acessibilidade
+
+- Cabeçalhos com `scope`; a ordenação é anunciada com `aria-sort`.
+- Tabela é pra dado; nunca pra montar layout.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Alinhar números à direita | Centralizar tudo |
+| Etiqueta pra situação | Só cor pra situação |
+
+<CompWire />

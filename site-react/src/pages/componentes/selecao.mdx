@@ -1,0 +1,67 @@
+---
+title: Seleção
+section: Componentes
+lead: "Escolhe uma opção numa lista que abre. No celular abre a lista do sistema; no computador, um menu."
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+import CompWire from "../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:14px;width:min(320px,100%)">
+    <div class="field"><label for="se1">Plataforma</label><div class="sel"><select id="se1"><option>iPhone e iPad</option><option>Mac</option><option selected>Android</option><option>Windows</option><option>Web</option></select></div></div>
+    <div class="field"><label for="se2">Tema</label><div class="sel"><select id="se2"><option>Automático</option><optgroup label="Catppuccin"><option>Mocha</option><option>Latte</option></optgroup><optgroup label="Extras"><option>Ubuntu</option><option>Fósforo</option></optgroup></select></div></div>
+  </div>
+</div>
+</div>
+
+## Quando usar
+
+- Uma opção entre muitas (mais de 5) que não precisam ficar à mostra.
+- Até 5 opções: rádio ou grupo de botões, que mostram tudo de uma vez.
+- Pra buscar entre centenas, use uma seleção com busca ou o Prompt.
+
+## Anatomia e comportamento
+
+- Mesma caixa do campo de texto, com uma seta no fim.
+- Usa o seletor nativo de cada plataforma: menu no Mac e no Windows, folha no iPhone, lista no Android.
+- Opções podem ter grupos com título.
+
+## Código
+
+<CodeTabs id="se-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Picker("Plataforma", selection: $plataforma) {
+  ForEach(Plataforma.allCases) { Text($0.nome).tag($0) }
+}
+.pickerStyle(.menu)` },
+  { label: "Compose", lang: "kotlin", code: `MkSelect(label = "Plataforma", options = Plataforma.entries, selected = plataforma, onSelect = { plataforma = it }) { Text(it.nome) }` },
+  { label: "Web Components", lang: "html", code: `<mk-select label="Plataforma">
+  <option>iPhone e iPad</option>
+  <option selected>Android</option>
+</mk-select>` },
+  { label: "CSS", lang: "html", code: `<div class="field">
+  <label for="p">Plataforma</label>
+  <div class="sel"><select id="p"><option>Android</option></select></div>
+</div>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `label` | texto | — | Rótulo; obrigatório |
+| `options` | lista | — | As opções, com grupos opcionais |
+| `value` | texto | — | Opção escolhida |
+
+## Acessibilidade
+
+- É o controle nativo por baixo, então teclado e leitor de tela funcionam como o sistema manda.
+- Rótulo sempre visível, como no campo.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Ordem que faz sentido (alfabética ou de uso) | Seleção com 2 opções |
+
+<CompWire />

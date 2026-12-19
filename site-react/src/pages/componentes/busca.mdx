@@ -1,0 +1,64 @@
+---
+title: Busca
+section: Componentes
+lead: "Campo pra procurar dentro do que está na tela, com a lupa, um botão de limpar e o atalho do Prompt quando é busca global."
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+import CompWire from "../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:14px;width:min(420px,100%)">
+    <div class="inp" role="search"><i data-ic="magnifying-glass"></i><input type="search" aria-label="Buscar projetos" placeholder="Buscar projetos" value="finan" /><button class="btn gh ico p" aria-label="Limpar busca"><i data-ic="x"></i></button></div>
+    <button class="inp" style="cursor:pointer;color:var(--mute);font:inherit;border:0" onclick="document.getElementById('openPrompt').click()"><i data-ic="magnifying-glass"></i><span style="flex:1;text-align:left">Buscar em tudo</span><kbd>Ctrl K</kbd></button>
+  </div>
+</div>
+</div>
+
+## Quando usar
+
+- **Busca local:** filtra uma lista ou tabela que já está na tela, enquanto digita.
+- **Busca global:** um campo que abre o Prompt, pra procurar no app inteiro.
+- Uma busca por tela, no topo do conteúdo que ela filtra.
+
+## Anatomia e comportamento
+
+- Lupa à esquerda; o X de limpar aparece quando tem texto.
+- Filtra enquanto digita, com 150 ms de espera; sem botão de buscar.
+- Sem resultado: diz o que procurou e sugere limpar o filtro (veja [Vazio, erro e carregando](/padroes/estados/)).
+- Esc limpa o texto; com o campo vazio, Esc tira o foco.
+
+## Código
+
+<CodeTabs id="bu-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `List(filtrados) { ... }
+  .searchable(text: $busca, prompt: "Buscar projetos")   // com o visual do Maktub` },
+  { label: "Compose", lang: "kotlin", code: `MkSearchField(query = busca, onQueryChange = { busca = it }, placeholder = "Buscar projetos")` },
+  { label: "Web Components", lang: "html", code: `<mk-search label="Buscar projetos" for="lista-projetos"></mk-search>
+<mk-search global></mk-search>  <!-- abre o Prompt -->` },
+  { label: "CSS", lang: "html", code: `<div class="inp" role="search">
+  <i class="ph ph-magnifying-glass"></i>
+  <input type="search" aria-label="Buscar projetos">
+</div>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `label` | texto | — | Nome do campo; vira o placeholder |
+| `for` | id | — | Lista ou tabela que filtra |
+| `global` | booleano | `false` | Abre o Prompt em vez de filtrar |
+
+## Acessibilidade
+
+- `role="search"` no contêiner e nome no campo.
+- O número de resultados é anunciado depois de parar de digitar.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Filtrar enquanto digita | Botão "Buscar" do lado da lupa |
+
+<CompWire />

@@ -1,0 +1,124 @@
+---
+title: Navegação
+section: Padrões
+lead: No computador, barra lateral e barra superior. No celular, barra de abas embaixo. A mesma estrutura, arrumada pro tamanho da tela.
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+
+<div class="preview wall" data-bubbles="6">
+<div class="stage pn-stage">
+<div class="pn-desk g">
+  <div class="pn-top"><b>Maktub</b><span class="pn-search"><i data-ic="magnifying-glass"></i>Buscar<kbd>Ctrl K</kbd></span></div>
+  <div class="pn-body">
+    <ul class="list pn-side" aria-label="Navegação do computador">
+      <li><span class="li"><i data-ic="house"></i>Início</span></li>
+      <li><span class="li" aria-current="true"><i data-ic="folder-simple"></i>Projetos<span class="end">3</span></span></li>
+      <li><span class="li"><i data-ic="terminal-window"></i>Terminal</span></li>
+      <li class="sep" role="separator"></li>
+      <li><span class="li"><i data-ic="gear"></i>Ajustes</span></li>
+    </ul>
+    <div class="pn-main"><small class="pn-crumb">Projetos / <b>App Financeiro</b></small><div class="pn-ph"></div><div class="pn-ph" style="width:70%"></div></div>
+  </div>
+</div>
+<div class="pn-phone">
+  <div class="pn-ptop g fino"><i data-ic="caret-left"></i><b>Projetos</b><i data-ic="magnifying-glass"></i></div>
+  <div class="pn-pbody"><div class="pn-ph"></div><div class="pn-ph"></div><div class="pn-ph" style="width:60%"></div></div>
+  <nav class="pn-tabs g" aria-label="Navegação do celular">
+    <span><i data-ic="house"></i>Início</span>
+    <span class="on"><i data-ic="folder-simple"></i>Projetos</span>
+    <span><i data-ic="terminal-window"></i>Terminal</span>
+    <span><i data-ic="gear"></i>Ajustes</span>
+  </nav>
+</div>
+</div>
+</div>
+
+<style>{`
+.pn-stage{gap:24px;align-items:flex-end;flex-wrap:wrap}
+.pn-desk{flex:1 1 380px;max-width:520px;border-radius:var(--rb);overflow:hidden}
+.pn-top{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.pn-search{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:4px 8px;border-radius:var(--rs);background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--mute);font-size:13px}
+.pn-body{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px;background:var(--surf)}
+.pn-side{margin:0;align-self:start}
+.pn-side .li{font-size:14px}
+.pn-main{display:grid;gap:10px;align-content:start}
+.pn-crumb{color:var(--mute);font-size:13px}
+.pn-crumb b{color:var(--ink);font-weight:500}
+.pn-ph{height:52px;border-radius:var(--r);background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line)}
+.pn-phone{width:220px;height:380px;border-radius: calc(28px * var(--g2));overflow:hidden;position:relative;background:var(--surf);box-shadow:0 0 0 6px color-mix(in srgb,var(--ink) 14%,transparent),var(--shadow)}
+.pn-ptop{display:flex;align-items:center;justify-content:space-between;padding:28px 14px 10px;font-size:15px}
+.pn-pbody{display:grid;gap:10px;padding:12px}
+.pn-tabs{position:absolute;left:8px;right:8px;bottom:8px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px;border-radius: calc(20px * var(--g2))}
+.pn-tabs span{display:grid;justify-items:center;gap:2px;font-size:10px;color:var(--mute)}
+.pn-tabs i{font-size:22px}
+.pn-tabs .on{color:var(--accent)}
+`}</style>
+
+## Por tamanho de tela
+
+| Quebra | Navegação principal | Onde fica a busca |
+|---|---|---|
+| Compacto (menos de 600) | Barra de abas embaixo, de 3 a 5 destinos | Ícone na barra de cima, abre o Prompt em tela cheia |
+| Médio (600) | Trilho lateral só com ícones | Ícone na barra de cima |
+| Expandido (840) | Barra lateral aberta, 240 px | Campo na barra de cima com Ctrl K |
+| Grande (1200) | Barra lateral aberta, conteúdo com largura máxima | Campo na barra de cima com Ctrl K |
+
+## A receita
+
+1. **Os mesmos destinos em todo tamanho.** Muda o lugar, não a lista. Mais de 5? No celular, o quinto vira "Mais".
+2. **Barra superior em vidro fino**, canto de 12 px quando flutua. Título da tela no celular; nome do app e busca no computador.
+3. **Barra lateral** numa superfície sólida, itens de 44 px, página atual com fundo na cor principal a 18% e ícone preenchido.
+4. **Barra de abas** em vidro, flutuando 8 px acima da borda, ícone de 22 px e rótulo de 10 px sempre visível. A aba atual fica na cor principal, com ícone preenchido.
+5. **Trilha** (Projetos / App Financeiro) só no computador e só a partir do segundo nível.
+6. **Voltar** segue a plataforma: gesto de borda no iPhone, botão voltar do sistema no Android, seta na barra no computador.
+
+## Movimento
+
+- Trocar de aba não anima a tela inteira: o conteúdo troca com um fade de 150 ms e o ícone da aba dá o pulinho da mola.
+- Entrar num nível mais fundo empurra a tela da direita (300 ms); voltar faz o contrário.
+- A barra de cima ganha o vidro só quando o conteúdo rola por baixo dela.
+
+## Código
+
+<CodeTabs id="pn-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `TabView(selection: $aba) {
+  Tab("Início", systemImage: "house", value: .inicio) { Inicio() }
+  Tab("Projetos", systemImage: "folder", value: .projetos) { Projetos() }
+  Tab("Terminal", systemImage: "terminal", value: .terminal) { Terminal() }
+  Tab("Ajustes", systemImage: "gearshape", value: .ajustes) { Ajustes() }
+}
+.tabViewStyle(.sidebarAdaptable)   // abas no iPhone, barra lateral no iPad e no Mac
+.mkNavigation()` },
+  { label: "Compose", lang: "kotlin", code: `MkNavigationSuite(            // barra de abas, trilho ou gaveta pela quebra de tela
+    destinos = listOf(
+        MkDestino("Início", Ph.House), MkDestino("Projetos", Ph.FolderSimple, badge = "3"),
+        MkDestino("Terminal", Ph.TerminalWindow), MkDestino("Ajustes", Ph.Gear),
+    ),
+    selecionado = aba, onSelect = { aba = it },
+) { Conteudo(aba) }` },
+  { label: "Web Components", lang: "html", code: `<mk-app-shell>
+  <mk-topbar slot="top" title="Projetos" search></mk-topbar>
+  <mk-nav slot="nav">            <!-- vira barra de abas abaixo de 600 px -->
+    <mk-nav-item icon="house" href="/">Início</mk-nav-item>
+    <mk-nav-item icon="folder-simple" href="/projetos" current badge="3">Projetos</mk-nav-item>
+    <mk-nav-item icon="terminal-window" href="/terminal">Terminal</mk-nav-item>
+    <mk-nav-item icon="gear" href="/ajustes">Ajustes</mk-nav-item>
+  </mk-nav>
+  <main>...</main>
+</mk-app-shell>` },
+]} />
+
+## Acessibilidade
+
+- A navegação é um `nav` com nome; a página atual leva `aria-current="page"`.
+- Um link "Pular pro conteúdo" é o primeiro item do Tab.
+- Barra de abas com rótulo sempre visível: ícone sozinho não basta.
+- No toque, cada destino tem pelo menos 48 × 48 px.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Os mesmos destinos em todo tamanho | Esconder destinos no celular |
+| Rótulo embaixo do ícone na barra de abas | Só ícones |
+| Menu hambúrguer só pro que é secundário | Tudo dentro do hambúrguer |

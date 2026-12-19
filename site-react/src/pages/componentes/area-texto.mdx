@@ -1,0 +1,64 @@
+---
+title: Área de texto
+section: Componentes
+lead: "Campo pra texto longo, com várias linhas. Cresce pra baixo enquanto a pessoa escreve e mostra quanto falta quando tem limite."
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+import CompWire from "../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div class="field" style="width:min(460px,100%)">
+    <label for="at1">Descrição do projeto</label>
+    <textarea class="inp" id="at1" rows="3" maxlength="280" placeholder="Conta em poucas linhas o que o app faz">Um app pra controlar gastos do mês, com metas e avisos quando passar do limite.</textarea>
+    <small><span id="at1c">79</span> de 280</small>
+  </div>
+</div>
+</div>
+
+<script>{`const a=document.getElementById("at1"),c=document.getElementById("at1c");const g=()=>{a.style.height="auto";a.style.height=a.scrollHeight+2+"px";c.textContent=a.value.length};a.addEventListener("input",g);g();`}</script>
+
+## Quando usar
+
+- Texto de mais de uma linha: descrições, comentários, mensagens.
+- Uma linha só (nome, e-mail): use o campo de texto.
+
+## Anatomia e comportamento
+
+- Começa com 3 linhas e cresce até 10; depois rola.
+- Mesmo rótulo, ajuda e erro do campo de texto.
+- Com limite, o contador fica embaixo e fica vermelho no fim.
+
+## Código
+
+<CodeTabs id="at-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkTextArea("Descrição do projeto", text: $descricao, limit: 280)` },
+  { label: "Compose", lang: "kotlin", code: `MkTextArea(value = descricao, onValueChange = { descricao = it }, label = "Descrição do projeto", maxLength = 280)` },
+  { label: "Web Components", lang: "html", code: `<mk-textarea label="Descrição do projeto" maxlength="280" rows="3"></mk-textarea>` },
+  { label: "CSS", lang: "html", code: `<div class="field">
+  <label for="d">Descrição do projeto</label>
+  <textarea class="inp" id="d" rows="3"></textarea>
+</div>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `label` | texto | — | Rótulo; obrigatório |
+| `rows` | número | `3` | Linhas no começo |
+| `maxRows` | número | `10` | Até onde cresce |
+| `maxlength` | número | — | Limite e contador |
+
+## Acessibilidade
+
+- O contador é ligado ao campo por `aria-describedby` e só é anunciado perto do limite.
+- Enter quebra a linha; nada é enviado com Enter.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Deixar crescer com o texto | Área minúscula que obriga a rolar |
+
+<CompWire />

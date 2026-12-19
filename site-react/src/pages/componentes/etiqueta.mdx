@@ -1,0 +1,66 @@
+---
+title: Etiqueta
+section: Componentes
+lead: "Uma ou duas palavras que classificam algo: plataforma, situação, categoria. Maiúsculas em Mono com canto de 4 px, como no terminal."
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+import CompWire from "../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="gap:8px;flex-wrap:wrap">
+  <span class="tag">iOS</span>
+  <span class="tag acc">Novo</span>
+  <span class="tag ok"><i data-ic="check-circle"></i>Publicado</span>
+  <span class="tag err"><i data-ic="x-circle"></i>Falhou</span>
+  <span class="tag warn"><i data-ic="warning"></i>Atrasado</span>
+  <span class="tag sq">v0.2.0</span>
+  <span class="tag">Filtro: web<button class="x" aria-label="Tirar filtro web"><i data-ic="x"></i></button></span>
+</div>
+</div>
+
+## Quando usar
+
+- Classificar ou marcar a situação de um item.
+- Filtros ligados, que dá pra tirar.
+- Pra ações, use botões; etiqueta não é clicável (menos o X).
+
+## Anatomia e comportamento
+
+- 22 px de altura, canto contínuo (G2) de 4 px, nunca pílula redonda. Mono em maiúsculas, 11 px, peso 600, espaçamento de 0,06 em.
+- Situação: fundo na cor do estado a 12%; texto e ícone na mesma cor, a do estado puxada pro texto (72%), pra ler bem.
+- Todas as etiquetas são Mono, inclusive as de plataforma e os chips do card.
+- Com X: tira a etiqueta (filtro ou marcador).
+
+## Código
+
+<CodeTabs id="et-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkTag("Publicado", kind: .success)
+MkTag("v0.2.0", style: .mono)` },
+  { label: "Compose", lang: "kotlin", code: `MkTag("Publicado", kind = MkTagKind.Success)
+MkTag("Filtro: web", onRemove = { tirar("web") })` },
+  { label: "Web Components", lang: "html", code: `<mk-tag kind="ok">Publicado</mk-tag>
+<mk-tag mono>v0.2.0</mk-tag>
+<mk-tag removable>Filtro: web</mk-tag>` },
+  { label: "CSS", lang: "html", code: `<span class="tag ok"><i class="ph ph-check-circle"></i>Publicado</span>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `kind` | `ok` · `err` · `warn` · `acc` | — | Cor de situação |
+| `mono` | booleano | `false` | Quadrada em Mono |
+| `removable` | booleano | `false` | Mostra o X |
+
+## Acessibilidade
+
+- A situação nunca é só cor: tem ícone e texto.
+- O X tem nome ("Tirar filtro web").
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Uma ou duas palavras | Frases dentro de etiqueta |
+
+<CompWire />

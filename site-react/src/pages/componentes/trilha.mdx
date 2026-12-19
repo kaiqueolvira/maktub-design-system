@@ -1,0 +1,64 @@
+---
+title: Trilha
+section: Componentes
+lead: "Mostra onde a pessoa está dentro de uma hierarquia funda e deixa voltar qualquer nível com um clique."
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+import CompWire from "../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <nav aria-label="Trilha">
+    <ol class="trail">
+      <li><a href="#">Projetos</a></li>
+      <li><a href="#">App Financeiro</a></li>
+      <li><a href="#">Telas</a></li>
+      <li><span aria-current="page">Resumo do mês</span></li>
+    </ol>
+  </nav>
+</div>
+</div>
+
+## Quando usar
+
+- Hierarquias de três níveis ou mais: pastas, configurações, documentação.
+- Com dois níveis, o voltar da barra superior basta.
+- No celular, mostra só o nível de cima, como um voltar com nome.
+
+## Anatomia e comportamento
+
+- Texto de 14 px no texto suave, separado por `/` em Mono, como num caminho de terminal.
+- O último nível é a página atual, em peso 500 e sem link.
+- Trilhas longas escondem o meio num "…" que abre a lista.
+
+## Código
+
+<CodeTabs id="tr-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkBreadcrumb(path: ["Projetos", "App Financeiro", "Telas"], current: "Resumo do mês") { nivel in ir(nivel) }` },
+  { label: "Compose", lang: "kotlin", code: `MkBreadcrumb(path = listOf("Projetos", "App Financeiro", "Telas"), current = "Resumo do mês", onNavigate = ::ir)` },
+  { label: "Web Components", lang: "html", code: `<mk-trail>
+  <a href="/projetos">Projetos</a>
+  <a href="/projetos/financeiro">App Financeiro</a>
+  <span>Resumo do mês</span>
+</mk-trail>` },
+  { label: "CSS", lang: "html", code: `<nav aria-label="Trilha">
+  <ol class="trail">
+    <li><a href="/projetos">Projetos</a></li>
+    <li><span aria-current="page">Resumo do mês</span></li>
+  </ol>
+</nav>` }
+]} />
+
+## Acessibilidade
+
+- É um `nav` com nome e uma lista ordenada.
+- O nível atual tem `aria-current="page"`.
+- Os separadores são decorativos e não são lidos.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Nomes iguais aos títulos das páginas | Usar a trilha como única navegação |
+
+<CompWire />

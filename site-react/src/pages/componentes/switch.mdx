@@ -1,0 +1,57 @@
+---
+title: Switch
+section: Componentes
+lead: Liga e desliga algo na hora, sem botão de salvar. A bolinha anda com a mola suave.
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+
+<div class="preview"><div class="stage" style="display:grid;gap:12px;justify-content:center">
+  <label class="cr"><input type="checkbox" class="sw2" role="switch" checked />Blur nas superfícies</label>
+  <label class="cr"><input type="checkbox" class="sw2" role="switch" />Som da interface</label>
+  <label class="cr"><input type="checkbox" class="sw2" role="switch" disabled />Desativado</label>
+</div></div>
+
+## Quando usar
+
+- Uma configuração que vale na hora: modo avião, som, notificações.
+- Se a mudança só vale depois de salvar, use um checkbox.
+- Se a ação é única (enviar, apagar), use um botão.
+
+## Anatomia
+
+- **Trilho** de 48 × 28 px em pílula: cinza desligado, cor principal ligado.
+- **Bolinha** de 22 px, branca com sombra, que anda 20 px com a mola de 420 ms.
+- **Rótulo** à direita, que também liga e desliga.
+- Toque: vibração leve e o som do switch, se o som estiver ligado.
+
+## Código
+
+<CodeTabs id="sw-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Toggle("Som da interface", isOn: $som).toggleStyle(.maktub)` },
+  { label: "Compose", lang: "kotlin", code: `MkSwitch(checked = som, onCheckedChange = { som = it }, label = "Som da interface")` },
+  { label: "Rust", lang: "rust", code: `MkSwitch { text: "Som da interface"; checked <=> root.som; }` },
+  { label: "Web Components", lang: "html", code: `<mk-switch checked>Som da interface</mk-switch>` },
+  { label: "React", lang: "tsx", code: `<Switch checked={som} onChange={setSom}>Som da interface</Switch>` },
+  { label: "CSS", lang: "html", code: `<label class="cr"><input type="checkbox" class="sw2" role="switch">Som da interface</label>` },
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `checked` | booleano | `false` | Ligado ou desligado |
+| `label` | texto | — | Rótulo; obrigatório |
+| `disabled` | booleano | `false` | Desativa |
+
+## Acessibilidade
+
+- Papel de switch (`role="switch"`), anunciado como "ligado" ou "desligado".
+- Espaço liga e desliga; o rótulo inteiro é clicável.
+- No toque, a área tem pelo menos 48 px de altura.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Rótulo que diz o que liga: "Som da interface" | Rótulo que muda com o estado: "Ligado / Desligado" |
+| Efeito imediato | Pedir pra salvar depois |

@@ -1,0 +1,78 @@
+---
+title: Diálogo
+section: Componentes
+lead: "Para tudo e pede uma decisão. Vidro grosso no centro, o resto da tela escurece por baixo."
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+import CompWire from "../../components/CompWire.jsx";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage">
+  <div class="dlg-demo g grosso">
+    <div class="bd"><h2>Apagar o projeto?</h2><p>O App Financeiro e as 29 tarefas dele somem de vez. Não dá pra desfazer.</p></div>
+    <div class="ft"><button class="btn gh">Cancelar</button><button class="btn dng">Apagar projeto</button></div>
+  </div>
+</div>
+<div class="bar"><button class="btn pri p" data-open-dlg="dlg1"><i data-ic="app-window"></i>Abrir um diálogo de verdade</button></div>
+</div>
+
+<dialog class="dlg g grosso" id="dlg1" aria-labelledby="dlg1t">
+  <div class="bd"><h2 id="dlg1t">Sair sem salvar?</h2><p>As mudanças desta tela vão se perder.</p></div>
+  <div class="ft"><button class="btn gh" data-close autofocus>Continuar editando</button><button class="btn pri" data-close>Sair sem salvar</button></div>
+</dialog>
+
+## Quando usar
+
+- Confirmar algo que não dá pra desfazer: apagar, sair sem salvar, pagar.
+- Uma pergunta curta que bloqueia o próximo passo.
+- Formulários longos ou conteúdo: use uma tela ou um painel, não um diálogo.
+
+## Anatomia e comportamento
+
+- Vidro grosso, 440 px de largura, canto de 12 px; fundo escurecido a 50% com blur de 2 px.
+- Entra com a mola suave, crescendo de 96%.
+- Título que é a pergunta; texto que diz a consequência; botões que dizem a ação ("Apagar projeto", não "OK").
+- A ação perigosa fica à direita, em vermelho, e o foco começa no Cancelar.
+- Esc e o Cancelar fecham. Clicar fora fecha só quando não há perda.
+
+## Código
+
+<CodeTabs id="dl-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `.mkConfirm("Apagar o projeto?", isPresented: $confirmar, message: "Não dá pra desfazer.") {
+  MkButton("Apagar projeto", style: .danger) { apagar() }
+}` },
+  { label: "Compose", lang: "kotlin", code: `if (confirmar) MkDialog(
+    title = "Apagar o projeto?", text = "Não dá pra desfazer.",
+    confirm = { MkButton("Apagar projeto", style = MkButtonStyle.Danger, onClick = ::apagar) },
+    dismiss = { MkButton("Cancelar", style = MkButtonStyle.Ghost) { confirmar = false } },
+)` },
+  { label: "Web Components", lang: "js", code: `import { confirm } from "@maktub/web";
+if (await confirm({ title: "Apagar o projeto?", text: "Não dá pra desfazer.", action: "Apagar projeto", danger: true })) apagar();` },
+  { label: "CSS", lang: "html", code: `<dialog class="dlg g grosso" aria-labelledby="t">
+  <div class="bd"><h2 id="t">Apagar o projeto?</h2><p>Não dá pra desfazer.</p></div>
+  <div class="ft"><button class="btn gh">Cancelar</button><button class="btn dng">Apagar projeto</button></div>
+</dialog>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `title` | texto | — | A pergunta |
+| `text` | texto | — | A consequência |
+| `action` | texto | — | Rótulo da ação |
+| `danger` | booleano | `false` | Ação em vermelho |
+
+## Acessibilidade
+
+- `<dialog>` nativo com `showModal()`: o foco fica preso e volta pro botão que abriu.
+- Título ligado por `aria-labelledby`.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Botões com verbo | "Sim" e "Não" |
+| Um diálogo por vez | Diálogo que abre outro diálogo |
+
+<CompWire />

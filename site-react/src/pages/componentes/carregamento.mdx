@@ -1,0 +1,64 @@
+---
+title: Carregamento
+section: Componentes
+lead: "Mostra que algo está vindo. O spinner é um caractere braille girando, como num terminal; o esqueleto desenha o formato do que vai aparecer."
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+import CompWire from "../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:22px;width:min(420px,100%)">
+    <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+      <span style="display:inline-flex;gap:8px;align-items:center" role="status"><span class="braille" aria-hidden="true"></span>Carregando projetos</span>
+      <button class="btn pri" disabled><span class="braille" style="color:inherit" aria-hidden="true"></span>Publicando</button>
+    </div>
+    <div class="card" aria-busy="true" aria-label="Carregando card">
+      <span class="skel" style="width:40px;height:40px"></span>
+      <span class="skel" style="width:60%;height:18px"></span>
+      <span class="skel" style="width:90%;height:12px"></span>
+      <span class="skel" style="width:40%;height:12px"></span>
+    </div>
+  </div>
+</div>
+</div>
+
+## Quando usar
+
+- **Spinner braille:** espera curta e sem formato conhecido: enviar, publicar, buscar.
+- **Esqueleto:** carregar uma tela ou lista cujo formato já se sabe.
+- Espera longa e medível: use o [progresso](/componentes/progresso/).
+
+## Anatomia e comportamento
+
+- O braille gira em 10 quadros (⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏) em 0,8 s, na cor principal.
+- Dentro de um botão, o braille entra no lugar do ícone e o texto vira o gerúndio ("Publicando").
+- O esqueleto repete o formato do conteúdo com blocos a 8% do texto e um brilho que passa em 1,6 s.
+- Nada aparece antes de 300 ms: carregamento rápido não pisca.
+
+## Código
+
+<CodeTabs id="ca-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkSpinner()              // braille
+CardView().mkSkeleton(carregando)` },
+  { label: "Compose", lang: "kotlin", code: `MkSpinner()
+MkSkeleton(Modifier.size(40.dp))` },
+  { label: "Web Components", lang: "html", code: `<mk-spinner label="Carregando projetos"></mk-spinner>
+<mk-skeleton shape="card"></mk-skeleton>` },
+  { label: "CSS", lang: "html", code: `<span role="status"><span class="braille" aria-hidden="true"></span>Carregando projetos</span>
+<span class="skel" style="width:60%;height:18px"></span>` }
+]} />
+
+## Acessibilidade
+
+- O spinner tem texto ou nome ("Carregando projetos") num `role="status"`.
+- A área que carrega fica com `aria-busy="true"` até terminar.
+- Com movimento reduzido, o esqueleto para de brilhar e o braille gira mais devagar.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Esqueleto com o formato real | Spinner no meio de uma tela vazia por 5 segundos |
+
+<CompWire />

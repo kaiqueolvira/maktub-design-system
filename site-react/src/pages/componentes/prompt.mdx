@@ -1,0 +1,64 @@
+---
+title: Prompt
+section: Componentes
+lead: O atalho pra tudo, com cara de terminal. Ctrl K (⌘K no Mac) abre, a pessoa digita e Enter vai.
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+
+<div class="preview wall" data-bubbles="8"><div class="stage">
+  <div class="mkprompt g grosso" role="dialog" aria-label="Prompt de exemplo">
+    <div class="pl"><b>mk&gt;</b><span>build<span class="caret"></span></span></div>
+    <div class="grp">Ações</div>
+    <div class="op on"><i data-ic="hammer"></i>Compilar tudo<kbd>Enter</kbd></div>
+    <div class="op"><i data-ic="device-mobile"></i>Compilar pra iOS</div>
+    <div class="op"><i data-ic="windows-logo"></i>Compilar pra Windows</div>
+    <div class="grp">Páginas</div>
+    <div class="op"><i data-ic="book-open"></i>Guia de build</div>
+  </div>
+</div>
+<div class="bar"><button class="btn pri p" id="tryPrompt"><i data-ic="magnifying-glass"></i>Abrir o Prompt do site</button><span>Ou aperta <kbd>Ctrl</kbd> <kbd>K</kbd> em qualquer página.</span></div>
+</div>
+
+## Quando usar
+
+- Em todo app do Maktub com mais de uma tela: é o jeito rápido de ir pra qualquer lugar e rodar qualquer ação.
+- Não substitui a navegação visível: é o atalho, não o único caminho.
+
+## Anatomia
+
+1. **Linha de comando** com o prompt `mk>` na cor principal, a Mono e o cursor em barra fina piscando (nunca bloco).
+2. **Resultados** agrupados (ações, páginas, ajustes), com ícone e atalho de teclado.
+3. **Item ativo** com fundo na cor principal a 20%, trocado pelas setas.
+- Vidro grosso, canto de 12 px, no terço de cima da tela, com o resto escurecido por baixo.
+
+## Como se comporta
+
+- **Ctrl K** ou **⌘K** abre e fecha. **Esc** fecha. **↑ ↓** escolhem. **Enter** executa.
+- A busca ignora acento e maiúscula, e acha por pedaço da palavra.
+- Sem resultado: "Nada encontrado." e, quando fizer sentido, uma sugestão.
+- No celular: abre pelo botão de busca, em tela cheia, com o teclado já aberto.
+
+## Código
+
+<CodeTabs id="prompt-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `ContentView()
+  .mkPrompt(isPresented: $prompt, commands: comandos)   // ⌘K já vem ligado` },
+  { label: "Compose", lang: "kotlin", code: `MkPromptHost(commands = comandos) { App() }  // Ctrl K com teclado físico` },
+  { label: "Rust", lang: "rust", code: `MkPrompt { commands: root.comandos; open <=> root.prompt_aberto; } // Ctrl K global na janela` },
+  { label: "Web Components", lang: "html", code: `<mk-prompt>
+  <mk-command icon="hammer" shortcut="Enter" group="Ações">Compilar tudo</mk-command>
+  <mk-command icon="book-open" href="/guia/build" group="Páginas">Guia de build</mk-command>
+</mk-prompt>` },
+  { label: "React", lang: "tsx", code: `<Prompt commands={[
+  { group: "Ações", icon: "hammer", label: "Compilar tudo", run: compilar },
+  { group: "Páginas", icon: "book-open", label: "Guia de build", href: "/guia/build" },
+]} />` },
+]} />
+
+## Acessibilidade
+
+- É um diálogo (`role="dialog"`) com o foco preso nele enquanto aberto; ao fechar, o foco volta de onde veio.
+- O campo controla a lista (`aria-controls`) e anuncia o item ativo.
+- Todo comando do Prompt também existe em algum lugar visível do app.
+
+<script>{`document.getElementById("tryPrompt").addEventListener("click",()=>document.getElementById("openPrompt").click());`}</script>

@@ -1,0 +1,129 @@
+---
+title: Vazio, erro e carregando
+section: Padrões
+lead: Toda tela tem quatro jeitos de estar. Com conteúdo é o fácil; vazia, com erro e carregando precisam ser pensadas também.
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+
+<div class="preview">
+<div class="stage" style="display:block">
+<div class="pe-box" id="peBox">
+  <div class="pe-st" data-st="vazio">
+    <span class="pe-ic"><i data-ic="folder-dashed"></i></span>
+    <h3>Nenhum projeto ainda</h3>
+    <p>Projetos guardam as telas, os tokens e o código de um app.</p>
+    <button class="btn pri"><i data-ic="plus"></i>Criar o primeiro projeto</button>
+  </div>
+  <div class="pe-st" data-st="erro" hidden>
+    <span class="pe-ic pe-err"><i data-ic="wifi-slash"></i></span>
+    <h3>Não deu pra carregar os projetos</h3>
+    <p>Parece que a internet caiu. Os projetos estão salvos; é só tentar de novo.</p>
+    <div class="pe-row"><button class="btn pri" data-ev="ok"><i data-ic="arrow-clockwise"></i>Tentar de novo</button><button class="btn gh">Ver detalhes</button></div>
+  </div>
+  <div class="pe-st pe-load" data-st="carregando" hidden aria-busy="true">
+    <div class="pe-sk"><span></span><span></span><span style="width:60%"></span></div>
+    <div class="pe-sk"><span></span><span></span><span style="width:40%"></span></div>
+    <p class="pe-mono"><span class="pe-spin" aria-hidden="true">⠋</span> carregando projetos…</p>
+  </div>
+</div>
+</div>
+<div class="bar"><span>Estado:</span><div class="seg" id="peSeg" style="width:min(360px,100%)"><button data-st="vazio" aria-pressed="true">Vazio</button><button data-st="erro" aria-pressed="false">Erro</button><button data-st="carregando" aria-pressed="false">Carregando</button></div></div>
+</div>
+
+<style>{`
+.pe-box{max-width:480px;margin:0 auto;min-height:260px;display:grid;place-items:center}
+.pe-st{display:grid;justify-items:center;text-align:center;gap:12px}
+.pe-st h3{font-size:20px;margin:0}
+.pe-st p{margin:0;color:var(--mute);max-width:36ch}
+.pe-ic{width:64px;height:64px;border-radius:var(--rb);display:grid;place-items:center;font-size:32px;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.pe-ic.pe-err{color:var(--err);background:color-mix(in srgb,var(--err) 14%,transparent)}
+.pe-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pe-load{width:100%;justify-items:stretch;text-align:left}
+.pe-sk{display:grid;gap:8px;padding:16px;border-radius:var(--r);background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line)}
+.pe-sk span{height:12px;border-radius: calc(4px * var(--g2));background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 8%,transparent) 30%,color-mix(in srgb,var(--ink) 16%,transparent) 50%,color-mix(in srgb,var(--ink) 8%,transparent) 70%);background-size:300% 100%;animation:pe-sh 1.4s linear infinite}
+.pe-sk span:first-child{width:40%;height:16px}
+.pe-mono{font:14px var(--mono);color:var(--mute)!important}
+@keyframes pe-sh{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.pe-sk span{animation:none}}
+`}</style>
+
+## Tela vazia
+
+- Diz **o que vai aparecer ali** e **por que vale a pena**, em uma frase.
+- Tem uma ação só, o primário: "Criar o primeiro projeto".
+- Ícone de 32 px numa caixa de 64 px, canto de 12 px, na cor principal a 14%. Sem ilustração gigante.
+- Vazio por causa de filtro ou busca é outro caso: "Nada encontrado pra 'lava'." e um botão "Limpar filtros".
+
+## Erro
+
+- Diz **o que aconteceu** em palavras de gente e **o que fazer agora**.
+- Tranquiliza quando dá: "Os projetos estão salvos."
+- Primário "Tentar de novo"; detalhes técnicos escondidos atrás de "Ver detalhes", em Mono.
+- O fundo fica vermelho por 2,4 s só quando o erro vem de uma ação da pessoa. Erro ao abrir a tela não mexe no fundo.
+- Se tentar de novo der certo, o fundo fica verde e a tela volta sozinha.
+
+## Carregando
+
+| Quanto demora | O que mostrar |
+|---|---|
+| Menos de 300 ms | Nada. Mostrar e sumir parece piscar |
+| 300 ms a 2 s | Esqueleto com a forma do conteúdo |
+| Mais de 2 s | Esqueleto e o carregamento braille com o que está sendo feito |
+| Dá pra medir | Barra de progresso em blocos |
+
+- O esqueleto tem a forma do que vai chegar, pra tela não pular quando chegar.
+- Com movimento reduzido, o brilho do esqueleto para e o braille vira três pontinhos parados.
+- Nunca trave a tela inteira se só uma parte está carregando.
+
+## Código
+
+<CodeTabs id="pe-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `switch estado {
+case .carregando: MkSkeleton(.list(rows: 3))
+case .vazio:
+  MkEmptyState(icon: .folderDashed, title: "Nenhum projeto ainda",
+               message: "Projetos guardam as telas, os tokens e o código de um app.") {
+    Button("Criar o primeiro projeto", systemImage: "plus") { criar() }.buttonStyle(.maktub(.primary))
+  }
+case .erro(let e):
+  MkErrorState(title: "Não deu pra carregar os projetos", message: e.textoParaGente, retry: carregar)
+case .pronto(let lista): ListaDeProjetos(lista)
+}` },
+  { label: "Compose", lang: "kotlin", code: `when (val e = estado) {
+    Estado.Carregando -> MkSkeleton(rows = 3)
+    Estado.Vazio -> MkEmptyState(Ph.FolderDashed, "Nenhum projeto ainda", "Projetos guardam as telas, os tokens e o código de um app.") {
+        MkButton(onClick = { criar() }, variant = MkVariant.Primary) { Text("Criar o primeiro projeto") }
+    }
+    is Estado.Erro -> MkErrorState("Não deu pra carregar os projetos", e.textoParaGente, onRetry = ::carregar)
+    is Estado.Pronto -> ListaDeProjetos(e.lista)
+}` },
+  { label: "React", lang: "tsx", code: `if (carregando) return <Skeleton rows={3} />;
+if (erro) return <ErrorState title="Não deu pra carregar os projetos" message={erro.textoParaGente} onRetry={carregar} />;
+if (!projetos.length) return (
+  <EmptyState icon="folder-dashed" title="Nenhum projeto ainda" message="Projetos guardam as telas, os tokens e o código de um app.">
+    <Button variant="primary" icon="plus" onClick={criar}>Criar o primeiro projeto</Button>
+  </EmptyState>
+);` },
+]} />
+
+## Acessibilidade
+
+- A área que carrega leva `aria-busy="true"`; quando chega, o leitor de tela anuncia "3 projetos carregados" numa região `aria-live="polite"`.
+- O erro é anunciado com `role="alert"` só se veio de uma ação da pessoa.
+- O foco vai pro botão "Tentar de novo" quando o erro aparece depois de um clique.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| "Parece que a internet caiu" | "Erro 503: Service Unavailable" |
+| Esqueleto com a forma do conteúdo | Um spinner no meio da tela vazia |
+| Uma ação na tela vazia | Três botões e um tutorial |
+
+<script>{`
+const B="⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏";let bi=0;const sp=document.querySelector(".pe-spin");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{sp.textContent=B[bi++%B.length]},80);else sp.textContent="…";
+document.getElementById("peSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("#peSeg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+ document.querySelectorAll("#peBox .pe-st").forEach(s=>s.hidden=s.dataset.st!==b.dataset.st);});
+`}</script>

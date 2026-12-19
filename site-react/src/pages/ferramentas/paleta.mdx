@@ -1,0 +1,25 @@
+---
+title: Criador de paleta
+section: Ferramentas
+lead: Três cores viram uma paleta inteira do Maktub, já com o contraste ajustado. Depois é só afinar, salvar e usar no site ou exportar.
+---
+import PaletteMaker from "../../components/PaletteMaker.tsx";
+
+<PaletteMaker />
+
+## Como as três cores viram catorze
+
+| Papel | De onde sai |
+|---|---|
+| Superfícies | O fundo misturado com 3 a 8% do texto |
+| Texto | A sua cor de texto, empurrada até 7:1 contra a superfície 2 |
+| Texto suave | O texto misturado com 28% do fundo, até 4,5:1 |
+| Principal | A sua cor, clareada ou escurecida até 4,5:1 contra o fundo e as superfícies |
+| Texto na principal | Branco ou quase preto, o que der mais contraste |
+| Segunda e terceira | A principal girada 38° pra um lado e 42° pro outro no círculo de cores |
+| Sucesso, erro, atenção | Verde, vermelho e amarelo do Catppuccin, ajustados pro fundo |
+| Linha | O texto a 9% (escuro) ou 12% (claro) |
+
+- Escuro ou claro é decidido pelo fundo: se texto branco lê melhor nele, a paleta é escura.
+- Não dá pra salvar se algum texto ficar abaixo de 4,5:1 ou a principal abaixo de 3:1: é a regra 2 dos [Princípios](/fundamentos/principios/).
+- As paletas ficam **só neste navegador**. Pra levar pra um app, use o [Exportar tokens](/ferramentas/tokens/).

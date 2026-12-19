@@ -1,0 +1,183 @@
+/* Layout do site do Maktub (o sistema em si fica em maktub.css) */
+html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); overflow-x: clip }
+h1, h2, h3, h4 { margin: 0; line-height: 1.12; font-weight: 700; text-wrap: balance }
+p { margin: 0 }
+a { color: var(--accent-ink) }
+code, kbd, pre { font-family: var(--mono) }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: max(4vw, 16px) }
+.mute { color: var(--mute) }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; border-radius: var(--r); background: var(--accent); color: var(--on-accent); font-weight: 500; text-decoration: none }
+.skip:focus { top: 12px }
+
+/* ---------- troca de página: o conteúdo sai subindo e o novo entra com a mola; barra superior e lateral ficam ---------- */
+@view-transition { navigation: auto }
+.top { view-transition-name: mk-top }
+.side { view-transition-name: mk-side }
+::view-transition-old(root) { animation: mk-vt-out .16s var(--ease) both }
+::view-transition-new(root) { animation: mk-vt-in var(--dur) var(--spring) both }
+@keyframes mk-vt-out { to { opacity: 0; transform: translateY(-8px) } }
+@keyframes mk-vt-in { from { opacity: 0; transform: translateY(12px) } }
+/* troca de tema: cruza as cores em vez de piscar */
+html[data-vt=tema]::view-transition-old(root) { animation: mk-fade-out .3s var(--ease) both }
+html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--ease) both }
+@keyframes mk-fade-out { to { opacity: 0 } } @keyframes mk-fade-in { from { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: mk-fade-in .15s ease both } ::view-transition-old(root) { animation-name: mk-fade-out } }
+
+/* ---------- barra superior em vidro fino ---------- */
+.top { position: sticky; top: 0; z-index: 40; padding: 10px max(2vw, 10px) 0 }
+.topbar { display: flex; align-items: center; gap: 6px; max-width: 1280px; margin: 0 auto; padding: 6px 8px; border-radius: var(--rb) }
+.logo { display: flex; align-items: center; gap: 10px; padding: 4px 12px 4px 4px; font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none }
+.mark { width: 30px; height: 30px; border-radius: var(--rs); background: linear-gradient(160deg, #fff5 0 40%, transparent 41%), linear-gradient(135deg, var(--accent), var(--acc2)); box-shadow: inset 0 1px 0 #fff9, 0 2px 8px rgba(0,0,0,.25) }
+.links { display: flex; gap: 2px; flex: 1 }
+.links a { color: var(--ink); text-decoration: none; padding: 8px 12px; border-radius: var(--rs); font-size: 15px; transition: background-color .2s }
+.links a:hover { background: color-mix(in srgb, var(--ink) 8%, transparent) }
+.links a[aria-current=page] { background: color-mix(in srgb, var(--accent) 18%, transparent) }
+.search { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 12px; border: 0; border-radius: var(--rs); cursor: pointer; color: var(--mute); background: color-mix(in srgb, var(--ink) 7%, transparent); font-size: 14px; min-width: 190px; transition: background-color .2s }
+.search:hover { background: color-mix(in srgb, var(--ink) 12%, transparent) }
+.search, .dot, .seg button, .evbar button, .pn a, a.tile, a.plat, .tp select, .preview .bar select { outline: 2px solid transparent; outline-offset: 2px }
+/* anel de vidro no mouse em cima, igual ao Tab (maktub.css) */
+:is(.search, .dot, .seg button, .evbar button, .pn a, a.tile, a.plat, .tp select, .preview .bar select):is(:hover, :focus-visible) { outline-color: var(--ring-c); box-shadow: var(--sh, 0 0 #0000), var(--ring-glow) }
+.search kbd { margin-left: auto }
+.menu-btn { display: none }
+@media (max-width: 900px) {
+  .links { display: none }
+  .top.open .links { display: flex; flex-direction: column; position: absolute; left: 10px; right: 10px; top: 64px; padding: 8px; border-radius: var(--rb); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line), var(--shadow) }
+  .menu-btn { display: inline-flex }
+  .search { min-width: 0; margin-left: auto } .search span, .search kbd { display: none }
+}
+
+/* ---------- painel de tema ---------- */
+.tp { position: absolute; right: max(2vw, 10px); top: 66px; width: min(380px, calc(100vw - 20px)); padding: 16px; display: grid; gap: 16px; z-index: 50 }
+.tp h3 { font-size: 13px; font-weight: 500; color: var(--mute); margin-bottom: 8px }
+.tp select { width: 100%; height: 40px; padding: 0 10px; border-radius: var(--r); border: 0; font: 15px var(--sans); color: var(--ink); background: var(--surf2); --sh: inset 0 0 0 1px var(--line); box-shadow: var(--sh) }
+.dots { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.dot { --ring: var(--c); width: 26px; height: 26px; border: 0; border-radius: 50%; padding: 0; cursor: pointer; background: var(--c); --sh: inset 0 0 0 1px rgba(0,0,0,.2); box-shadow: var(--sh); display: inline-grid; place-items: center; font-size: 15px; transition: box-shadow .25s, outline-color .2s }
+.dot[aria-pressed=true] { --sh: 0 0 0 2px var(--surf), 0 0 0 4px var(--c) }
+.dot[aria-pressed=true]:is(:hover, :focus-visible) { outline-offset: 4px }
+.dots input[type=color] { width: 34px; height: 28px; border: 0; padding: 0; background: none; cursor: pointer }
+.dots input[type=color]::-webkit-color-swatch-wrapper { padding: 0 }
+.dots input[type=color]::-webkit-color-swatch { border: 0; border-radius: var(--rs); box-shadow: inset 0 0 0 1px var(--line) }
+.tp small { display: block; margin-top: 8px; font-size: 13px; color: var(--mute) }
+.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r); background: color-mix(in srgb, var(--ink) 7%, transparent) }
+.seg button { border: 0; height: 34px; border-radius: var(--rs); cursor: pointer; background: none; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background-color .2s }
+.seg button:hover { background: color-mix(in srgb, var(--ink) 10%, transparent) }
+.seg button[aria-pressed=true] { background: var(--accent); color: var(--on-accent) }
+.seg > .mk-ind { background: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.25) }
+.seg.mk-has-ind button { transition: color .2s }
+.seg.mk-has-ind button[aria-pressed=true] { background: none }
+
+/* ---------- topo das páginas sobre o fundo vivo ---------- */
+.hero { margin-top: -64px; padding: 120px 0 64px }
+.hero h1 { font-size: clamp(44px, 8vw, 84px); letter-spacing: -.03em }
+.hero .lead { font-size: clamp(17px, 2vw, 20px); max-width: 56ch; margin-top: 16px; color: rgba(255,255,255,.9) }
+.hero .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px }
+.pagehead { margin-top: -64px; padding: 112px 0 40px }
+.pagehead .crumb { font-size: 14px; color: rgba(255,255,255,.85); font-weight: 500 }
+.pagehead h1 { font-size: clamp(36px, 5.5vw, 56px); letter-spacing: -.02em; margin-top: 6px }
+.pagehead p { max-width: 62ch; margin-top: 12px; font-size: 18px; color: rgba(255,255,255,.9) }
+.evbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 18px; font-size: 14px }
+.evbar button { --ring: var(--c); border: 0; cursor: pointer; height: 34px; padding: 0 11px; border-radius: var(--rs); display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink); background: color-mix(in srgb, var(--c) 14%, var(--surf)); --sh: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, var(--surf)); box-shadow: var(--sh); transition: transform var(--dur) var(--spring), background-color .2s, box-shadow .25s, outline-color .2s }
+.evbar button:hover { background: color-mix(in srgb, var(--c) 24%, var(--surf)) }
+.evbar button:active, .seg button:active, .search:active { transform: scale(.96) }
+.evbar button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c) }
+
+/* ---------- documentação: barra lateral + artigo ---------- */
+.docs { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding-block: 40px 80px }
+.side { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; font-size: 15px; padding-right: 4px }
+.side h4 { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--mute); margin: 18px 0 6px; text-transform: uppercase; letter-spacing: .06em }
+.side h4:first-child { margin-top: 0 }
+.side a, .side span { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: var(--rs); color: var(--ink); text-decoration: none }
+.side a, .links a { transition: background-color .2s, color .2s }
+.side a:hover { background: color-mix(in srgb, var(--ink) 7%, transparent) }
+.side a[aria-current=page] { background: color-mix(in srgb, var(--accent) 18%, transparent); font-weight: 500 }
+.side a.soon { color: var(--mute) }
+.side a small { font: 500 11px var(--mono); padding: 1px 6px; border-radius: calc(4px * var(--g2)); background: color-mix(in srgb, var(--ink) 8%, transparent) }
+@media (max-width: 900px) { .docs { grid-template-columns: minmax(0, 1fr); gap: 24px } .side { position: static; max-height: none; display: none } }
+
+.prose { max-width: 760px }
+.prose > * + * { margin-top: 16px }
+.prose h2 { font-size: 30px; letter-spacing: -.01em; margin-top: 48px; padding-top: 8px }
+.prose h3 { font-size: 21px; font-weight: 500; margin-top: 32px }
+.prose p, .prose li { color: color-mix(in srgb, var(--ink) 92%, var(--mute)) }
+.prose ul, .prose ol { padding-left: 22px }
+.prose li + li { margin-top: 6px }
+.prose :not(pre) > code { font-size: .9em; padding: 2px 6px; border-radius: var(--rs); background: color-mix(in srgb, var(--ink) 9%, transparent) }
+.prose table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; display: table; overflow: hidden; border-radius: var(--rb); box-shadow: inset 0 0 0 1px var(--line); background: var(--surf) }
+.prose th, .prose td { padding: 10px 14px; text-align: left; border-top: 1px solid var(--line); vertical-align: top }
+.prose thead th { border-top: 0; font-size: 13px; font-weight: 500; color: var(--mute) }
+.prose .wide { max-width: none }
+.pn { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 56px; max-width: 760px }
+.pn a { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: var(--rb); text-decoration: none; color: var(--ink); background: var(--surf); --sh: inset 0 0 0 1px var(--line); box-shadow: var(--sh); transition: box-shadow .25s, outline-color .2s }
+.pn small { font-size: 13px; color: var(--mute) }
+.pn .next { text-align: right; grid-column: 2 }
+
+/* ---------- código ---------- */
+.astro-code { padding: 16px 18px; border-radius: var(--rb); overflow-x: auto; font-size: 14px; line-height: 1.65; background: var(--surf) !important; box-shadow: inset 0 0 0 1px var(--line) }
+.astro-code, .astro-code span { color: var(--shiki-dark) }
+:root[data-scheme=light] .astro-code, :root[data-scheme=light] .astro-code span { color: var(--shiki-light) }
+.tabs { border-radius: var(--rb); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden }
+.tabs [role=tablist] { display: flex; gap: 2px; padding: 6px 6px 0; overflow-x: auto; border-bottom: 1px solid var(--line) }
+.tabs [role=tab] { flex: none; border: 0; background: none; cursor: pointer; padding: 8px 12px; font-size: 14px; color: var(--mute); border-radius: var(--rs) var(--rs) 0 0; white-space: nowrap; --sh: inset 0 -2px 0 transparent; box-shadow: var(--sh); transition: color .2s, box-shadow .2s }
+.tabs [role=tab]:hover { color: var(--ink) }
+.tabs [role=tab][aria-selected=true] { color: var(--ink); --sh: inset 0 -2px 0 var(--accent) }
+.tabs .mk-has-ind [role=tab][aria-selected=true] { --sh: 0 0 #0000 }
+.tabs .copy { flex: none; margin-left: auto; align-self: center; margin-bottom: 6px }
+.tabs .astro-code { border-radius: 0; box-shadow: none; margin: 0 }
+
+/* ---------- prévia ao vivo ---------- */
+.preview { border-radius: var(--rb); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); background: var(--bg2) }
+.preview .stage { padding: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; min-height: 140px }
+.preview.wall .stage { min-height: 200px }
+.preview .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--surf); font-size: 14px; color: var(--mute) }
+.preview .bar label { display: inline-flex; align-items: center; gap: 6px }
+.preview .bar select { height: 32px; border: 0; border-radius: var(--rs); padding: 0 8px; font: 14px var(--sans); color: var(--ink); background: var(--surf2); --sh: inset 0 0 0 1px var(--line); box-shadow: var(--sh) }
+
+/* ---------- cartões ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px }
+.tile { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: var(--rb); background: var(--surf); --sh: inset 0 0 0 1px var(--line); box-shadow: var(--sh); text-decoration: none; color: var(--ink); transition: box-shadow .25s, outline-color .2s }
+.tile:has(> .ic) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-content: start }
+.tile:has(> .ic) > * { grid-column: 1 / -1 }
+.tile > .ic { grid-column: 1; display: grid; place-items: center; font-size: 22px; line-height: 1 }
+.tile > .ic + * { grid-column: 2; align-self: center }
+.tile h3 { font-size: 19px; font-weight: 500 }
+.tile p { font-size: 15px; color: var(--mute) }
+.section { padding-block: 72px 24px }
+.section > h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.01em }
+.section > p { color: var(--mute); max-width: 62ch; margin-top: 10px; font-size: 17px }
+.section > .grid, .section > .tabs, .section > .split { margin-top: 28px }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px; align-items: start }
+.plats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px }
+.plat { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--r); background: var(--surf); --sh: inset 0 0 0 1px var(--line); box-shadow: var(--sh); color: var(--ink); text-decoration: none; font-size: 15px; transition: box-shadow .25s, outline-color .2s }
+
+/* ---------- barra de status no rodapé ---------- */
+.status { margin-top: 40px; border-top: 1px solid var(--line); background: var(--bg2) }
+.status .wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-block: 12px; font: 13px/1 var(--mono); color: var(--mute) }
+.status .seg-s { padding: 6px 9px; border-radius: calc(4px * var(--g2)); background: color-mix(in srgb, var(--ink) 8%, transparent) }
+.status .seg-s.a { background: var(--accent); color: var(--on-accent); font-weight: 500 }
+.status .sp { flex: 1 }
+.status a { color: var(--mute) }
+
+/* ---------- Prompt (Ctrl K) ---------- */
+.prompt { border: 0; padding: 8px; width: min(560px, calc(100vw - 24px)); margin: 12vh auto auto; color: var(--ink); background: transparent }
+.prompt::backdrop { background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px) }
+.prompt .box { padding: 8px }
+.prompt .line { display: flex; align-items: center; gap: 8px; padding: 8px 10px 12px; border-bottom: 1px solid var(--line); font: 16px var(--mono) }
+.prompt .line b { color: var(--accent-ink); font-weight: 500 }
+.prompt input { flex: 1; border: 0; outline: none; background: none; font: 16px var(--mono); color: var(--ink); caret-color: var(--accent) }
+.prompt ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 50vh; overflow: auto }
+.prompt li a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: var(--rs); color: var(--ink); text-decoration: none; font-size: 15px }
+.prompt li a small { margin-left: auto; color: var(--mute); font-size: 13px }
+.prompt li a { transition: background-color .15s }
+.prompt[open] .box { animation: mk-pop var(--dur) var(--spring) }
+.tp:not([hidden]) { animation: mk-pop var(--dur) var(--spring); transform-origin: top right }
+.top.open .links { animation: mk-pop var(--dur) var(--spring); transform-origin: top }
+.prompt li a.on, .prompt li a:hover { background: color-mix(in srgb, var(--accent) 18%, transparent) }
+.prompt input:focus-visible { box-shadow: none }
+.prompt .empty { padding: 14px 10px; color: var(--mute); font-size: 15px }
+.prose .list { padding: 6px }
+.prose .demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+.prose blockquote { position: relative; margin: 0; padding: 12px 16px 12px 32px; border-radius: calc(4px * var(--g2)); background: color-mix(in srgb, var(--ink) 4%, var(--solid2)); outline: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: -1px; font-family: var(--mono); font-size: 15px }
+.prose blockquote::before { content: "›"; position: absolute; left: 16px; top: 12px; color: var(--accent); font-weight: 700 }
+.prose blockquote p { color: var(--ink) }
+@media (max-width: 640px) { .prose table { display: block; overflow-x: auto } }

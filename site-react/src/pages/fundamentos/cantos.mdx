@@ -1,0 +1,103 @@
+---
+title: Cantos
+section: Fundamentos
+lead: Cantos suaves e contínuos (G2), como os do hardware da Apple. Três raios e uma regra pra quando um canto fica dentro do outro.
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+import { cornerPath } from "../../lib/exporters.js";
+export const W = 260, H = 200, R = 56;
+export const g1 = `M ${W - R} 0 A ${R} ${R} 0 0 1 ${W} ${R} L ${W} ${H - R} A ${R} ${R} 0 0 1 ${W - R} ${H} L ${R} ${H} A ${R} ${R} 0 0 1 0 ${H - R} L 0 ${R} A ${R} ${R} 0 0 1 ${R} 0 Z`;
+export const g2p = cornerPath(W, H, R, 0.6);
+
+## Os três raios
+
+<div class="corners">
+  <div><span style="border-radius:var(--rs)"></span><b>6 px</b><small>Detalhes: etiquetas quadradas, kbd, ícone de card, botão pequeno</small></div>
+  <div><span style="border-radius:var(--r)"></span><b>8 px</b><small>O padrão: botões, cards, campos, toasts</small></div>
+  <div><span style="border-radius:var(--rb)"></span><b>12 px</b><small>Janelas, painéis, diálogos, a barra superior</small></div>
+  <div><span class="round" style="border-radius:999px;height:40px;margin-block:30px"></span><b>Pílula</b><small>Só em etiquetas e no switch</small></div>
+</div>
+
+<style>{`
+.corners{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.corners>div{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line)}
+.corners span{display:block;height:100px;margin-bottom:10px;background:color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.corners small{color:var(--mute);font-size:13px;line-height:1.4}
+.nest{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.nest .o{padding:12px;border-radius: calc(20px * var(--g2));background:color-mix(in srgb,var(--accent) 18%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.nest .i{width:140px;height:80px;background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-size:13px;color:var(--mute)}
+`}</style>
+
+## Canto dentro de canto
+
+> raio de dentro = raio de fora − margem
+
+Quando um elemento arredondado fica dentro de outro, o de dentro usa um raio menor. Senão a curva fica grossa nos cantos e fina nas laterais.
+
+<div class="nest">
+  <div class="o"><div class="i" style="border-radius: calc(8px * var(--g2))">20 − 12 = 8 ✓</div></div>
+  <div class="o"><div class="i" style="border-radius: calc(20px * var(--g2))">20 dentro de 20 ✗</div></div>
+</div>
+
+## Canto contínuo (G2)
+
+Todo canto do Maktub é **G2**. No canto comum (G1), a reta encontra um quarto de círculo: a direção continua, mas a curvatura salta de zero pra cheia de uma vez, e a luz "quebra" na quina. No G2 a curvatura cresce aos poucos a partir da reta, até um arco menor no meio do canto. É o canto do iPhone, do Mac e dos ícones da Apple, e por isso parece mais macio com o mesmo raio.
+
+<div class="g1g2">
+  <figure>
+    <svg viewBox={`-8 -8 ${W + 16} ${H + 16}`} aria-hidden="true"><path d={g1} class="sh" /></svg>
+    <figcaption><b>G1</b> · quarto de círculo</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox={`-8 -8 ${W + 16} ${H + 16}`} aria-hidden="true"><path d={g2p} class="sh" /></svg>
+    <figcaption><b>G2</b> · contínuo, suavização 0,6</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox={`-8 -8 ${W + 16} ${H + 16}`} aria-hidden="true"><path d={g1} class="ln a" /><path d={g2p} class="ln b" /></svg>
+    <figcaption>Os dois juntos: <span class="ka">G1</span> e <span class="kb">G2</span></figcaption>
+  </figure>
+</div>
+
+<style>{`
+.g1g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.g1g2 figure{margin:0;padding:16px;border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px}
+.g1g2 svg{width:100%;height:auto;overflow:visible}
+.g1g2 .sh{fill:color-mix(in srgb,var(--accent) 22%,transparent);stroke:var(--accent);stroke-width:2}
+.g1g2 .ln{fill:none;stroke-width:2}.g1g2 .a{stroke:var(--mute);stroke-dasharray:5 4}.g1g2 .b{stroke:var(--accent)}
+.g1g2 figcaption{font-size:13px;color:var(--mute)}.g1g2 figcaption b{color:var(--ink);font-weight:500}
+.g1g2 .ka{border-bottom:2px dashed var(--mute)}.g1g2 .kb{border-bottom:2px solid var(--accent)}
+`}</style>
+
+**Como funciona:** o raio (6, 8 ou 12) é o do arco no meio do canto, igual ao `cornerRadius` da Apple. Com a suavização de 0,6 (a do iOS), a curva começa 1,6 × raio antes da quina e entra na reta sem degrau.
+
+| Onde | Como fica G2 |
+|---|---|
+| iPhone, iPad e Mac | `RoundedRectangle(cornerRadius:style: .continuous)`, ou `Mk.shape(Mk.radius.m)` |
+| Android | `MkCornerShape(Mk.radiusM)` no lugar do `RoundedCornerShape` (vem no arquivo de tokens do Kotlin) |
+| Windows (Slint) | um `Path` com `maktub::corner_path(w, h, radius::M)` (vem no arquivo de tokens do Rust) |
+| Web | `corner-shape: var(--corner)` junto do raio. Nos navegadores que já têm `corner-shape`, o raio cresce 1,6 × e o canto vira superelipse (`superellipse(1.78)`), que passa pelo mesmo ponto do círculo na diagonal. Nos outros, fica o canto de círculo com o raio normal |
+| FigCraft | "Corner smoothing" de 60% em todo canto |
+
+**Fica redondo:** círculos (avatar, bolinhas, rádio, bolinha do switch) e pílulas (etiquetas, switch, chips) continuam com `corner-shape: round`. Uma pílula G2 fica com cara de sabonete.
+
+## No código
+
+<CodeTabs id="rad-code" items={[
+  { label: "CSS", lang: "css", code: `/* o raio sempre junto do corner-shape: G2 onde o navegador tem */
+.botao { border-radius: var(--r); corner-shape: var(--corner); }    /* 8 */
+.painel { border-radius: var(--rb); corner-shape: var(--corner); }  /* 12 */
+.etiqueta { border-radius: var(--rs); corner-shape: var(--corner); } /* 6 */
+.avatar { border-radius: 50%; corner-shape: round; }  /* círculo fica círculo */` },
+  { label: "SwiftUI", lang: "swift", code: `Mk.shape(Mk.radius.m)  // RoundedRectangle(cornerRadius: 8, style: .continuous)
+
+Text("Salvar")
+    .padding(.horizontal, 12).frame(height: 36)
+    .background(Mk.mocha.accent, in: Mk.shape())` },
+  { label: "Compose", lang: "kotlin", code: `val forma = MkCornerShape(Mk.radiusM)  // G2, no lugar de RoundedCornerShape
+
+Box(Modifier.clip(forma).background(Mk.Mocha.surf, forma))` },
+  { label: "Rust (Slint)", lang: "rust", code: `// o caminho G2 vira o commands de um Path do Slint
+let d = maktub::corner_path(320.0, 200.0, maktub::radius::L);
+// Path { commands: d; fill: surf; }` },
+  { label: "Tailwind", lang: "html", code: `<button class="rounded-mk corner-mk">Salvar</button>` },
+]} />

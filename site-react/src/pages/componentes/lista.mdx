@@ -1,0 +1,71 @@
+---
+title: Lista
+section: Componentes
+lead: Linhas de coisas parecidas, uma embaixo da outra. Serve pra navegação, configurações e resultados.
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+
+<div class="preview"><div class="stage" style="align-items:flex-start;gap:24px">
+  <ul class="list" style="width:240px" aria-label="Navegação">
+    <li><a class="li" href="#"><i data-ic="house"></i>Início</a></li>
+    <li><a class="li" href="#" aria-current="true"><i data-ic="folder-simple"></i>Projetos<span class="end">3</span></a></li>
+    <li><a class="li" href="#"><i data-ic="terminal-window"></i>Terminal</a></li>
+    <li class="sep" role="separator"></li>
+    <li class="lh">Plataformas</li>
+    <li><a class="li" href="#"><i data-ic="device-mobile"></i>iPhone e iPad</a></li>
+  </ul>
+  <ul class="list" style="width:min(340px,100%)" aria-label="Ajustes">
+    <li><label class="li"><i data-ic="speaker-high"></i><span class="tx">Som da interface<small>Toca no switch, no sucesso e no erro</small></span><span class="end"><input type="checkbox" class="sw2" role="switch" /></span></label></li>
+    <li><button class="li"><i data-ic="palette"></i><span class="tx">Tema<small>Automático</small></span><span class="end"><i data-ic="caret-right"></i></span></button></li>
+    <li><button class="li"><i data-ic="lamp"></i><span class="tx">Fundo<small>Lava lamp</small></span><span class="end"><i data-ic="caret-right"></i></span></button></li>
+  </ul>
+</div></div>
+
+## Quando usar
+
+- Navegação lateral e menus.
+- Telas de ajustes, com switch ou seta no fim.
+- Resultados de busca e listas de arquivos.
+- Se cada item tem muita coisa pra comparar, use cards ou uma tabela.
+
+## Anatomia
+
+1. **Ícone** opcional, 20 px, na cor do texto suave.
+2. **Texto** em 15 px, com uma segunda linha opcional em 13 px.
+3. **Fim:** contador em Mono, switch, seta ou atalho de teclado.
+
+- Cada linha tem pelo menos 44 px de altura, canto de 6 px, e a lista fica numa superfície sólida.
+- **Selecionado:** fundo na cor principal a 18% e o ícone preenchido, na cor principal.
+- Separadores e títulos de grupo organizam listas longas.
+
+## Código
+
+<CodeTabs id="list-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `List(selection: $pagina) {
+  MkRow("Início", icon: .house)
+  MkRow("Projetos", icon: .folderSimple, trailing: "3")
+}
+.listStyle(.maktub)` },
+  { label: "Compose", lang: "kotlin", code: `MkList {
+    MkRow("Início", icon = Ph.House, onClick = { ir(Inicio) })
+    MkRow("Projetos", icon = Ph.FolderSimple, selected = true, trailing = { Text("3") })
+}` },
+  { label: "Web Components", lang: "html", code: `<mk-list>
+  <mk-row icon="house" href="/">Início</mk-row>
+  <mk-row icon="folder-simple" href="/projetos" current trailing="3">Projetos</mk-row>
+</mk-list>` },
+  { label: "React", lang: "tsx", code: `<List>
+  <Row icon="house" href="/">Início</Row>
+  <Row icon="folder-simple" href="/projetos" current trailing="3">Projetos</Row>
+</List>` },
+  { label: "CSS", lang: "html", code: `<ul class="list">
+  <li><a class="li" href="/"><i class="ph ph-house"></i>Início</a></li>
+  <li><a class="li" href="/projetos" aria-current="true"><i class="ph-fill ph-folder-simple"></i>Projetos<span class="end">3</span></a></li>
+</ul>` },
+]} />
+
+## Acessibilidade
+
+- Lista de navegação marca a página atual com `aria-current`.
+- Linhas com switch: o rótulo inteiro liga e desliga.
+- As setas do teclado andam entre os itens em menus; em listas de links, Tab basta.

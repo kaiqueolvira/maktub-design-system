@@ -1,0 +1,80 @@
+---
+title: Web
+section: Plataformas
+lead: Web Components que funcionam em qualquer site, com React por cima se quiser. Tudo segue o tema, a cor de destaque e a bateria do aparelho quando o navegador deixa.
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+
+## Instalar
+
+<CodeTabs id="web-install" items={[
+  { label: "npm", lang: "bash", code: `npm install @maktub/tokens @maktub/web` },
+  { label: "Só CSS", lang: "html", code: `<link rel="stylesheet" href="/tokens/maktub.css">` },
+]} />
+
+Funciona nos navegadores atuais (Chrome, Edge, Firefox e Safari das duas últimas versões).
+
+## O que muda no comportamento
+
+| Assunto | Na web |
+|---|---|
+| Navegação | Barra superior em vidro; no celular, menu que abre por baixo dela |
+| Prompt | Ctrl K (⌘K no Mac) em qualquer página |
+| Toque mínimo | **48 × 48 px** quando o ponteiro é grosso (`pointer: coarse`); com mouse, 32 px |
+| Foco | Anel de vidro: 2 px na cor principal, a 2 px de distância, com brilho de 28 px, só com teclado (`:focus-visible`). Nos botões é o mesmo anel do mouse em cima |
+| Sons e vibração | Desligados por padrão; vibração só onde existe `navigator.vibrate` |
+
+## Componentes
+
+Os componentes são Web Components (`<mk-button>`, `<mk-field>`, `<mk-prompt>`...), então funcionam com qualquer framework ou sem nenhum. Pra React, `@maktub/react` traz os mesmos com nomes de React. E tudo também existe só em CSS, com classes (`.btn`, `.inp`, `.card`), como neste site.
+
+## Vidro
+
+- `backdrop-filter: blur()` com a superfície a 80, 88 ou 94%.
+- **Reduzir transparência** (`prefers-reduced-transparency: reduce`, onde o navegador tem): vidro sólido.
+- **Alto contraste** (`prefers-contrast: more` ou `forced-colors: active`): borda cheia, sem CRT e sem granulado.
+
+## Cor do sistema
+
+- Vem da cor CSS `AccentColor`, lida num elemento de teste.
+- O Chrome devolve um azul fixo (`#0075FF`) quando esconde a cor de verdade. Esse azul conta como "sem cor", e aí vale o Sky.
+- É ajustada pra passar de 4,5:1 e conferida de novo quando a aba volta a ficar visível.
+
+## Fundo vivo e bateria
+
+- Lava e bolhas em WebGL, num canvas só, copiado pra cada área de fundo visível.
+- Pausa com a aba escondida (`visibilitychange`) e para com `prefers-reduced-motion: reduce`.
+- **Modo economia:** com `navigator.getBattery()`, quando a bateria está em 20% ou menos e fora da tomada, o fundo vira o LCD. Navegadores sem essa API (Firefox e Safari) ficam sempre com o fundo escolhido.
+
+## No código
+
+<CodeTabs id="web-code" items={[
+  { label: "Web Components", lang: "html", code: `<script type="module">
+  import "@maktub/web";            // registra os componentes e liga o tema
+</script>
+<link rel="stylesheet" href="node_modules/@maktub/tokens/maktub.css">
+
+<mk-wall kind="lava">
+  <mk-topbar>...</mk-topbar>
+  <mk-button variant="primary">Publicar</mk-button>
+</mk-wall>` },
+  { label: "JS", lang: "js", code: `// o que o @maktub/web faz por baixo
+const probe = Object.assign(document.createElement("i"), { style: "color:AccentColor;display:none" });
+document.body.append(probe);
+const cor = getComputedStyle(probe).color;   // "rgb(…)"; #0075FF = sem cor → Sky
+probe.remove();
+
+navigator.getBattery?.().then((b) => {
+  const economia = () => !b.charging && b.level <= 0.2;
+  b.addEventListener("levelchange", () => wall.saver = economia());
+});` },
+  { label: "React", lang: "tsx", code: `import { MaktubProvider, Wall, Button } from "@maktub/react";
+
+export default function App() {
+  return (
+    <MaktubProvider>   {/* tema pelo sistema, AccentColor ou Sky, lava */}
+      <Wall><Button variant="primary">Publicar</Button></Wall>
+    </MaktubProvider>
+  );
+}` },
+]} />

@@ -1,0 +1,70 @@
+---
+title: Vidro e materiais
+section: Fundamentos
+lead: O vidro Terminal tem pouco blur, borda na cor principal e linhas de CRT. Ele fica no que flutua; o conteúdo fica no sólido.
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+
+## Os materiais
+
+<div class="mats wall" data-bubbles="10">
+  <div class="mat g fino"><h3>Fino</h3><p>Barras e menus pequenos</p><code>blur 2 · 80%</code></div>
+  <div class="mat g"><h3>Regular</h3><p>O padrão: barras, toasts, painéis</p><code>blur 4 · 88%</code></div>
+  <div class="mat g grosso"><h3>Grosso</h3><p>Diálogos e o Prompt</p><code>blur 8 · 94%</code></div>
+  <div class="mat solido"><h3>Sólido</h3><p>Conteúdo e leitura</p><code>superfície 100%</code></div>
+</div>
+
+<style>{`
+.mats{border-radius:var(--rb);padding:clamp(16px,4vw,32px);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.mat{min-height:160px;padding:16px;display:flex;flex-direction:column;gap:4px;border-radius:var(--rb)}
+.mat h3{font-size:20px;font-weight:700;margin:0}
+.mat p{font-size:14px;color:var(--mute)!important;margin:0}
+.mat code{margin-top:auto;font-size:13px;color:var(--mute)}
+.vtab td:first-child{white-space:nowrap}
+`}</style>
+
+## A receita
+
+| Parte | Valor |
+|---|---|
+| Fundo | A superfície da paleta a 80, 88 ou 94% |
+| Blur | 2, 4 ou 8 px, saturação 100% |
+| Borda | 1 px na cor principal a 50% |
+| Brilho | 28 px na cor principal a 14% |
+| Linhas de CRT | Branco a 4%, 1 px a cada 3 px |
+| Granulado | Ruído fractal a 9%, por cima |
+| Refração e reflexo | Não tem |
+
+## Onde usar
+
+| Vidro | Sólido |
+|---|---|
+| Barra superior e barra de abas | Listas, cards e tabelas |
+| Menus, popovers e o Prompt | Texto longo e formulários |
+| Diálogos e toasts | Qualquer área com muita leitura |
+| Botões em cima do fundo vivo | Áreas que rolam por baixo de outras |
+
+**Na Apple:** o Maktub usa o vidro próprio. O Liquid Glass nativo fica só onde o sistema obriga (barras do sistema e alguns controles).
+
+## Acessibilidade
+
+- **Reduzir transparência:** o vidro vira sólido e os fundos param.
+- **Alto contraste:** borda cheia, sem linhas de CRT e sem granulado.
+- Texto pequeno em cima de vidro ganha um peso a mais.
+
+## No código
+
+<CodeTabs id="glass-code" items={[
+  { label: "CSS", lang: "css", code: `.barra {
+  background: color-mix(in srgb, var(--surf) 88%, transparent);
+  backdrop-filter: blur(4px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent),
+              0 0 28px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+/* ou só: <nav class="g">, <div class="g fino">, <dialog class="g grosso"> */` },
+  { label: "SwiftUI", lang: "swift", code: `Toolbar { ... }
+  .mkGlass(.regular)   // vira sólido com "Reduzir transparência"` },
+  { label: "Compose", lang: "kotlin", code: `Box(Modifier.mkGlass(MkGlass.Regular)) { ... }  // usa RenderEffect no Android 12+` },
+  { label: "Rust", lang: "rust", code: `// Windows 11: Mica/Acrylic por baixo, a borda e o CRT do Maktub por cima
+MkGlass { thickness: regular; /* ... */ }` },
+]} />

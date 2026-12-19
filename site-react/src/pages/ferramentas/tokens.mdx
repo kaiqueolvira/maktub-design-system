@@ -1,0 +1,36 @@
+---
+title: Exportar tokens
+section: Ferramentas
+lead: Escolhe as paletas e o formato e baixa o arquivo pronto pra web, Tailwind, SwiftUI, Compose ou Rust. Tudo é gerado aqui no navegador, a partir do mesmo arquivo de tokens.
+---
+import TokenExport from "../../components/TokenExport.tsx";
+
+<TokenExport />
+
+## O que vai em cada arquivo
+
+| Formato | Pra quê | O que tem |
+|---|---|---|
+| JSON | Fonte única, Figma, Style Dictionary | Tudo, no formato W3C dos tokens de design |
+| CSS | Qualquer site | Variáveis `--bg`, `--accent`, `--space-16`, `--r`... |
+| Tailwind | Tailwind 4 | Um bloco `@theme`: `bg-mk-bg`, `text-mk-ink`, `rounded-mk` |
+| Swift | SwiftUI (iPhone, iPad, Mac) | `Mk.mocha`, `Mk.palette(for:)`, `Mk.space`, `Mk.radius`, `Mk.spring` |
+| Kotlin | Jetpack Compose (Android) | `Mk.Mocha`, `Mk.palette(dark)`, `Mk.space16`, `Mk.spring` |
+| Rust | Windows com Slint ou egui | `MOCHA`, `palette(dark)`, `space::S16`, `radius::M` |
+
+- **Automático** gera o par Mocha e Latte com a troca pelo tema do sistema já pronta.
+- **A que escolhi** usa a cor principal do painel de tema. Com a cor do sistema, o arquivo leva a versão ajustada pra passar de 4,5:1 nesta tela; no app, o certo é ler a cor do sistema na hora (veja [Cor](/fundamentos/cor/)).
+- As paletas que você criou no [Criador de paleta](/ferramentas/paleta/) aparecem aqui também.
+
+## Sem escolher nada
+
+Os arquivos do par automático com o Sky também ficam num endereço fixo, bom pra scripts:
+
+| Arquivo | Endereço |
+|---|---|
+| JSON | [/tokens/maktub.tokens.json](/tokens/maktub.tokens.json) |
+| CSS | [/tokens/maktub.css](/tokens/maktub.css) |
+| Tailwind | [/tokens/maktub.tailwind.css](/tokens/maktub.tailwind.css) |
+| Swift | [/tokens/maktub.swift](/tokens/maktub.swift) |
+| Kotlin | [/tokens/maktub.kt](/tokens/maktub.kt) |
+| Rust | [/tokens/maktub.rs](/tokens/maktub.rs) |

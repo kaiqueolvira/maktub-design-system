@@ -1,0 +1,66 @@
+---
+title: Barra superior
+section: Componentes
+lead: "A barra do topo da tela, em vidro fino. Leva o título, o voltar e até três ações."
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+import CompWire from "../../components/CompWire.jsx";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:14px;width:min(560px,100%)">
+    <div class="g fino mkbar"><button class="btn gh ico" aria-label="Voltar"><i data-ic="caret-left"></i></button><b>App Financeiro</b><span class="sp"></span><button class="btn gh ico" aria-label="Buscar"><i data-ic="magnifying-glass"></i></button><button class="btn gh ico" aria-label="Mais opções"><i data-ic="dots-three"></i></button></div>
+    <div class="g fino mkbar"><b style="font-size:22px">Projetos</b><span class="sp"></span><button class="btn pri p"><i data-ic="plus"></i>Novo</button></div>
+  </div>
+</div>
+</div>
+
+<style>{`.mkbar{display:flex;align-items:center;gap:6px;height:52px;padding:0 8px 0 10px;border-radius:var(--rb)}.mkbar b{padding-left:4px}.mkbar .sp{flex:1}`}</style>
+
+## Quando usar
+
+- Em toda tela que não seja a inicial de uma aba: título e voltar.
+- Na tela inicial, o título grande e a ação principal.
+
+## Anatomia e comportamento
+
+- Vidro fino, 52 px de altura (56 no Android), fixa no topo.
+- Ao rolar, o título grande encolhe pra dentro da barra, com a mola suave.
+- No máximo 3 ações à direita; o resto vai pro menu de mais opções.
+- No Mac e no Windows, a barra se junta à barra de título da janela.
+
+## Código
+
+<CodeTabs id="bs-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `NavigationStack {
+  ProjetosView()
+    .navigationTitle("Projetos")
+    .toolbar { MkButton("Novo", icon: .plus, style: .primary) { novo() } }
+}
+.mkToolbarGlass()` },
+  { label: "Compose", lang: "kotlin", code: `Scaffold(topBar = { MkTopBar(title = "Projetos", navigationIcon = { MkBack(onBack) }, actions = { MkIconButton(Ph.MagnifyingGlass, "Buscar") {} }) }) { ... }` },
+  { label: "Web Components", lang: "html", code: `<mk-bar title="App Financeiro" back>
+  <mk-button slot="end" icon="magnifying-glass" label="Buscar"></mk-button>
+</mk-bar>` }
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `title` | texto | — | Título |
+| `back` | booleano | `false` | Mostra o voltar |
+| `large` | booleano | `false` | Título grande que encolhe ao rolar |
+
+## Acessibilidade
+
+- É um `header` com o título como `h1` da tela.
+- O voltar se chama "Voltar", não "seta".
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Uma ação principal clara | Cinco ícones enfileirados |
+
+<CompWire />

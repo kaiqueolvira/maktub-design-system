@@ -1,0 +1,110 @@
+---
+title: Botão
+section: Componentes
+lead: Dispara uma ação. O primário tem o gel leve dos anos 2000 na cor principal; os outros ficam mais quietos.
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+import { BUTTON } from "../../data/samples.js";
+
+<div class="preview">
+  <div class="stage">
+    <button class="btn pri"><i data-ic="paper-plane-tilt"></i>Publicar</button>
+    <button class="btn pri">Salvar</button>
+    <button class="btn pri ico" aria-label="Adicionar"><i data-ic="plus"></i></button>
+  </div>
+  <div class="bar">
+    <label>Variação <select data-set aria-label="Variação"><option value="pri">Primário</option><option value="sec">Secundário</option><option value="gh">Fantasma</option><option value="dng">Perigo</option><option value="glass">Vidro</option></select></label>
+    <label>Tamanho <select data-set aria-label="Tamanho"><option value="p">Pequeno</option><option value="" selected>Médio</option><option value="gg">Grande</option></select></label>
+  </div>
+</div>
+
+## Quando usar
+
+- **Primário:** a ação principal da tela. Um por área, no máximo.
+- **Secundário:** ações comuns ao lado do primário, como Cancelar.
+- **Fantasma:** ações de baixo peso, em barras e listas.
+- **Perigo:** apagar, sair sem salvar, qualquer coisa que não volta.
+- **Vidro:** em cima do fundo vivo, onde um botão sólido pesaria.
+
+## Quando não usar
+
+- Pra navegar entre páginas: use um link.
+- Pra ligar e desligar algo: use um switch.
+- Dois primários lado a lado: escolha qual é o principal.
+
+## Variações
+
+<div class="preview">
+  <div class="stage">
+    <button class="btn pri"><i data-ic="check"></i>Primário</button>
+    <button class="btn sec">Secundário</button>
+    <button class="btn gh">Fantasma</button>
+    <button class="btn dng"><i data-ic="trash"></i>Perigo</button>
+  </div>
+</div>
+
+<div class="preview wall" data-bubbles="8">
+  <div class="stage">
+    <button class="btn glass g fino"><i data-ic="sparkle"></i>Vidro</button>
+    <button class="btn pri">Primário no fundo vivo</button>
+  </div>
+</div>
+
+## Tamanhos
+
+| Tamanho | Altura | Fonte | Canto | Uso |
+|---|---|---|---|---|
+| Pequeno | 30 px | 14 px | 6 px | Barras e tabelas densas |
+| Médio | 36 px | 15 px | 8 px | O padrão |
+| Grande | 44 px | 16 px | 8 px | Destaque e telas de toque |
+
+No toque, a área clicável sempre tem pelo menos 48 × 48 px, mesmo no tamanho pequeno. O desenho não muda.
+
+## Estados
+
+<div class="preview">
+  <div class="stage">
+    <button class="btn pri">Normal</button>
+    <button class="btn pri" style="outline-color:var(--accent);box-shadow:var(--sh),var(--ring-glow)">Mouse em cima ou foco</button>
+    <button class="btn pri" style="transform:scale(.96);filter:brightness(.95)">Pressionado</button>
+    <button class="btn pri" disabled>Desativado</button>
+    <button class="btn pri" aria-busy="true"><span class="spin-b" aria-hidden="true">⠋</span>Carregando</button>
+  </div>
+</div>
+
+- **Mouse em cima e foco (anel de vidro):** o botão não se mexe. Ganha um anel de 2 px, a 2 px de distância, e o brilho de 28 px do vidro Terminal, **na cor do próprio botão**: principal na cor principal, perigo em vermelho, secundário na cor do texto. É o mesmo anel com o mouse e com o Tab, então quem usa teclado vê exatamente o que quem usa mouse vê.
+- **Pressionado:** encolhe pra 96% com a mola suave.
+- **Carregando:** o ícone vira o carregamento braille e o texto continua lá.
+
+## Código
+
+<CodeTabs items={BUTTON} id="btn-code" />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `variant` | `primary` · `secondary` · `ghost` · `danger` · `glass` | `secondary` | O estilo |
+| `size` | `small` · `medium` · `large` | `medium` | Altura, fonte e canto |
+| `icon` | nome do Phosphor | — | Ícone antes do texto; o peso sai da equação |
+| `loading` | booleano | `false` | Mostra o carregamento braille e bloqueia o clique |
+| `disabled` | booleano | `false` | Desativa |
+
+## Tokens usados
+
+`--accent`, `--on-accent`, `--ink`, `--err`, `--r`, `--rs`, `--dur`, `--spring`.
+
+## Acessibilidade
+
+- Funciona com Enter e Espaço, e o foco é sempre visível.
+- Botão só de ícone precisa de nome: `aria-label` na web, `accessibilityLabel` no iOS, `contentDescription` no Android.
+- O texto em cima da cor principal passa de 4,5:1 em qualquer paleta e com a cor do sistema.
+- Carregando: avisa o leitor de tela com `aria-busy`.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Um verbo curto: Publicar, Salvar | Frases: Clique aqui pra publicar |
+| Um primário por área | Vários primários disputando |
+| Perigo pra ações que não voltam | Vermelho só pra chamar atenção |

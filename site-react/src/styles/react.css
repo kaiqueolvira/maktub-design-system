@@ -1,0 +1,8 @@
+/* Ajustes do site em React. Os ícones agora são SVG dentro do <i data-ic> (antes eram letras das fontes do Phosphor):
+   a caixa continua sendo 1em, então todo font-size que já existia nos ícones vale igual. */
+i[data-ic] { display: inline-flex; width: 1em; height: 1em; flex: none; font-style: normal; line-height: 1; vertical-align: -0.125em }
+i[data-ic] > svg { width: 100%; height: 100%; display: block }
+.mk-code { display: block }
+/* a página que ainda está carregando não pisca: o texto aparece com um fade curto */
+.prose { animation: mk-fade-in .18s var(--ease) both }
+@media (prefers-reduced-motion: reduce) { .prose { animation: none } }

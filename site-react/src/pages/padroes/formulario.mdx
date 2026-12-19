@@ -1,0 +1,123 @@
+---
+title: Formulário
+section: Padrões
+lead: Campos numa coluna, rótulo em cima, erro embaixo e um botão primário só. O formulário é sólido; o vidro fica de fora.
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+
+<div class="preview"><div class="stage" style="display:block">
+<form class="pf-form card" id="pfForm" novalidate>
+  <h3>Novo projeto</h3>
+  <div class="field"><label for="pfNome">Nome do projeto</label><div class="inp"><i data-ic="folder-simple"></i><input id="pfNome" placeholder="App Financeiro" autocomplete="off" /></div></div>
+  <div class="field" id="pfMailF"><label for="pfMail">E-mail de quem cuida</label><div class="inp"><i data-ic="at"></i><input id="pfMail" type="email" placeholder="nome@empresa.com" aria-describedby="pfMailE" /></div><small id="pfMailE">Usado só pros avisos do projeto.</small></div>
+  <div class="field"><label for="pfDesc">Descrição <span class="pf-opt">(opcional)</span></label><textarea class="inp" id="pfDesc" rows="3" placeholder="Pra que serve, em uma frase"></textarea></div>
+  <label class="cr"><input type="checkbox" class="ck" checked />Avisar quando o build terminar</label>
+  <div class="pf-act">
+    <button type="button" class="btn gh">Cancelar</button>
+    <button type="submit" class="btn pri"><i data-ic="plus"></i>Criar projeto</button>
+  </div>
+</form>
+</div>
+<div class="bar"><span>Testa: deixe o e-mail sem o domínio e clique em Criar projeto.</span></div>
+</div>
+
+<style>{`
+.pf-form{max-width:440px;margin:0 auto;gap:16px}
+.pf-form h3{font-size:20px}
+.pf-opt{color:var(--mute);font-weight:400}
+.pf-act{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+`}</style>
+
+## Quando usar
+
+- Criar ou editar alguma coisa com mais de um dado: projeto, conta, ajuste.
+- Com um campo só (buscar, renomear), não precisa de formulário: o campo e um botão bastam.
+- Pra escolher uma opção que vale na hora, use switch, não um formulário com Salvar.
+
+## A receita
+
+1. **Título** em 20 px, dizendo o que vai acontecer: "Novo projeto", não "Formulário".
+2. **Campos numa coluna só**, na ordem em que a pessoa pensa. 16 px entre um campo e outro, 8 px entre o rótulo e a caixa.
+3. **Rótulo em cima, sempre visível.** O opcional é marcado; o obrigatório não precisa de asterisco quando quase tudo é obrigatório.
+4. **Ajuda embaixo** só quando tira uma dúvida real.
+5. **Botões no fim, à direita:** o primário por último ("Criar projeto"), o fantasma antes ("Cancelar"). Um primário por formulário.
+6. Tudo numa superfície sólida, canto de 12 px se for painel ou 8 px se for card. Vidro só se o formulário estiver num diálogo.
+
+## Validação
+
+- Confere o campo **quando a pessoa sai dele**, não a cada tecla.
+- No envio, confere tudo, põe o foco no **primeiro** campo com erro e mostra a mensagem embaixo dele.
+- A mensagem diz como resolver: "Falta o domínio depois do @.", nunca "E-mail inválido".
+- Deu certo: toast de sucesso, o fundo fica verde por 2,4 s e vibração leve. Deu errado no servidor: o formulário fica como está, com os dados, e um alerta em cima.
+- O botão primário nunca fica desativado esperando o formulário ficar certo: a pessoa clica e descobre o que falta.
+
+## Textos
+
+| Em vez de | Use |
+|---|---|
+| Enviar | Criar projeto |
+| Campo obrigatório | Escreva o nome do projeto |
+| E-mail inválido | Falta o domínio depois do @ |
+| Erro ao salvar | Não deu pra salvar. Confira a conexão e tente de novo |
+
+## Código
+
+<CodeTabs id="pf-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Form {
+  MkTextField("Nome do projeto", text: $nome, icon: .folderSimple)
+  MkTextField("E-mail de quem cuida", text: $email, error: erroEmail)
+  Toggle("Avisar quando o build terminar", isOn: $avisar).toggleStyle(.mkCheckbox)
+}
+.formStyle(.maktub)
+.toolbar {
+  Button("Cancelar") { fechar() }.buttonStyle(.maktub(.ghost))
+  Button("Criar projeto", systemImage: "plus") { criar() }.buttonStyle(.maktub(.primary))
+}` },
+  { label: "Compose", lang: "kotlin", code: `Column(verticalArrangement = Arrangement.spacedBy(Mk.space16)) {
+    MkTextField(value = nome, onValueChange = { nome = it }, label = "Nome do projeto", icon = Ph.FolderSimple)
+    MkTextField(value = email, onValueChange = { email = it }, label = "E-mail de quem cuida", error = erroEmail)
+    MkCheckbox(checked = avisar, onCheckedChange = { avisar = it }, label = "Avisar quando o build terminar")
+    Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(Mk.space8)) {
+        MkButton(onClick = { fechar() }, variant = MkVariant.Ghost) { Text("Cancelar") }
+        MkButton(onClick = { criar() }, variant = MkVariant.Primary) { Text("Criar projeto") }
+    }
+}` },
+  { label: "Web Components", lang: "html", code: `<form class="card">
+  <mk-field label="Nome do projeto" icon="folder-simple" required></mk-field>
+  <mk-field label="E-mail de quem cuida" type="email" help="Usado só pros avisos do projeto."></mk-field>
+  <mk-checkbox checked>Avisar quando o build terminar</mk-checkbox>
+  <mk-button variant="ghost">Cancelar</mk-button>
+  <mk-button variant="primary" type="submit" icon="plus">Criar projeto</mk-button>
+</form>` },
+  { label: "React", lang: "tsx", code: `<form onSubmit={criar} className="card">
+  <Field label="Nome do projeto" icon="folder-simple" value={nome} onChange={setNome} />
+  <Field label="E-mail de quem cuida" error={erroEmail} value={email} onChange={setEmail} />
+  <Checkbox checked={avisar} onChange={setAvisar}>Avisar quando o build terminar</Checkbox>
+  <Button variant="ghost" onClick={fechar}>Cancelar</Button>
+  <Button variant="primary" type="submit" icon="plus">Criar projeto</Button>
+</form>` },
+]} />
+
+## Acessibilidade
+
+- Cada campo tem rótulo ligado; erros com `aria-invalid` e `aria-describedby`.
+- Enter envia; Tab segue a ordem visual.
+- Depois de enviar com erro, o foco vai pro primeiro campo errado e o leitor de tela lê a mensagem.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Uma coluna, na ordem de pensar | Campos lado a lado sem relação entre si |
+| Botão com verbo e objeto | "OK", "Enviar" |
+| Manter o que a pessoa digitou quando der erro | Limpar o formulário |
+
+<script>{`
+const f=document.getElementById("pfForm");
+f.addEventListener("submit",e=>{e.preventDefault();const m=document.getElementById("pfMail"),fl=document.getElementById("pfMailF"),s=document.getElementById("pfMailE");
+ const ok=/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(m.value);
+ fl.classList.toggle("err",!ok);m.setAttribute("aria-invalid",String(!ok));
+ s.textContent=ok?"Usado só pros avisos do projeto.":(m.value.includes("@")?"Falta o domínio depois do @.":"Escreva o e-mail com @, tipo nome@empresa.com.");
+ const ev=document.createElement("button");ev.hidden=true;ev.dataset.ev=ok?"ok":"err";document.body.append(ev);ev.click();ev.remove();
+ if(!ok)m.focus();});
+`}</script>

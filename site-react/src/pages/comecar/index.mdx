@@ -1,0 +1,33 @@
+---
+title: Instalar
+section: Começar
+lead: O Maktub tem um pacote por plataforma, todos saindo dos mesmos tokens. Escolhe a sua aba e ela fica lembrada no site inteiro.
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+import { INSTALL, BUTTON } from "../../data/samples.js";
+
+> Os pacotes ainda não foram publicados. Os nomes abaixo são os planejados pra versão 0.1; os tokens já dá pra baixar em [JSON](/tokens/maktub.tokens.json) e [CSS](/tokens/maktub.css).
+
+## Escolhe a plataforma
+
+<CodeTabs items={INSTALL} id="install" />
+
+## O que vem em cada pacote
+
+| Pacote | O que tem |
+|---|---|
+| Tokens | Cores das 19 paletas, os 14 tons do Catppuccin, espaço, cantos, tipografia, movimento e vidro |
+| Componentes | Botão, campo, switch, checkbox, card, lista, toast e Prompt, com os mesmos nomes em todas as plataformas |
+| Fundo vivo | Lava lamp, bolhas e LCD, com eventos e modo economia |
+| Ícones | Phosphor com o peso escolhido pela equação do traço |
+
+## O que já vem ligado
+
+- **Tema:** Mocha quando o sistema está no escuro, Latte no claro. Troca sozinho.
+- **Cor principal:** a cor de destaque do sistema, quando o aparelho tem uma. Sem ela, Sky.
+- **Fundo:** lava lamp. Com bateria baixa vira o LCD, que não anima.
+- **Contraste:** texto sempre acima de 4,5:1 e ícones acima de 3:1, em qualquer paleta.
+
+## Um botão pra conferir
+
+<CodeTabs items={BUTTON} id="install-btn" />

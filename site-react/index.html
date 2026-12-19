@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR" class="w-lava">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maktub: sóbrio na interface, vivo no fundo</title>
+  <meta name="description" content="Maktub: design system autoral pra iPhone, iPad, Mac, Android, Windows e web." />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <!-- aplica o último tema antes de desenhar, pra não piscar -->
+  <script>
+    try {
+      const d = JSON.parse(localStorage.getItem("mk-site-vars") || "null");
+      if (d && !(d.auto && matchMedia("(prefers-color-scheme: dark)").matches !== (d.sc === "dark"))) {
+        const r = document.documentElement;
+        for (const k in d.v) r.style.setProperty(k, d.v[k]);
+        r.style.colorScheme = d.sc; r.dataset.scheme = d.sc;
+        r.className = "w-" + d.w;
+      } else {
+        document.documentElement.dataset.scheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+---
+title: Toast
+section: Componentes
+lead: Avisa que algo aconteceu, sem interromper. Aparece em vidro no canto, some sozinho, e o fundo vivo reage junto.
+---
+import CodeTabs from "../../components/CodeTabs.jsx";
+
+<div class="preview wall" data-bubbles="8"><div class="stage" style="flex-direction:column">
+  <div class="toast g"><i data-ic="check-circle" style="--c:var(--ok)"></i><span class="tx">Projeto salvo<small>App Financeiro</small></span></div>
+  <div class="toast g"><i data-ic="x-circle" style="--c:var(--err)"></i><span class="tx">Não deu pra publicar<small>Sem conexão</small></span><button class="btn sec p">Tentar de novo</button></div>
+  <div class="toast g"><i data-ic="warning" style="--c:var(--warn)"></i><span class="tx">Bateria baixa<small>O fundo virou o LCD</small></span></div>
+</div>
+<div class="bar"><span>Testa:</span><button class="btn sec p" data-toast="ok">Deu certo</button><button class="btn sec p" data-toast="err">Deu errado</button><button class="btn sec p" data-toast="warn">Atenção</button></div>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+## Quando usar
+
+- Confirmar uma ação: salvou, enviou, copiou.
+- Avisar de um erro que dá pra tentar de novo.
+- Se a pessoa **precisa** decidir algo, use um diálogo. Toast não pede nada.
+
+## Como se comporta
+
+- Entra de baixo com a mola suave, no canto inferior direito (no celular, embaixo e no centro).
+- Some depois de 4 s; com uma ação, fica 8 s. Para de contar quando o mouse está em cima.
+- **Junto com o fundo:** sucesso deixa o fundo verde, erro vermelho e aviso amarelo por 2,4 s.
+- No máximo 3 na tela; o mais novo fica embaixo.
+
+## Código
+
+<CodeTabs id="toast-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `mk.toast(.success, "Projeto salvo", detail: "App Financeiro")  // o fundo fica verde junto` },
+  { label: "Compose", lang: "kotlin", code: `mk.toast(MkEvent.Success, "Projeto salvo", detail = "App Financeiro")` },
+  { label: "Web Components", lang: "js", code: `import { toast } from "@maktub/web";
+toast("ok", "Projeto salvo", { detail: "App Financeiro" });
+toast("err", "Não deu pra publicar", { action: ["Tentar de novo", publicar] });` },
+  { label: "React", lang: "tsx", code: `const toast = useToast();
+toast.success("Projeto salvo", { detail: "App Financeiro" });` },
+]} />
+
+## Propriedades
+
+| Nome | Tipo | Padrão | O que faz |
+|---|---|---|---|
+| `kind` | `ok` · `err` · `warn` · `info` | `info` | Ícone, cor e evento no fundo |
+| `title` | texto | — | Uma frase curta |
+| `detail` | texto | — | Segunda linha |
+| `action` | rótulo e função | — | Um botão; dobra o tempo na tela |
+| `duration` | ms | `4000` | Tempo até sumir |
+
+## Acessibilidade
+
+- A área dos toasts é uma região `aria-live="polite"`: o leitor de tela lê sem interromper.
+- Erros importantes não podem existir só num toast: mostre também no lugar do problema.
+- Toast com ação fica na ordem do Tab e não some enquanto tem foco.
+
+<script>{`
+const L={ok:["check-circle","Projeto salvo","App Financeiro"],err:["x-circle","Não deu pra publicar","Sem conexão"],warn:["warning","Atenção","Bateria baixa"]};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-toast]");if(!b)return;const k=b.dataset.toast,[ic,t,d]=L[k];
+ const el=document.createElement("div");el.className="toast g grosso";el.innerHTML='<i data-ic="'+ic+'" style="--c:var(--'+k+')"></i><span class="tx">'+t+'<small>'+d+'</small></span>';
+ const box=document.getElementById("toasts");box.append(el);while(box.children.length>3)box.firstChild.remove();
+ const ev=document.createElement("button");ev.dataset.ev=k;ev.hidden=true;document.body.append(ev);ev.click();ev.remove();
+ setTimeout(()=>el.remove(),4000)});
+`}</script>

@@ -1,0 +1,71 @@
+---
+title: Acessibilidade
+section: Fundamentos
+lead: WCAG AA em todas as paletas, conferido par a par. Vidro, fundo vivo e movimento cedem quando o sistema pede.
+---
+import ContrastTable from "../../components/ContrastTable.jsx";
+
+## A régua
+
+| O quê | Mínimo |
+|---|---|
+| Texto e texto suave | **4,5:1** contra o fundo e as duas superfícies |
+| Texto em cima da cor principal | **4,5:1** (branco ou quase preto, o que der mais) |
+| Cor principal, bordas de campo e ícones de evento | **3:1** |
+| Toque | **44 px** no iPhone e iPad, **48 px** no Android e na web com dedo |
+| Anel de foco | **2 px** na cor principal, a 2 px de distância, com brilho de 28 px (anel de vidro, igual ao mouse em cima de todo controle) |
+
+## As 19 paletas
+
+<ContrastTable />
+
+A cor do sistema e as cores livres são ajustadas na hora: clareiam no escuro e escurecem no claro até passar. Os tons do Catppuccin usam uma versão escurecida no Latte pelo mesmo motivo.
+
+## Foco
+
+<div class="demo-row">
+  <button class="btn pri">Tab chega aqui</button>
+  <button class="btn sec">E aqui</button>
+  <label class="cr"><input type="checkbox" class="ck" />E aqui</label>
+</div>
+
+- Aperta Tab: o anel aparece só com teclado, nunca no clique.
+- Tudo que se clica também se alcança com Tab, na ordem da leitura.
+- Diálogos e o Prompt prendem o foco enquanto estão abertos e devolvem ao fechar.
+
+## Texto em cima do fundo vivo
+
+Texto direto sobre a lava ou as bolhas fica do lado esquerdo, e o fundo escurece aos poucos dali até passar do meio (o degradê do lado). Isso garante 4,5:1 em qualquer paleta e qualquer cor do fundo, sem mancha borrada atrás do texto. Melhor ainda: põe o texto num vidro.
+
+<div class="preview wall" data-bubbles="6"><div class="stage" style="gap:24px;justify-content:flex-start;padding-left:28px">
+  <h3 class="onwall" style="margin:0;font-size:28px">Texto com proteção</h3>
+  <div class="g fino" style="padding:10px 16px;border-radius:var(--r)">Ou dentro do vidro</div>
+</div>
+</div>
+
+## Quando o sistema pede
+
+| Opção do sistema | O que muda |
+|---|---|
+| Reduzir movimento | Tudo vira um fade de 150 ms; a lava e as bolhas param |
+| Reduzir transparência | O vidro vira sólido e o fundo vivo some atrás |
+| Alto contraste | Borda cheia em tudo, sem linhas de CRT e sem granulado |
+| Texto maior | A escala de tipo cresce junto; nada corta, as linhas quebram |
+| Modo escuro ou claro | Mocha ou Latte, na hora |
+| Economia de bateria | O fundo vira o LCD, parado |
+
+## Leitores de tela
+
+- Todo ícone sozinho tem nome; ícone ao lado de texto é decorativo.
+- Estados são anunciados: ligado e desligado no switch, marcado no checkbox, atual na lista.
+- Toasts ficam numa região `aria-live="polite"`. Erro importante aparece também no lugar do problema.
+- Cor nunca é a única pista: erro tem ícone e texto, evento no fundo vem com mensagem.
+
+## Faça e não faça
+
+| Faça | Não faça |
+|---|---|
+| Conferir o contraste com a régua do Maktub | Texto suave em cima do fundo vivo |
+| Usar o vidro pra separar texto do fundo | Tirar o anel de foco |
+| Deixar a área de toque crescer sem mudar o desenho | Botão de 32 px no celular |
+| Testar com Reduzir movimento e transparência ligados | Animação que não pode ser desligada |
