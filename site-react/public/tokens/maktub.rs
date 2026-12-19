@@ -1,4 +1,4 @@
-// Maktub 0.1.0 · Automático: gerado a partir de maktub.tokens.json. Não edite à mão.
+// Maktub 0.2.0 · Automático: gerado a partir de maktub.tokens.json. Não edite à mão.
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Rgba(pub u8, pub u8, pub u8, pub u8);

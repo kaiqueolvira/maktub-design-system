@@ -1,6 +1,6 @@
 # Site do Maktub: planejamento
 
-O que o site precisa ter, como ele se organiza e em que ordem construir. Todas as decisões de design estão no [MAKTUB.md](MAKTUB.md).
+O que o site precisa ter, como ele se organiza e em que ordem construir. Todas as decisões de design estão no [MAKTUB.md](../MAKTUB.md).
 
 ---
 

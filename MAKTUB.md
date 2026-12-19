@@ -1,6 +1,6 @@
 # Maktub: guia do sistema de design
 
-Este arquivo junta tudo o que já foi decidido no Maktub, como chegamos lá e o que falta. O planejamento do site está no [SITE.md](SITE.md). A seção 9 é o briefing pra quem vai cuidar dos **ícones de app**.
+Este arquivo junta tudo o que já foi decidido no Maktub, como chegamos lá e o que falta. O planejamento do site está no [docs/SITE.md](docs/SITE.md). A seção 9 é o briefing pra quem vai cuidar dos **ícones de app**.
 
 Legenda usada no texto (todas as escolhas de sistema estão fechadas; o que sobrou está na seção 8):
 - **Decidido**: já escolhido, não muda sem conversar.
@@ -54,7 +54,7 @@ O processo foi de escolher por partes, vendo tudo funcionando de verdade:
 4. **Amostra.** Uma página mostra o sistema aplicado de verdade: app de exemplo, componentes, tipografia, ícones, cores e fundos.
 5. **Ciclo.** A cada rodada as respostas eram atualizadas e vinha uma análise de pontos fracos, ideias novas e próximas escolhas. Depois disso o sistema era corrigido.
 
-Essas três páginas (escolhedor, amostra e respostas) são artifacts no claude.ai, privados do dono. Pra ver, peça o compartilhamento. Os arquivos fonte estão nas pastas `opcoes/`, `amostra/` e `respostas/` deste projeto.
+Essas três páginas (escolhedor, amostra e respostas) são artifacts no claude.ai, privados do dono. Pra ver, peça o compartilhamento. Os arquivos fonte estão nas pastas `prototipos/opcoes/`, `prototipos/amostra/` e `prototipos/respostas/` deste projeto.
 
 O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft ainda não começou.
 

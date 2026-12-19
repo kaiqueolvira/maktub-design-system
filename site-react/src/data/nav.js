@@ -1,4 +1,4 @@
-// Mapa do site (SITE.md, seção 2). "pronto: false" aparece na barra lateral como "em breve".
+// Mapa do site (docs/SITE.md, seção 2). "pronto: false" aparece na barra lateral como "em breve".
 export const NAV = [
   {
     t: "Começar", ic: "rocket-launch", items: [

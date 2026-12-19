@@ -14,3 +14,6 @@ desktop.ini
 
 # config local do Claude
 .claude/settings.local.json
+
+# Cloudflare
+.wrangler/

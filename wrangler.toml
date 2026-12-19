@@ -1,0 +1,4 @@
+# Cloudflare Pages: o site publicado é o site-react/
+name = "maktub"
+pages_build_output_dir = "site-react/dist"
+compatibility_date = "2026-12-01"
