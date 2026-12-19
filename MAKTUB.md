@@ -75,13 +75,19 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
 - **Corpo:** 16/24. Títulos com entrelinha 1,2. Títulos grandes com −1% de espaço entre letras.
 - **Texto pequeno sobre vidro:** ganha um peso a mais.
 
-### Cantos: Suaves (decidido)
+### Cantos: Suaves e contínuos, G2 (decidido)
 - 6 px nos detalhes.
 - 8 px de padrão: botões, cards e campos.
 - 12 px em janelas e painéis.
 - Pílula só em etiquetas.
 - Canto dentro de canto: raio de dentro = raio de fora − margem.
-- O squircle continua **em aberto**.
+- **Canto contínuo (G2) em tudo**, como o hardware da Apple: a curvatura cresce aos poucos a partir da reta, sem o degrau do quarto de círculo (G1). O raio é o do arco no meio do canto, e a suavização é 0,6 (a do iOS), então a curva começa 1,6 × raio antes da quina. Token `mk.radius.smoothing`.
+  - **Apple:** `RoundedRectangle(cornerRadius:style: .continuous)` (`Mk.shape(...)`).
+  - **Android:** `MkCornerShape(...)`, que vem no arquivo de tokens do Kotlin.
+  - **Windows (Slint):** `corner_path(w, h, r)`, que vem no arquivo de tokens do Rust e vira o `commands` de um `Path`.
+  - **Web:** `corner-shape: var(--corner)` junto do raio. Onde o navegador tem `corner-shape`, o raio cresce 1,6 × e o canto vira `superellipse(1.78)`, que passa pelo mesmo ponto do círculo na diagonal; onde não tem, fica o canto de círculo com o raio normal.
+  - **FigCraft:** "corner smoothing" de 60%.
+  - Círculos e pílulas continuam redondos.
 
 ### Botão principal: Gel leve (decidido)
 - Corte de bala (os anos 2000 revisitados), com metade do brilho.
@@ -89,7 +95,7 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
 - **Sombra:** `inset 0 1px 0 rgba(255,255,255,.32), 0 1px 3px rgba(0,0,0,.14)`.
 - **Borda:** 1 px na cor principal escurecida 8%.
 - **Tamanhos:** P 30, M 36 e G 44 px, com espaço interno de 10 a 16 px. A área de toque cresce de forma invisível até 48 × 48.
-- **Mouse em cima:** sobe 1 px, clareia 12% e ganha sombra colorida.
+- **Mouse em cima e foco do teclado (anel de vidro):** o botão não se mexe. Ganha um anel de 2 px na cor principal, a 2 px de distância, e o brilho de 28 px na cor principal a 30%, como a borda do vidro Terminal. O Tab mostra o mesmo anel, então mouse e teclado veem a mesma coisa. Escolhido entre 5 variações no escolhedor (gel acende, anel de vidro, mola, cursor e reflexo).
 - **Pressionado:** encolhe pra 96% e escurece 5%.
 - **Variações:** primário, secundário, vidro, fantasma e perigo.
 
@@ -114,7 +120,8 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
   - **texto e texto suave:** 4,5:1 contra o fundo e as duas superfícies;
   - **cor principal e ícones de evento:** 3:1.
 - **Texto direto sobre o fundo vivo:** leva uma sombra escura e borrada atrás pra passar de 4,5:1 em qualquer paleta.
-- **Anel de foco:** 2 px na cor principal, a 2 px de distância.
+- **Anel de foco:** o anel de vidro: 2 px na cor principal, a 2 px de distância, com brilho de 28 px na cor principal a 30%.
+- **Anel de vidro em todo controle:** botões, checkbox, rádio, switch, slider, seleção, campos, cards clicáveis e os controles do próprio site mostram o mesmo anel com o mouse em cima e com o Tab, e nenhum deles se mexe no hover (só o aperto encolhe). Linhas de navegação (lista, abas, barra lateral, trilha, barra de abas, itens do Prompt) ficam só com o fundo tingido no mouse e mostram o anel no Tab, pra uma lista não piscar anéis.
 - **Toque mínimo:** 44 px (iOS) e 48 px (Android).
 - **Reduzir transparência:** o vidro vira sólido e os fundos param.
 - **Alto contraste:** borda cheia, sem CRT e sem granulado.
@@ -256,7 +263,6 @@ Está tudo guardado como uma nota grande no código das páginas (`<script type=
 
 ## 8. O que ainda falta
 
-- **Squircle** onde a plataforma tem.
 - **Clique de teclado** no Prompt (ideia).
 - **Ainda não exportado:** os tokens pra JSON, o FigCraft e o código das plataformas.
 

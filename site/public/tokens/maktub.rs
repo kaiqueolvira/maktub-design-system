@@ -79,6 +79,35 @@ pub mod radius {
     pub const S: f32 = 6.0;
     pub const M: f32 = 8.0;
     pub const L: f32 = 12.0;
+    /// suavização do canto contínuo (G2)
+    pub const SMOOTHING: f32 = 0.6;
+}
+
+/// Canto contínuo (G2) do Maktub como caminho SVG, pro `Path { commands: ... }` do Slint
+/// ou qualquer desenho vetorial. `w` e `h` são o tamanho, `r` o raio (radius::M, por exemplo).
+pub fn corner_path(w: f32, h: f32, r: f32) -> String {
+    let half = w.min(h) / 2.0;
+    let r = r.min(half).max(0.0);
+    let xi = if r > 0.0 { radius::SMOOTHING.min(half / r - 1.0).max(0.0) } else { 0.0 };
+    let p = (1.0 + xi) * r;
+    let arc = 90.0 * (1.0 - xi);
+    let s = (arc / 2.0_f32).to_radians().sin() * r * 2.0_f32.sqrt();
+    let alpha = (90.0 - arc) / 2.0;
+    let c = r * (alpha / 2.0_f32).to_radians().tan() * (45.0 * xi).to_radians().cos();
+    let d = c * (45.0 * xi).to_radians().tan();
+    let b = (p - s - c - d) / 3.0;
+    let a = 2.0 * b;
+    let (ab, abc, bc) = (a + b, a + b + c, b + c);
+    format!(
+        "M {} 0 c {a} 0 {ab} 0 {abc} {d} a {r} {r} 0 0 1 {s} {s} c {d} {c} {d} {bc} {d} {abc} \
+         L {w} {} c 0 {a} 0 {ab} {} {abc} a {r} {r} 0 0 1 {} {s} c {} {d} {} {d} {} {d} \
+         L {p} {h} c {} 0 {} 0 {} {} a {r} {r} 0 0 1 {} {} c {} {} {} {} {} {} \
+         L 0 {p} c 0 {} 0 {} {d} {} a {r} {r} 0 0 1 {s} {} c {c} {} {bc} {} {abc} {} Z",
+        w - p,
+        h - p, -d, -s, -c, -bc, -abc,
+        -a, -ab, -abc, -d, -s, -s, -d, -c, -d, -bc, -d, -abc,
+        -a, -ab, -abc, -s, -d, -d, -d
+    )
 }
 pub const DURATION_MS: u32 = 420;
 pub const SPRING: [f32; 4] = [0.34, 1.2, 0.64, 1.0];

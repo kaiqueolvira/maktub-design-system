@@ -75,7 +75,11 @@ public enum Mk {
         public static let s: CGFloat = 6
         public static let m: CGFloat = 8
         public static let l: CGFloat = 12
+        /// canto contínuo (G2) em todo lugar, como o hardware da Apple
+        public static let style: RoundedCornerStyle = .continuous
     }
+    /// a forma padrão do Maktub: retângulo com canto contínuo (G2)
+    public static func shape(_ r: CGFloat = radius.m) -> RoundedRectangle { RoundedRectangle(cornerRadius: r, style: .continuous) }
     /// mola suave: 420ms
     public static let spring = Animation.spring(duration: 0.42, bounce: 0.18)
 }

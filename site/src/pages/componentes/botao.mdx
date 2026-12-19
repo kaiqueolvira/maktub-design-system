@@ -66,17 +66,15 @@ No toque, a área clicável sempre tem pelo menos 48 × 48 px, mesmo no tamanho 
 <div class="preview">
   <div class="stage">
     <button class="btn pri">Normal</button>
-    <button class="btn pri" style="transform:translateY(-1px);filter:brightness(1.12) saturate(1.08)">Mouse em cima</button>
+    <button class="btn pri" style="outline-color:var(--accent);box-shadow:var(--sh),var(--ring-glow)">Mouse em cima ou foco</button>
     <button class="btn pri" style="transform:scale(.96);filter:brightness(.95)">Pressionado</button>
-    <button class="btn pri" style="outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent)">Foco</button>
     <button class="btn pri" disabled>Desativado</button>
     <button class="btn pri" aria-busy="true"><span class="spin-b" aria-hidden="true">⠋</span>Carregando</button>
   </div>
 </div>
 
-- **Mouse em cima:** sobe 1 px e o gel brilha um pouco.
+- **Mouse em cima e foco (anel de vidro):** o botão não se mexe. Ganha um anel de 2 px na cor principal, a 2 px de distância, e o brilho de 28 px do vidro Terminal. É o mesmo anel com o mouse e com o Tab, então quem usa teclado vê exatamente o que quem usa mouse vê.
 - **Pressionado:** encolhe pra 96% com a mola suave.
-- **Foco:** anel de 2 px na cor principal, com halo.
 - **Carregando:** o ícone vira o carregamento braille e o texto continua lá.
 
 ## Código

@@ -1523,6 +1523,7 @@
     }
   },
   "radius": {
+    "$description": "Cantos contínuos (G2) em todo lugar: a curvatura cresce aos poucos a partir da reta, como no hardware da Apple. O raio é o do círculo no meio do canto; a curva começa (1 + smoothing) × raio antes da quina. Círculos e pílulas continuam redondos.",
     "s": {
       "$type": "dimension",
       "$value": "6px"
@@ -1538,6 +1539,11 @@
     "full": {
       "$type": "dimension",
       "$value": "999px"
+    },
+    "smoothing": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "Suavização do canto contínuo (G2). 0,6 é a do iOS; 0 seria o canto de círculo (G1)."
     }
   },
   "duration": {

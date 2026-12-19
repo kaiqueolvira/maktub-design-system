@@ -2,8 +2,22 @@
 package dev.maktub.tokens
 
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.min
+import kotlin.math.sin
+import kotlin.math.sqrt
+import kotlin.math.tan
 
 data class MkPalette(
     val bg: Color,
@@ -76,6 +90,49 @@ object Mk {
     val radiusS = 6.dp
     val radiusM = 8.dp
     val radiusL = 12.dp
+    /** suavização do canto contínuo (G2) */
+    const val cornerSmoothing = 0.6f
     const val durationMs = 420
     val spring = CubicBezierEasing(0.34f, 1.2f, 0.64f, 1f)
+}
+
+/**
+ * Canto contínuo (G2) do Maktub. Use no lugar de RoundedCornerShape:
+ * Modifier.clip(MkCornerShape(Mk.radiusM)).background(cor, MkCornerShape(Mk.radiusM))
+ */
+class MkCornerShape(private val radius: Dp, private val smoothing: Float = Mk.cornerSmoothing) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        val w = size.width; val h = size.height; val half = min(w, h) / 2f
+        val r = min(with(density) { radius.toPx() }, half)
+        val xi = maxOf(0f, min(smoothing, if (r > 0f) half / r - 1f else 0f))
+        val p = (1f + xi) * r
+        val deg = (PI / 180).toFloat()
+        val arc = 90f * (1f - xi)
+        val arcLen = sin(arc / 2f * deg) * r * sqrt(2f)
+        val alpha = (90f - arc) / 2f
+        val c = r * tan(alpha / 2f * deg) * cos(45f * xi * deg)
+        val d = c * tan(45f * xi * deg)
+        val b = (p - arcLen - c - d) / 3f
+        val a = 2f * b
+        val path = Path().apply {
+            moveTo(w - p, 0f)
+            relativeCubicTo(a, 0f, a + b, 0f, a + b + c, d)
+            arcTo(Rect(w - 2 * r, 0f, w, 2 * r), -45f - arc / 2f, arc, false)
+            relativeCubicTo(d, c, d, b + c, d, a + b + c)
+            lineTo(w, h - p)
+            relativeCubicTo(0f, a, 0f, a + b, -d, a + b + c)
+            arcTo(Rect(w - 2 * r, h - 2 * r, w, h), 45f - arc / 2f, arc, false)
+            relativeCubicTo(-c, d, -(b + c), d, -(a + b + c), d)
+            lineTo(p, h)
+            relativeCubicTo(-a, 0f, -(a + b), 0f, -(a + b + c), -d)
+            arcTo(Rect(0f, h - 2 * r, 2 * r, h), 135f - arc / 2f, arc, false)
+            relativeCubicTo(-d, -c, -d, -(b + c), -d, -(a + b + c))
+            lineTo(0f, p)
+            relativeCubicTo(0f, -a, 0f, -(a + b), d, -(a + b + c))
+            arcTo(Rect(0f, 0f, 2 * r, 2 * r), 225f - arc / 2f, arc, false)
+            relativeCubicTo(c, -d, b + c, -d, a + b + c, -d)
+            close()
+        }
+        return Outline.Generic(path)
+    }
 }
