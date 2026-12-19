@@ -59,6 +59,7 @@ ACCENTS = {
     "graphite": ("#6C7086", "#181825"), "silver": ("#F4F5F8", "#9CA0B0"),
     # extra glossy-era tones (vivid, not Catppuccin): lime, sun, cherry
     "lime": ("#D4F27A", "#5DA80B"), "sun": ("#FFF27A", "#F5B400"), "cherry": ("#FF7A7A", "#C00018"),
+    "amber": ("#FFC233", "#E06A00"), "leaf": ("#7CC24A", "#2E6B12"),
 }
 MOCHA = {"base": "#11111B", "surf": "#181825", "surf2": "#1E1E2E", "ink": "#CDD6F4"}
 OUTLINE = "#1E1E2E"  # Mocha surf2: the sticker outline
@@ -342,6 +343,8 @@ def _mask(ctx, p):
 def _highlight(ctx, p, gsize, strength=0.85, reach=0.5):
     """Glossy highlight that follows the contour: the shape, shrunk, faded from the top down."""
     x, y, w, h = p.bbox
+    if min(w, h) < gsize * 0.12:  # thin parts (stems, lines): a highlight would wash them out
+        return ""
     er = _erode(ctx, max(gsize * 0.03, min(w, h) * 0.11))
     fm = ctx.uid("hf")
     ctx.defs.append(f'<linearGradient id="{fm}g" x1="0" y1="{y:.0f}" x2="0" y2="{y + h * reach:.0f}" gradientUnits="userSpaceOnUse">'
@@ -388,9 +391,16 @@ def material(ctx, p, mat, color, plate_bottom, gsize, shadow=True):
         fill = _base(color) or ("#FFFFFF" if not color else t)
         gid = _rgrad(ctx, p, [(0, fill), (0.7, fill), (1, mix(fill, plate_bottom, 0.25))], 0.4, 0.3, 1.0)
         return wrap(f'<g filter="url(#{ol})">{p.paint(f"url(#{gid})")}</g>' + _highlight(ctx, p, gsize, 0.45, 0.35))
+    if mat == "petal":  # radial from the centre of the piece: dark at the base, bright at the tips
+        gid = _rgrad(ctx, p, [(0, shade(b, -0.2, 0.05)), (0.4, b), (0.85, mix(t, b, 0.35)), (1, mix(t, b, 0.2))], 0.5, 0.5, 0.52)
+        return wrap(p.paint(f"url(#{gid})") + _highlight(ctx, p, gsize, 0.18, 0.3))
     if mat == "satin":  # organic, soft: volume without specular (petals, leaves, skin)
         gid = _rgrad(ctx, p, [(0, mix(t, b, 0.3)), (0.55, mix(t, b, 0.8)), (1, shade(b, -0.12, 0.05))], 0.4, 0.3, 1.05)
-        return wrap(f'<g filter="url(#inner)">{p.paint(f"url(#{gid})")}</g>' + _highlight(ctx, p, gsize, 0.3, 0.3))
+        x_, y_, w_, h_ = p.bbox
+        body = p.paint(f"url(#{gid})")
+        if min(w_, h_) >= gsize * 0.12:  # the bevel blur is sized for the whole glyph: thin parts would wash out
+            body = f'<g filter="url(#inner)">{body}</g>'
+        return wrap(body + _highlight(ctx, p, gsize, 0.3, 0.3))
     if mat == "jelly":
         x, y, w, h = p.bbox
         body = _rgrad(ctx, p, [(0, shade(t, 0.12), 0.55), (0.55, mix(t, b, 0.6), 0.78), (1, shade(b, -0.12, 0.1), 0.98)], 0.5, 0.25, 1.0)
@@ -428,7 +438,7 @@ def sparkle(cx, cy, r):
 
 def build(glyph_path, style="tile", glyph_mode=None, accent="sky", top=None, bottom=None, glyph_color=None,
           shape=None, texture="none", gloss="arc", bezel="none", bleed=False, small=False, grey=False,
-          dark=False, title=None, part="all", ornament="none", glyph_scale=None, ground=None):
+          dark=False, title=None, part="all", ornament="none", glyph_scale=None, ground=None, glyph_dy=0.0):
     """part: "all", "back" (plate only: Android adaptive background) or "front" (artwork + gloss)."""
     top_c, bot_c = ACCENTS.get(accent, ACCENTS["sky"])
     top_c, bot_c = top or top_c, bottom or bot_c
@@ -479,6 +489,7 @@ def build(glyph_path, style="tile", glyph_mode=None, accent="sky", top=None, bot
     gy0 = by + (bs - gsize) / 2
     if style == "badge":
         gy0 = by + bs * 0.5 - gsize * 0.58  # sits a bit high, top breaks out of the ring
+    gy0 += glyph_dy * bs  # move the artwork (a macro scene crops it at the bottom edge)
     glyph = Glyph(glyph_path, bx + (bs - gsize) / 2, gy0, gsize)
     gx, gy, gw, gh = glyph.bbox
 
@@ -498,24 +509,36 @@ def build(glyph_path, style="tile", glyph_mode=None, accent="sky", top=None, bot
     if plated:
         layers = []
         if texture == "scene":
+            # MACRO PHOTO, not a landscape: deep sky, sun flare in the upper left, a blurred field below
+            # (shallow depth of field), bokeh discs and a vignette. The subject is big and cropped by the plate.
             gnd = pair(ground or "lime")
             d.append(f'<linearGradient id="body" x1="0" y1="{by:.0f}" x2="0" y2="{by + bs:.0f}" gradientUnits="userSpaceOnUse">'
-                     f'<stop offset="0" stop-color="{bot_c}"/><stop offset="0.75" stop-color="{mix(top_c, "#FFFFFF", 0.5)}"/></linearGradient>')
+                     f'<stop offset="0" stop-color="{shade(bot_c, -0.12, 0.05)}"/><stop offset="0.45" stop-color="{bot_c}"/>'
+                     f'<stop offset="0.7" stop-color="{mix(top_c, "#FFFFFF", 0.35)}"/><stop offset="1" stop-color="{mix(top_c, "#FFFFFF", 0.55)}"/></linearGradient>')
             layers.append(f'<rect width="{C:g}" height="{C:g}" fill="url(#body)"/>')
-            d.append(f'<radialGradient id="sun" cx="{bx + bs * 0.5:.0f}" cy="{by + bs * 0.62:.0f}" r="{bs * 0.45:.0f}" gradientUnits="userSpaceOnUse">'
-                     f'<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>')
+            d.append(f'<filter id="dof" filterUnits="userSpaceOnUse" x="0" y="0" width="{C:g}" height="{C:g}"><feGaussianBlur stdDeviation="{bs * 0.035:.0f}"/></filter>')
+            d.append(f'<filter id="bok" filterUnits="userSpaceOnUse" x="0" y="0" width="{C:g}" height="{C:g}"><feGaussianBlur stdDeviation="{bs * 0.006:.1f}"/></filter>')
+            # blurred field: a few soft green masses near the bottom, out of focus
+            d.append(f'<linearGradient id="field" x1="0" y1="{by + bs * 0.62:.0f}" x2="0" y2="{by + bs:.0f}" gradientUnits="userSpaceOnUse">'
+                     f'<stop offset="0" stop-color="{gnd[0]}"/><stop offset="1" stop-color="{shade(gnd[1], -0.12)}"/></linearGradient>')
+            field = "".join(f'<ellipse cx="{bx + bs * cx_:.0f}" cy="{by + bs * cy_:.0f}" rx="{bs * rx_:.0f}" ry="{bs * ry_:.0f}"/>'
+                            for cx_, cy_, rx_, ry_ in ((0.1, 0.92, 0.35, 0.22), (0.55, 0.98, 0.5, 0.24), (0.95, 0.88, 0.3, 0.2)))
+            layers.append(f'<g fill="url(#field)" filter="url(#dof)">{field}</g>')
+            # sun flare upper left
+            d.append(f'<radialGradient id="sun" cx="{bx + bs * 0.12:.0f}" cy="{by + bs * 0.1:.0f}" r="{bs * 0.6:.0f}" gradientUnits="userSpaceOnUse">'
+                     f'<stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="0.12" stop-color="#FFFBE0" stop-opacity="0.85"/>'
+                     f'<stop offset="0.45" stop-color="#FFFBE0" stop-opacity="0.18"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>')
             layers.append(f'<rect width="{C:g}" height="{C:g}" fill="url(#sun)"/>')
-            # soft clouds (blurred), two hills: a pale far one and a saturated near one
-            cl = "".join(f'<ellipse cx="{bx + bs * cx_:.0f}" cy="{by + bs * cy_:.0f}" rx="{bs * rx_:.0f}" ry="{bs * ry_:.0f}"/>'
-                         for cx_, cy_, rx_, ry_ in ((0.18, 0.22, 0.16, 0.06), (0.30, 0.19, 0.12, 0.07), (0.80, 0.30, 0.14, 0.05),
-                                                    (0.90, 0.27, 0.09, 0.05)))
-            layers.append(f'<g fill="#FFFFFF" opacity="0.75" filter="url(#glow)">{cl}</g>')
-            d.append(f'<linearGradient id="hill2" x1="0" y1="{by + bs * 0.70:.0f}" x2="0" y2="{by + bs:.0f}" gradientUnits="userSpaceOnUse">'
-                     f'<stop offset="0" stop-color="{mix(gnd[0], top_c, 0.45)}"/><stop offset="1" stop-color="{mix(gnd[1], top_c, 0.35)}"/></linearGradient>')
-            layers.append(f'<ellipse cx="{bx + bs * 0.15:.0f}" cy="{by + bs * 1.05:.0f}" rx="{bs * 0.7:.0f}" ry="{bs * 0.33:.0f}" fill="url(#hill2)"/>')
-            d.append(f'<linearGradient id="hill" x1="0" y1="{by + bs * 0.78:.0f}" x2="0" y2="{by + bs:.0f}" gradientUnits="userSpaceOnUse">'
-                     f'<stop offset="0" stop-color="{gnd[0]}"/><stop offset="1" stop-color="{gnd[1]}"/></linearGradient>')
-            layers.append(f'<ellipse cx="{bx + bs * 0.72:.0f}" cy="{by + bs * 1.22:.0f}" rx="{bs * 0.85:.0f}" ry="{bs * 0.42:.0f}" fill="url(#hill)"/>')
+            # bokeh: soft discs of light, bigger and fainter the closer they are
+            bk = ((0.78, 0.18, 0.07, 0.35), (0.9, 0.42, 0.045, 0.3), (0.66, 0.08, 0.035, 0.4), (0.15, 0.55, 0.06, 0.22),
+                  (0.3, 0.78, 0.08, 0.18), (0.85, 0.7, 0.05, 0.25), (0.08, 0.32, 0.03, 0.35))
+            layers.append("".join(f'<circle cx="{bx + bs * x_:.0f}" cy="{by + bs * y_:.0f}" r="{bs * r_:.0f}" fill="#FFFFFF" '
+                                  f'fill-opacity="{a_}" stroke="#FFFFFF" stroke-opacity="{a_ * 0.8:.2f}" stroke-width="{bs * 0.004:.1f}" filter="url(#bok)"/>'
+                                  for x_, y_, r_, a_ in bk))
+            # vignette
+            d.append(f'<radialGradient id="vig" cx="{bx + bs * 0.5:.0f}" cy="{by + bs * 0.45:.0f}" r="{bs * 0.75:.0f}" gradientUnits="userSpaceOnUse">'
+                     f'<stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.28"/></radialGradient>')
+            vignette = f'<rect width="{C:g}" height="{C:g}" fill="url(#vig)"/>'
         elif style == "orb" or style == "badge":
             d.append(f'<radialGradient id="body" cx="{C / 2:.0f}" cy="{by + bs * 0.72:.0f}" r="{bs * 0.62:.0f}" gradientUnits="userSpaceOnUse">'
                      f'<stop offset="0" stop-color="{shade(top_c, 0.02)}"/><stop offset="0.55" stop-color="{mid_c}"/>'
@@ -567,7 +590,7 @@ def build(glyph_path, style="tile", glyph_mode=None, accent="sky", top=None, bot
             if col is None:  # custom plate colours
                 t_, b_ = top_c, bot_c
                 col = b_
-        art.append(material(ctx, p, mat, col, bot_c, gsize))
+        art.append(material(ctx, p, mat, col, bot_c, gsize, shadow=(texture != "scene")))
     art_s = "".join(art)
     if ornament == "reflection" and style in ("object", "badge"):
         fl = gy + gh
@@ -577,6 +600,8 @@ def build(glyph_path, style="tile", glyph_mode=None, accent="sky", top=None, bot
                  f'<mask id="{rid}" maskUnits="userSpaceOnUse" x="0" y="0" width="{C:g}" height="{C:g}"><rect width="{C:g}" height="{C:g}" fill="url(#{rid}g)"/></mask>')
         o.append(f'<g mask="url(#{rid})"><g transform="translate(0 {2 * fl + C * 0.01:.0f}) scale(1 -1)">{art_s}</g></g>')
     o.append(f'<g clip-path="url(#plate)">{art_s}</g>' if style in ("tile", "orb") else art_s)
+    if plated and texture == "scene":
+        o.append(f'<g clip-path="url(#plate)">{vignette}</g>')
 
     # ---------- gloss + bevel on plates
     if style == "tile" and gloss != "none" and texture != "scene":
@@ -666,7 +691,7 @@ def flat(glyph_path, color="#FFFFFF", frac=0.48, title=None):
 
 def add_args(ap):
     ap.add_argument("--style", choices=["tile", "orb", "object", "badge"], default="tile")
-    ap.add_argument("--glyph", dest="glyph_mode", choices=["white", "emboss", "gloss", "chrome", "ink", "flat", "jelly", "sticker", "satin"])
+    ap.add_argument("--glyph", dest="glyph_mode", choices=["white", "emboss", "gloss", "chrome", "ink", "flat", "jelly", "sticker", "satin", "petal"])
     ap.add_argument("--accent", default="sky", help="accent: " + ", ".join(ACCENTS))
     ap.add_argument("--top", help="top colour (overrides accent)")
     ap.add_argument("--bottom", help="bottom colour (overrides accent)")
@@ -677,13 +702,14 @@ def add_args(ap):
     ap.add_argument("--gloss", choices=["arc", "lozenge", "none"], default="arc")
     ap.add_argument("--bezel", choices=["none", "metal", "dark"], default="none")
     ap.add_argument("--ornament", choices=["none", "swoosh", "sparkle", "reflection"], default="none")
-    ap.add_argument("--glyph-scale", type=float, help="artwork size as a fraction of the plate (wordmarks: ~0.8)")
+    ap.add_argument("--glyph-scale", type=float, help="artwork size as a fraction of the plate (wordmarks: ~0.8; macro scene: >1)")
+    ap.add_argument("--glyph-dy", type=float, default=0.0, help="move the artwork down by this fraction of the plate")
 
 
 def opts(a):
     return dict(style=a.style, glyph_mode=a.glyph_mode, accent=a.accent, top=a.top, bottom=a.bottom,
                 glyph_color=a.glyph_color, shape=a.shape, texture=a.texture, gloss=a.gloss, bezel=a.bezel,
-                ornament=a.ornament, glyph_scale=a.glyph_scale, ground=a.ground)
+                ornament=a.ornament, glyph_scale=a.glyph_scale, ground=a.ground, glyph_dy=a.glyph_dy)
 
 
 def main():

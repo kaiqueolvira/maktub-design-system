@@ -107,3 +107,15 @@ Lições:
 - **Testar a silhueta chapada e grande antes da pele.** Os cortes estavam visíveis no PNG da v2 e eu não dei zoom.
 - **Nada de contorno escuro** fora do adesivo. Volume vem de luz e sombra, não de traço.
 - **Não criar arquétipo que é a cara de uma marca.**
+
+## 7. Terceira avaliação: a cena
+
+A cena era a pior: um desenho de flor pequena num cartão de paisagem infantil (morros em elipse, nuvens, céu chapado). Nas referências, a cena é uma **foto em close**.
+
+O que mudou:
+- **Close e corte:** o assunto ocupa a placa e é cortado pela borda (`--glyph-scale 1.35 --glyph-dy 0.22`).
+- **Profundidade de campo:** o fundo é um campo desfocado, não morros com contorno. Tem bokeh e luz de sol no canto, e uma vinheta por cima.
+- **Sem sombra projetada** na cena, porque o céu está longe.
+- **Material `petal`:** o sombreado sai do centro da flor (escuro na base, claro na ponta). A pétala de trás usa um tom âmbar mais fundo que a da frente.
+- **Miolo:** 140 sementes em espiral de Fibonacci, que crescem para a borda.
+- O bisel e o brilho **não se aplicam a peças finas** (caule), porque o desfoque, calibrado para o glifo inteiro, lavava a cor delas.
