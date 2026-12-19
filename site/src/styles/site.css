@@ -28,12 +28,12 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 .top { position: sticky; top: 0; z-index: 40; padding: 10px max(2vw, 10px) 0 }
 .topbar { display: flex; align-items: center; gap: 6px; max-width: 1280px; margin: 0 auto; padding: 6px 8px; border-radius: var(--rb) }
 .logo { display: flex; align-items: center; gap: 10px; padding: 4px 12px 4px 4px; font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none }
-.mark { width: 30px; height: 30px; border-radius: var(--rs); background: linear-gradient(160deg in oklch, #fff5 0 40%, transparent 41%), linear-gradient(135deg in oklch, var(--accent), var(--acc2)); box-shadow: inset 0 1px 0 #fff9, 0 2px 8px rgba(0,0,0,.25) }
+.mark { width: 30px; height: 30px; border-radius: max(3px, calc(var(--rb) - 11px)); background: linear-gradient(160deg in oklch, #fff5 0 40%, transparent 41%), linear-gradient(135deg in oklch, var(--accent), var(--acc2)); box-shadow: inset 0 1px 0 #fff9, 0 2px 8px rgba(0,0,0,.25) }
 .links { display: flex; gap: 2px; flex: 1 }
-.links a { color: var(--ink); text-decoration: none; padding: 8px 12px; border-radius: var(--rs); font-size: 15px; transition: background-color .2s }
+.links a { color: var(--ink); text-decoration: none; padding: 8px 12px; border-radius: calc(var(--rb) - 6px); font-size: 15px; transition: background-color .2s }
 .links a:hover { background: color-mix(in oklch, var(--ink) 8%, transparent) }
 .links a[aria-current=page] { background: color-mix(in oklch, var(--accent) 18%, transparent) }
-.search { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 12px; border: 0; border-radius: var(--rs); cursor: pointer; color: var(--mute); background: color-mix(in oklch, var(--ink) 7%, transparent); font-size: 14px; min-width: 190px; transition: background-color .2s }
+.search { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 12px; border: 0; border-radius: calc(var(--rb) - 6px); cursor: pointer; color: var(--mute); background: color-mix(in oklch, var(--ink) 7%, transparent); font-size: 14px; min-width: 190px; transition: background-color .2s }
 .search:hover { background: color-mix(in oklch, var(--ink) 12%, transparent) }
 .search, .dot, .seg button, .evbar button, .pn a, a.tile, a.plat, .tp select, .preview .bar select { outline: 2px solid transparent; outline-offset: 2px }
 /* anel de vidro no mouse em cima, igual ao Tab (maktub.css) */
@@ -119,7 +119,7 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 :root[data-scheme=light] .astro-code, :root[data-scheme=light] .astro-code span { color: var(--shiki-light) }
 .tabs { border-radius: var(--rb); background: var(--surf); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden }
 .tabs [role=tablist] { display: flex; gap: 2px; padding: 6px 6px 0; overflow-x: auto; border-bottom: 1px solid var(--line) }
-.tabs [role=tab] { flex: none; border: 0; background: none; cursor: pointer; padding: 8px 12px; font-size: 14px; color: var(--mute); border-radius: var(--rs) var(--rs) 0 0; white-space: nowrap; --sh: inset 0 -2px 0 transparent; box-shadow: var(--sh); transition: color .2s, box-shadow .2s }
+.tabs [role=tab] { flex: none; border: 0; background: none; cursor: pointer; padding: 8px 12px; font-size: 14px; color: var(--mute); border-radius: calc(var(--rb) - 6px) calc(var(--rb) - 6px) 0 0; white-space: nowrap; --sh: inset 0 -2px 0 transparent; box-shadow: var(--sh); transition: color .2s, box-shadow .2s }
 .tabs [role=tab]:hover { color: var(--ink) }
 .tabs [role=tab][aria-selected=true] { color: var(--ink); --sh: inset 0 -2px 0 var(--accent) }
 .tabs .mk-has-ind [role=tab][aria-selected=true] { --sh: 0 0 #0000 }

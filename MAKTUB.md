@@ -88,6 +88,8 @@ O FigCraft já está conectado pra trabalho de design, mas o desenho no FigCraft
   - **Web:** `corner-shape: var(--corner)` junto do raio. Onde o navegador tem `corner-shape`, o raio cresce 1,6 × e o canto vira `superellipse(1.78)`, que passa pelo mesmo ponto do círculo na diagonal; onde não tem, fica o canto de círculo com o raio normal.
   - **FigCraft:** "corner smoothing" de 60%.
   - **Tudo que tem raio é G2, sem exceção:** pílulas (switch, progresso, slider, chips, botões redondos) viram a cápsula contínua e círculos (avatar, bolinhas, rádio, bolinha do switch) viram squircle. Critério do kit.
+  - **Canto de dentro = canto de fora − vão.** Uma peça dentro de outra (botão no trilho, item na barra, logo na barra, mapinha no painel) tem raio igual ao de fora menos o espaço entre as duas bordas, medido com o G2 já aplicado. As curvas ficam paralelas. Nunca um token pequeno fixo dentro de um grande. Critério do kit.
+  - **Avatar é sempre o squircle redondinho**, pra pessoa e pra time. Não existe avatar quadrado.
 
 ### Botão principal: Gel leve (decidido)
 - Corte de bala (os anos 2000 revisitados), com metade do brilho.
