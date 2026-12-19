@@ -1,0 +1,65 @@
+---
+title: Table
+section: Components
+lead: "Data in rows and columns to compare. Solid surface, numbers on the right in Mono and rows that highlight on hover."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import CompWire from "../../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="display:block;overflow-x:auto">
+  <table class="tbl" style="max-width:600px">
+    <thead><tr><th scope="col">Project</th><th scope="col">Platform</th><th scope="col">Status</th><th scope="col" class="num">Progress</th></tr></thead>
+    <tbody>
+      <tr><td>Finance App</td><td>iOS, Android</td><td><span class="tag ok"><i data-ic="check-circle"></i>On track</span></td><td class="num">72%</td></tr>
+      <tr aria-selected="true"><td>Maktub Site</td><td>Web</td><td><span class="tag warn"><i data-ic="warning"></i>Late</span></td><td class="num">45%</td></tr>
+      <tr><td>Windows Dashboard</td><td>Windows</td><td><span class="tag">Stopped</span></td><td class="num">8%</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+## When to use
+
+- Data that people compare across rows: numbers, dates, statuses.
+- Few fields per item, or reading on a phone: use cards or a list.
+
+## Anatomy and behavior
+
+- Header at 13 px in the soft text color; cells with 10 by 14 px of space.
+- Numbers on the right, in Mono with same-width digits.
+- Selected row with a background in the accent color at 12%.
+- Sorting: click the header, with an arrow showing the direction.
+- On a phone, the table scrolls sideways and the first column stays fixed.
+
+## Code
+
+<CodeTabs id="tb-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Table(projetos, selection: $selecionado) {
+  TableColumn("Project", value: \\.nome)
+  TableColumn("Progress") { Text($0.progresso, format: .percent).monospacedDigit() }
+}
+.mkTableStyle()` },
+  { label: "Compose", lang: "kotlin", code: `MkTable(rows = projetos, columns = listOf(MkColumn("Project") { it.nome }, MkColumn("Progress", numeric = true) { "\${it.progresso}%" }))` },
+  { label: "Web Components", lang: "html", code: `<mk-table sortable>
+  <table>...</table>
+</mk-table>` },
+  { label: "CSS", lang: "html", code: `<table class="tbl">
+  <thead><tr><th scope="col">Project</th><th scope="col" class="num">Progress</th></tr></thead>
+  <tbody><tr><td>Finance App</td><td class="num">72%</td></tr></tbody>
+</table>` }
+]} />
+
+## Accessibility
+
+- Headers with `scope`; sorting is announced with `aria-sort`.
+- A table is for data; never for building layout.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Align numbers to the right | Center everything |
+| A tag for status | Color alone for status |
+
+<CompWire />

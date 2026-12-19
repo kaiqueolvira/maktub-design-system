@@ -1,0 +1,63 @@
+---
+title: Progress
+section: Components
+lead: "How much is left, in blocks. The bar is made of pieces, like a terminal download, and can come with text in █ and ░."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import CompWire from "../../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:16px;width:min(420px,100%)">
+    <div style="display:grid;gap:6px"><span style="display:flex;justify-content:space-between;font-size:14px">Uploading files <span class="blocks-txt" data-blocks-txt="pg1"></span></span><div class="blocks" id="pg1" data-blocks="0.62" role="progressbar" aria-label="Uploading files" aria-valuemin="0" aria-valuemax="100"></div></div>
+    <div style="display:grid;gap:6px"><span style="font-size:14px">Space used</span><div class="blocks" id="pg2" data-blocks="0.3" data-n="10" style="height:10px" role="progressbar" aria-label="Space used" aria-valuemin="0" aria-valuemax="100"></div></div>
+  </div>
+</div>
+<div class="bar"><button class="btn pri p" data-blocks-play="pg1"><i data-ic="play"></i>Fill</button></div>
+</div>
+
+## When to use
+
+- A measurable task that takes more than 2 s: uploading, downloading, installing.
+- How much of something has been used: space, quota, steps.
+- No way to measure: use [loading](/en/componentes/carregamento/).
+
+## Anatomy and behavior
+
+- 20 blocks (10 in the small one) with 2 px between them; the filled ones use the accent color with a highlight on top.
+- Each block lights up all at once; no bar sliding across.
+- Optional text in Mono repeats the value: `██████░░░░ 62%`.
+- Finished with success: it triggers the green event on the background.
+
+## Code
+
+<CodeTabs id="pg-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkProgress(value: 0.62, label: "Uploading files", showsText: true)` },
+  { label: "Compose", lang: "kotlin", code: `MkProgress(progress = 0.62f, label = "Uploading files", blocks = 20)` },
+  { label: "Web Components", lang: "html", code: `<mk-progress value="62" label="Uploading files" text></mk-progress>` },
+  { label: "CSS", lang: "html", code: `<div class="blocks" role="progressbar" aria-label="Uploading files" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100">
+  <i class="on"></i>...<i></i>
+</div>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `value` | 0 to 1 (0 to 100 on the web) | — | How far along it is |
+| `label` | text | — | What is happening; required |
+| `blocks` | number | `20` | How many blocks |
+| `text` | boolean | `false` | Shows the text in █ and ░ |
+
+## Accessibility
+
+- `role="progressbar"` with value, minimum and maximum.
+- The value is announced every 10%, not on every block.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Say what is loading | A bar that goes backward |
+
+<CompWire />

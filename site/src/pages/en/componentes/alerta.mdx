@@ -1,0 +1,72 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Alert
+section: Components
+lead: "A message that stays on screen until it is solved: info, success, warning or error, attached to the place it is about."
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import CompWire from "../../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:10px;width:min(560px,100%)">
+    <div class="alert" role="status"><i data-ic="info"></i><div><b>Version 0.2 available</b><p>It has new components and the Tools.</p></div><button class="btn gh ico p" aria-label="Close notice" onclick="this.closest('.alert').remove()"><i data-ic="x"></i></button></div>
+    <div class="alert ok" role="status"><i data-ic="check-circle"></i><div><b>Payment confirmed</b><p>The receipt was sent to your email.</p></div></div>
+    <div class="alert warn" role="status"><i data-ic="warning"></i><div><b>Your trial ends in 3 days</b><p>After that, projects become read-only.</p><div class="acts"><button class="btn pri p">Subscribe</button><button class="btn gh p">Remind me later</button></div></div></div>
+    <div class="alert err" role="alert"><i data-ic="x-circle"></i><div><b>Couldn't sync</b><p>Check your connection and try again.</p><div class="acts"><button class="btn sec p">Try again</button></div></div></div>
+  </div>
+</div>
+</div>
+
+## When to use
+
+- Something that matters until it is solved: expiring plan, stalled sync, an error in a form.
+- A notice that passes (saved, copied): use a [toast](/en/componentes/toast/).
+- Something that needs a decision now: use a [dialog](/en/componentes/dialogo/).
+
+## Anatomy and behavior
+
+- **Terminal style:** 1 px dashed border in the state color (60%), an almost colorless background and a 4 px corner. Title in Mono. No bar on the left. Icon and text in the same color.
+- Title at 15 px weight 500 and text at 14 px; up to two actions.
+- It can have a close X when it is only information.
+- It sits at the top of the area it explains, not at the top of the whole page.
+
+## Code
+
+<CodeTabs id="al-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkAlert(.warning, title: "Your trial ends in 3 days", message: "After that, projects become read-only.") {
+  MkButton("Subscribe", style: .primary) { assinar() }
+}` },
+  { label: "Compose", lang: "kotlin", code: `MkAlert(kind = MkAlertKind.Error, title = "Couldn't sync", message = "Check your connection and try again.") {
+    MkButton("Try again", onClick = ::sincronizar)
+}` },
+  { label: "Web Components", lang: "html", code: `<mk-alert kind="warn" title="Your trial ends in 3 days">
+  After that, projects become read-only.
+  <mk-button slot="actions" kind="primary">Subscribe</mk-button>
+</mk-alert>` },
+  { label: "CSS", lang: "html", code: `<div class="alert err" role="alert">
+  <i class="ph ph-x-circle"></i>
+  <div><b>Couldn't sync</b><p>Check your connection.</p></div>
+</div>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `kind` | `info` · `ok` · `warn` · `err` | `info` | Color and icon |
+| `title` | text | — | One sentence |
+| `dismissible` | boolean | `false` | Shows the X |
+
+## Accessibility
+
+- Errors use `role="alert"` (read right away); the rest use `role="status"`.
+- Icon and title say the type; not only the color.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Say what to do | "An error occurred." |
+
+<CompWire />

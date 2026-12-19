@@ -1,0 +1,83 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Text field
+section: Components
+lead: For typing. Solid background, thin border and a ring in the accent color when focused. There is a terminal version, with the prompt in front.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+<div class="preview"><div class="stage" style="display:grid;gap:16px;justify-content:stretch;max-width:420px;margin:0 auto">
+  <div class="field"><label for="f1">Project name</label><div class="inp"><i data-ic="folder-simple"></i><input id="f1" placeholder="Finance App" /></div></div>
+  <div class="field"><label for="f2">Command</label><div class="inp cli"><b>$</b><input id="f2" value="mk build --all" /></div></div>
+  <div class="field err"><label for="f3">Email</label><div class="inp"><i data-ic="at"></i><input id="f3" value="name@" aria-invalid="true" aria-describedby="f3e" /></div><small id="f3e">The domain after the @ is missing.</small></div>
+</div></div>
+
+## When to use
+
+- One line of text: names, emails, searches, commands.
+- Long text: the text area, which grows downward.
+- To pick among a few options, use a radio or a select, not a field.
+
+## Anatomy
+
+1. **Label** above, always visible. The placeholder is an example, never the label.
+2. **Icon**, optional, on the left, in the soft text color.
+3. **Box** of 44 px, 8 px corner, background on surface 2.
+4. **Help or error** below, at 13 px.
+
+## Variations and states
+
+<div class="preview"><div class="stage" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:start">
+  <div class="field"><label>Normal</label><div class="inp"><input placeholder="Type here" /></div></div>
+  <div class="field"><label>Search</label><div class="inp"><i data-ic="magnifying-glass"></i><input placeholder="Search" /><kbd>Ctrl K</kbd></div></div>
+  <div class="field"><label>Terminal</label><div class="inp cli"><b>mk&gt;</b><input placeholder="command" /></div></div>
+  <div class="field"><label>Disabled</label><div class="inp dis"><input value="Can't be changed" disabled /></div></div>
+  <div class="field"><label>With help</label><div class="inp"><input placeholder="@user" /></div><small>Letters, numbers and _ only.</small></div>
+  <div class="field err"><label>With error</label><div class="inp"><input value="abc" aria-invalid="true" /></div><small>At least 4 characters.</small></div>
+</div></div>
+
+- **Hover and focus:** the glass ring around the box, same as on buttons (2 px in the accent color, 2 px away, with a 28 px glow). The cursor is also in the accent color.
+- **Error:** red border, and the message says what to do, not just that it went wrong.
+
+## Code
+
+<CodeTabs id="field-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkTextField("Project name", text: $name, icon: .folderSimple)
+MkTextField("Email", text: $email, error: emailValid ? nil : "The domain after the @ is missing.")` },
+  { label: "Compose", lang: "kotlin", code: `MkTextField(value = name, onValueChange = { name = it }, label = "Project name", icon = Ph.FolderSimple)
+MkTextField(value = email, onValueChange = { email = it }, label = "Email", error = "The domain after the @ is missing.")` },
+  { label: "Web Components", lang: "html", code: `<mk-field label="Project name" icon="folder-simple"></mk-field>
+<mk-field label="Email" type="email" error="The domain after the @ is missing."></mk-field>
+<mk-field label="Command" variant="terminal" prompt="$"></mk-field>` },
+  { label: "React", lang: "tsx", code: `<Field label="Project name" icon="folder-simple" value={name} onChange={setName} />
+<Field label="Email" error="The domain after the @ is missing." value={email} onChange={setEmail} />` },
+  { label: "CSS", lang: "html", code: `<div class="field">
+  <label for="nome">Project name</label>
+  <div class="inp"><i class="ph ph-folder-simple"></i><input id="nome"></div>
+</div>` },
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `label` | text | — | Label above; required |
+| `icon` | Phosphor name | — | Icon on the left |
+| `variant` | `default` · `terminal` | `default` | Terminal uses Mono and a prompt in front |
+| `help` | text | — | Help below |
+| `error` | text | — | Error message; turns on the error state |
+| `disabled` | boolean | `false` | Disables it |
+
+## Accessibility
+
+- The label is tied to the field (`for`/`id`, `accessibilityLabel`, `contentDescription`).
+- The error is tied with `aria-describedby` and marked with `aria-invalid`.
+- The field border passes 3:1 against the background; the text, 4.5:1.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Always-visible label above | Use the placeholder as the label |
+| An error that says how to fix it | "Invalid field" |
+| Show the error when leaving the field | Show it on every keystroke |

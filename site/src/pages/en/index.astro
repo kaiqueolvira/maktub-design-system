@@ -1,0 +1,64 @@
+---
+import Base from "../../layouts/Base.astro";
+import CodeTabs from "../../components/CodeTabs.astro";
+import { BUTTON_EN as BUTTON } from "../../data/samples.js";
+import { navFor } from "../../i18n.js";
+const NAV = navFor("en");
+const PLATS = [
+  ["device-mobile", "iPhone and iPad"], ["desktop", "Mac"], ["android-logo", "Android"],
+  ["windows-logo", "Windows (Rust)"], ["globe", "Web"],
+];
+---
+<Base title="Maktub">
+  <section class="hero wall" data-bubbles="18">
+    <div class="wrap">
+      <div class="onwall" style="max-width:760px">
+        <h1><span class="gota" aria-hidden="true"></span>Maktub</h1>
+        <p class="lead">An independent design system for iPhone, iPad, Mac, Android, Windows and the web. Calm on the surface, alive underneath: glass with a terminal soul in front, a lava lamp behind.</p>
+      </div>
+      <div class="acts">
+        <a class="btn pri gg" href="/en/comecar/"><i data-ic="rocket-launch"></i>Get started</a>
+        <button class="btn gg glass g fino" id="heroTheme"><i data-ic="palette"></i>Build my theme</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Three ideas</h2>
+    <p>Everything in Maktub comes from three decisions. The rest follows from them.</p>
+    <div class="grid">
+      <div class="tile"><span class="ic"><i data-ic="square-half"></i></span><h3>Glass with a purpose</h3><p>Glass only on what floats: bars, menus, dialogs. Anything you read sits on a solid surface.</p></div>
+      <div class="tile"><span class="ic"><i data-ic="terminal-window"></i></span><h3>Terminal soul</h3><p>Little blur, an accent-color border and CRT lines. The Prompt (Ctrl K) is the shortcut to everything.</p></div>
+      <div class="tile"><span class="ic"><i data-ic="lamp"></i></span><h3>Live background</h3><p>A patterned lava lamp, bubbles with sun rays or LCD. The background reacts when something works or fails.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>The same button everywhere</h2>
+    <p>The look is one. The code changes with the platform, and the tab you pick is remembered across the whole site.</p>
+    <div class="split">
+      <div class="preview wall"><div class="stage">
+        <button class="btn pri"><i data-ic="paper-plane-tilt"></i>Publish</button>
+        <button class="btn sec">Cancel</button>
+        <button class="btn glass g fino"><i data-ic="sparkle"></i>Glass</button>
+      </div></div>
+      <CodeTabs items={BUTTON} id="home" />
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Where to go</h2>
+    <div class="grid">
+      {NAV.map((s) => (
+        <a class="tile" href={(s.items.find((i) => i.pronto) ?? s.items[0]).href}><span class="ic"><i data-ic={s.ic}></i></span><h3>{s.t}</h3>
+          <p>{s.items.filter((i) => i.pronto).map((i) => i.t).join(", ") || "Coming soon"}</p></a>
+      ))}
+    </div>
+    <div class="plats">
+      {PLATS.map(([ic, t]) => <span class="plat"><i data-ic={ic}></i>{t}</span>)}
+    </div>
+  </section>
+  <script>
+    document.getElementById("heroTheme")?.addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("themeBtn")?.click(); });
+  </script>
+</Base>

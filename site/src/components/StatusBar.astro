@@ -1,6 +1,10 @@
 ---
 import THEME from "../generated/theme.json";
+import { langOf, t } from "../i18n.js";
 const { section } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const L = t(lang);
+const P = lang === "en" ? "/en" : "";
 ---
 <footer class="status">
   <div class="wrap">
@@ -9,8 +13,10 @@ const { section } = Astro.props;
     <span class="seg-s" id="sbTheme">tema</span>
     <span class="seg-s">{section}</span>
     <span class="sp"></span>
-    <span>Feito com o próprio Maktub</span>
-    <a href="/agradecimentos/">Agradecimentos</a>
+    <span>{L.madeWith}</span>
+    <a href={P + "/novidades/"}>{lang === "en" ? "What's new" : "Novidades"}</a>
+    <a href={P + "/privacidade/"}>{lang === "en" ? "Privacy" : "Privacidade"}</a>
+    <a href={P + "/agradecimentos/"}>{lang === "en" ? "Thanks" : "Agradecimentos"}</a>
     <a href="/tokens/maktub.tokens.json">tokens.json</a>
   </div>
 </footer>

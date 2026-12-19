@@ -1,0 +1,52 @@
+---
+title: Novidades
+section: Sobre
+lead: O que mudou em cada versão do Maktub e o que vem por aí. A versão de agora é a 0.2.
+---
+
+## 0.2: o sistema completo
+
+Dezembro de 2026. A 0.2 fecha tudo o que a 0.1 deixou como "em breve" e passa as escolhas de detalhe pelo escolhedor, uma por uma.
+
+### Páginas e ferramentas
+- **Todas as páginas prontas:** os 31 componentes, os 6 padrões e as 5 plataformas, cada um com prévia ao vivo, código pras quatro plataformas, propriedades e acessibilidade.
+- **Componente novo: Diagrama.** Arrasta pra mover, Ctrl + roda do mouse dá zoom, as setas e o + e − funcionam no teclado, e o minimapa de vidro mostra onde você está.
+- **Fundamentos novos:** "O nome" (o que quer dizer *maktub* e por que o sistema se chama assim) e "O porquê" (o motivo de cada escolha, com as fontes).
+- **Escolhedor de tema e criador de paleta**, e a exportação pra JSON, CSS, Tailwind, Swift, Kotlin e Rust.
+- **Tokens no formato estável 2025.10 do W3C Design Tokens.**
+- **Kit de design no FigCraft**, com 30 componentes ligados às variáveis e uma régua de 0 a 100 de quanto uma tela está Maktub.
+- **Logo novo:** a gota de gel, com favicon, ícone de app e manifesto.
+- **Site também em React**, ao lado do site em Astro.
+- **Site em inglês:** o mesmo endereço com `/en` na frente. O botão EN/PT na barra de cima troca de idioma na mesma página.
+
+### Regras novas
+- **Canto contínuo (G2) em tudo que tem raio, sem exceção.** Pílulas viram cápsula e círculos viram squircle. Onde o navegador ainda não tem `corner-shape` (Firefox e Safari), o canto é calculado à mão por um script sem dependência.
+- **Canto de dentro = canto de fora − vão.** Uma peça dentro de outra tem as curvas paralelas.
+- **Avatar sempre squircle**, pra pessoa e pra time.
+- **Todo degradê e toda mistura de cor em OKLCH**, pra o meio de duas cores não ficar cinza.
+- **Anel de vidro em todo controle**, no mouse em cima e no Tab, na cor do próprio controle. Nada se mexe no hover; só o aperto encolhe.
+- **Selecionado = ícone cheio + texto em negrito.** O ícone tem sempre a cor do texto ao lado.
+- **Nota em caixa Terminal** (borda tracejada, título em Mono, começando com "›"), **alerta com faixa de luz no topo** e **etiqueta em Mono**.
+- **Ícone do card na linha do título.**
+- **Texto sobre o fundo vivo com degradê do lado**, no lugar da mancha escura atrás do texto.
+- **Cursor de terminal em barra fina** de 2 px, nunca em bloco.
+- **Barra de rolagem fina de vidro**, de 6 px.
+- **Slider em blocos grossos**, com 44 px de toque, pensado pro celular.
+
+### Consertos
+- O título e o texto das páginas não vazam mais pra dentro das demonstrações (o diálogo e os cards estavam com o título gigante).
+- O diálogo de verdade abre no meio da tela, e não mais grudado no topo.
+- Sete cores de evento que não passavam de 3:1 contra as superfícies foram ajustadas.
+
+## 0.1: o começo
+
+O primeiro esqueleto: tokens, os temas Catppuccin Mocha e Latte, o vidro Terminal, a lava lamp de fundo, a mola suave e os primeiros componentes. As outras páginas apareciam como "em breve".
+
+## O que vem por aí
+
+Na 0.3:
+
+- Verificador de contraste com a régua do Maktub (texto 4,5:1, ícone 3:1).
+- Papéis de parede nas cores de cada paleta, pra computador e celular.
+- Temas do Maktub pro VS Code e pros terminais.
+- Laboratório do ícone de app.

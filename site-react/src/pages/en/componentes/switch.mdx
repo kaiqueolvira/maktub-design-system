@@ -1,0 +1,57 @@
+---
+title: Switch
+section: Components
+lead: Turns something on and off right away, with no save button. The knob moves with the soft spring.
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+
+<div class="preview"><div class="stage" style="display:grid;gap:12px;justify-content:center">
+  <label class="cr"><input type="checkbox" class="sw2" role="switch" checked />Blur on surfaces</label>
+  <label class="cr"><input type="checkbox" class="sw2" role="switch" />Interface sound</label>
+  <label class="cr"><input type="checkbox" class="sw2" role="switch" disabled />Disabled</label>
+</div></div>
+
+## When to use
+
+- A setting that applies right away: airplane mode, sound, notifications.
+- If the change only counts after saving, use a checkbox.
+- If the action is one-off (send, delete), use a button.
+
+## Anatomy
+
+- **Track** of 48 × 28 px in a pill shape: gray when off, accent color when on.
+- **Knob** of 22 px, white with a shadow, that moves 20 px with the 420 ms spring.
+- **Label** on the right, which also toggles it.
+- Touch: light vibration and the switch sound, if sound is on.
+
+## Code
+
+<CodeTabs id="sw-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Toggle("Interface sound", isOn: $som).toggleStyle(.maktub)` },
+  { label: "Compose", lang: "kotlin", code: `MkSwitch(checked = som, onCheckedChange = { som = it }, label = "Interface sound")` },
+  { label: "Rust", lang: "rust", code: `MkSwitch { text: "Interface sound"; checked <=> root.som; }` },
+  { label: "Web Components", lang: "html", code: `<mk-switch checked>Interface sound</mk-switch>` },
+  { label: "React", lang: "tsx", code: `<Switch checked={som} onChange={setSom}>Interface sound</Switch>` },
+  { label: "CSS", lang: "html", code: `<label class="cr"><input type="checkbox" class="sw2" role="switch">Interface sound</label>` },
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `checked` | boolean | `false` | On or off |
+| `label` | text | — | Label; required |
+| `disabled` | boolean | `false` | Disables it |
+
+## Accessibility
+
+- Switch role (`role="switch"`), announced as "on" or "off".
+- Space toggles it; the whole label is clickable.
+- On touch, the area is at least 48 px tall.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| A label that says what it turns on: "Interface sound" | A label that changes with the state: "On / Off" |
+| Immediate effect | Ask to save afterward |

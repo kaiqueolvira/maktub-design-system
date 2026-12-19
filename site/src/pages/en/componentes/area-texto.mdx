@@ -1,0 +1,65 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Text area
+section: Components
+lead: "A field for long, multi-line text. It grows downward as the person writes and shows how much is left when there is a limit."
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import CompWire from "../../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div class="field" style="width:min(460px,100%)">
+    <label for="at1">Project description</label>
+    <textarea class="inp" id="at1" rows="3" maxlength="280" placeholder="Tell us in a few lines what the app does">An app to track monthly spending, with goals and alerts when you go over the limit.</textarea>
+    <small><span id="at1c">79</span> of 280</small>
+  </div>
+</div>
+</div>
+
+<script>{`const a=document.getElementById("at1"),c=document.getElementById("at1c");const g=()=>{a.style.height="auto";a.style.height=a.scrollHeight+2+"px";c.textContent=a.value.length};a.addEventListener("input",g);g();`}</script>
+
+## When to use
+
+- Text longer than one line: descriptions, comments, messages.
+- Just one line (name, email): use the text field.
+
+## Anatomy and behavior
+
+- Starts with 3 lines and grows up to 10; after that it scrolls.
+- Same label, help and error as the text field.
+- With a limit, the counter sits below and turns red at the end.
+
+## Code
+
+<CodeTabs id="at-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkTextArea("Project description", text: $descricao, limit: 280)` },
+  { label: "Compose", lang: "kotlin", code: `MkTextArea(value = descricao, onValueChange = { descricao = it }, label = "Project description", maxLength = 280)` },
+  { label: "Web Components", lang: "html", code: `<mk-textarea label="Project description" maxlength="280" rows="3"></mk-textarea>` },
+  { label: "CSS", lang: "html", code: `<div class="field">
+  <label for="d">Project description</label>
+  <textarea class="inp" id="d" rows="3"></textarea>
+</div>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `label` | text | — | Label; required |
+| `rows` | number | `3` | Lines at the start |
+| `maxRows` | number | `10` | How far it grows |
+| `maxlength` | number | — | Limit and counter |
+
+## Accessibility
+
+- The counter is tied to the field with `aria-describedby` and is only announced near the limit.
+- Enter adds a line break; nothing is sent with Enter.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Let it grow with the text | A tiny area that forces scrolling |
+
+<CompWire />

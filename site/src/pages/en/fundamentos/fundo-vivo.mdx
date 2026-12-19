@@ -1,0 +1,91 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Live background
+section: Foundations
+lead: Maktub's motion lives behind the interface. Lava is the default, bubbles and LCD are options, and the background reacts to what happens in the app.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import WallSeg from "../../../components/WallSeg.astro";
+
+<div class="preview wall fv" data-bubbles="12">
+  <div class="stage" style="min-height:300px;flex-direction:column">
+    <div class="g fino fv-card"><b>A calm interface in front</b><span>Frosted glass covers the background and the text stays readable.</span></div>
+  </div>
+  <div class="bar">
+    <WallSeg id="fvWall" />
+    <button class="btn sec p" data-ev="ok">It worked</button>
+    <button class="btn sec p" data-ev="err">It failed</button>
+    <button class="btn sec p" data-ev="warn">Warning</button>
+  </div>
+</div>
+
+<style>{`
+.fv-card{display:grid;gap:4px;padding:16px 20px;border-radius:var(--rb);max-width:360px;text-align:center}
+.fv-card span{font-size:14px;color:var(--mute)}
+`}</style>
+
+The background you pick here applies to the whole site, just like the theme panel.
+
+## The three backgrounds
+
+| Background | What it is | When |
+|---|---|---|
+| **Lava** | WebGL metaballs with up to 3 neighboring, vibrant colors, behind frosted glass | The default |
+| **Bubbles** | Soap bubbles rising in water, with swaying sun rays and light shimmering on the surface | Option |
+| **LCD** | Only CRT lines over a gradient of the background color, no drawing and no animation | Option and saver mode |
+
+- Lava and bubbles use the **background color**, which follows the accent color until the person picks another.
+- The background stays behind everything. It only really shows on entry screens, empty screens and behind glass bars and dialogs.
+
+## Events
+
+| Event | Color | Example |
+|---|---|---|
+| It worked | The palette green | Saved, sent, published |
+| It failed | The palette red | Failed, no connection |
+| Warning | The palette yellow | Low battery, little space left |
+
+- The color comes in with a glow, lasts about **2.4 s** and goes back on its own.
+- On bubbles, the sun rays are what change color.
+- The event is never the only notice: it always comes with a [toast](/en/componentes/toast/) or a message on the screen.
+
+## Saver mode
+
+- With the battery at **20% or less and unplugged**, the background becomes the LCD, which doesn't animate. It comes back when charging.
+- In the apps, it also turns on with the system saver mode: Low Power on iPhone, iPad and Mac, Battery Saver on Android and Energy Saver on Windows.
+- With **Reduce motion**, lava and bubbles stay still. With **Reduce transparency**, glass becomes solid and the background disappears behind it.
+
+## Cost
+
+| Background | GPU | Why |
+|---|---|---|
+| Lava | Low | Drawn at low resolution and stretched; the frosted glass hides the jagged edges |
+| Bubbles | Medium | Rays in a shader and up to 12 bubbles in CSS |
+| LCD | Almost zero | Just a gradient and lines, drawn once |
+
+The background stops on its own when the window or tab is not visible.
+
+## In code
+
+<CodeTabs id="wall-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `ZStack {
+  MkWall()          // lava; becomes LCD in Low Power and stops with Reduce Motion
+  ConteudoView()
+}
+mk.event(.success)  // the background goes green for 2.4 s` },
+  { label: "Compose", lang: "kotlin", code: `Box {
+    MkWall(style = MkWallStyle.Lava)
+    Conteudo()
+}
+Mk.event(MkEvent.Success)` },
+  { label: "Rust", lang: "rust", code: `MkWall { style: lava; }   // Slint
+mk::event(Event::Success);` },
+  { label: "Web Components", lang: "html", code: `<mk-wall style-name="bolhas" bubbles="12"></mk-wall>
+<script type="module">
+  import { event } from "@maktub/web";
+  event("ok");   // "ok", "err" or "warn"
+</script>` },
+  { label: "CSS", lang: "html", code: `<div class="wall" data-bubbles="12">...</div>
+<!-- the chosen background comes from the class w-lava, w-bolhas or w-crt on <html> -->` },
+]} />
+

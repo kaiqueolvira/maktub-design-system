@@ -1,0 +1,74 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Tab bar
+section: Components
+lead: "The main navigation on the phone: up to five destinations at the bottom of the screen, within reach of the thumb."
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import CompWire from "../../../components/CompWire.astro";
+
+<div class="preview wall" data-bubbles="8">
+<div class="stage">
+  <div class="phone-demo">
+    <div style="flex:1;display:grid;place-items:center;color:var(--mute);font-size:14px">Content</div>
+    <nav class="tabbar g fino" aria-label="Example navigation">
+      <a href="#" aria-current="page"><i data-ic="house"></i>Home</a>
+      <a href="#"><i data-ic="magnifying-glass"></i>Search</a>
+      <a href="#"><i data-ic="folder-simple"></i>Projects</a>
+      <a href="#"><i data-ic="user"></i>Profile</a>
+    </nav>
+  </div>
+</div>
+</div>
+
+<style>{`.phone-demo{width:300px;height:420px;display:flex;flex-direction:column;padding:10px;border-radius: calc(28px * var(--g2));box-shadow:inset 0 0 0 1px var(--line),0 20px 40px rgba(0,0,0,.25)}`}</style>
+
+## When to use
+
+- Phone apps with 3 to 5 main sections.
+- More than 5: the least used go into a "More" item or into the profile.
+- On a landscape tablet and on the desktop, it becomes the sidebar.
+
+## Anatomy and behavior
+
+- Thin glass, stuck to the bottom and above the system safe area.
+- 24 px icon with an 11 px label below; the current item uses the accent color and a filled icon.
+- Tapping the current item goes back to the top of that section.
+
+## Code
+
+<CodeTabs id="ba-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `TabView(selection: $aba) {
+  InicioView().tabItem { MkTabLabel("Home", icon: .house) }.tag(Aba.inicio)
+  BuscarView().tabItem { MkTabLabel("Search", icon: .magnifyingGlass) }.tag(Aba.buscar)
+}
+.mkTabBar()   // where iOS requires Liquid Glass, Maktub lets it` },
+  { label: "Compose", lang: "kotlin", code: `MkNavigationBar {
+    Aba.entries.forEach { MkNavigationBarItem(it.nome, it.icone, selected = it == aba, onClick = { aba = it }) }
+}` },
+  { label: "Web Components", lang: "html", code: `<mk-tabbar>
+  <mk-tabbar-item icon="house" href="/" current>Home</mk-tabbar-item>
+  <mk-tabbar-item icon="magnifying-glass" href="/buscar">Search</mk-tabbar-item>
+</mk-tabbar>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `items` | list | — | From 3 to 5 destinations |
+| `selected` | text | — | Current destination |
+
+## Accessibility
+
+- It is a `nav`; the current item has `aria-current="page"`.
+- Each item is at least 48 px tall and the label is always visible.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| A label on every item | Icons only, with no name |
+| Destinations, not actions | A "+" button in the middle that opens something else |
+
+<CompWire />

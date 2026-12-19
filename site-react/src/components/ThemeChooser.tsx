@@ -9,10 +9,12 @@ function mount() {
 
   const $ = (s: string) => document.querySelector(s) as HTMLElement;
   const $$ = (s: string) => [...document.querySelectorAll(s)] as HTMLElement[];
+  const EN = document.documentElement.lang === "en";
+  const pre = EN ? "/en" : "";
 
   // paletas próprias também aparecem
   for (const [id, p] of Object.entries(PALS) as any) if (p.grp === MINE_GROUP)
-    $("#tcPals").insertAdjacentHTML("beforeend", `<button class="tc-pal" data-p="${id}" aria-pressed="false"><span class="tc-sw"><i style="background:${p.bg}"></i><i style="background:${p.surf2}"></i><i style="background:${p.accent}"></i><i style="background:${p.acc2}"></i></span>${p.n.replace(/[<>&]/g, "")}<small>Minha</small></button>`);
+    $("#tcPals").insertAdjacentHTML("beforeend", `<button class="tc-pal" data-p="${id}" aria-pressed="false"><span class="tc-sw"><i style="background:${p.bg}"></i><i style="background:${p.surf2}"></i><i style="background:${p.accent}"></i><i style="background:${p.acc2}"></i></span>${p.n.replace(/[<>&]/g, "")}<small>${EN ? "Mine" : "Minha"}</small></button>`);
 
   // link com o tema: #p=mocha&a=sky&w=lava
   const q = new URLSearchParams(location.hash.slice(1));
@@ -39,9 +41,9 @@ function mount() {
   $("#tcWall").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("button"); if (b) set({ w: b.dataset.w }); });
   $("#tcWc").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("button"); if (b) set({ wc: null }); });
   $("#tcWcPick").addEventListener("input", (e) => set({ wc: (e.target as HTMLInputElement).value.toUpperCase() }));
-  $("#tcLink").addEventListener("click", async () => { await navigator.clipboard.writeText(link()); const s = $("#tcLink").lastChild!; s.textContent = "Link copiado"; setTimeout(() => (s.textContent = "Copiar link"), 1500); });
+  $("#tcLink").addEventListener("click", async () => { await navigator.clipboard.writeText(link()); const s = $("#tcLink").lastChild!; s.textContent = EN ? "Link copied" : "Link copiado"; setTimeout(() => (s.textContent = EN ? "Copy link" : "Copiar link"), 1500); });
 
-  const pct = (n: number) => n.toFixed(1).replace(".", ",");
+  const pct = (n: number) => (EN ? n.toFixed(1) : n.toFixed(1).replace(".", ","));
   function sync() {
     const p = pal(), a = accentFor(p), an = accName(p);
     $$("#tcPals [data-p]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.p === state.p)));
@@ -50,14 +52,14 @@ function mount() {
     sys.setAttribute("aria-pressed", String(sysOn()));
     $$("#tcAcc [data-acc]").forEach((b) => { const x: any = ACCENTS.find((t: any) => t.id === b.dataset.acc); b.style.setProperty("--c", p.sc === "light" ? x.light : x.dark); b.setAttribute("aria-pressed", String(b.dataset.acc === an)); });
     ($("#tcPick") as HTMLInputElement).value = a.toLowerCase();
-    $("#tcAccName").textContent = state.acc ? `Cor livre ${a}` : sysOn() ? `Cor do sistema, ajustada: ${a}` : an ? `${(ACCENTS.find((x: any) => x.id === an) as any).n} ${a}` : `A da paleta ${a}`;
+    $("#tcAccName").textContent = state.acc ? (EN ? `Custom color ${a}` : `Cor livre ${a}`) : sysOn() ? (EN ? `System color, adjusted: ${a}` : `Cor do sistema, ajustada: ${a}`) : an ? `${(ACCENTS.find((x: any) => x.id === an) as any).n} ${a}` : (EN ? `The palette's own ${a}` : `A da paleta ${a}`);
     $$("#tcWall button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === state.w)));
     $("#tcWc [data-wc]").setAttribute("aria-pressed", String(!state.wc));
     ($("#tcWcPick") as HTMLInputElement).value = ((state.wc && state.wc !== "sys" ? state.wc : null) || a).toLowerCase();
     const on = a === p.accent ? p.on : onFor(a);
-    const checks: [string, number, number][] = [["Texto no fundo", contrast(p.ink, p.bg), 4.5], ["Texto suave", contrast(p.mute, p.surf), 4.5], ["Principal no fundo", contrast(a, p.bg), 3], ["Texto no botão", contrast(on, a), 4.5]];
+    const checks: [string, number, number][] = [[EN ? "Text on background" : "Texto no fundo", contrast(p.ink, p.bg), 4.5], [EN ? "Muted text" : "Texto suave", contrast(p.mute, p.surf), 4.5], [EN ? "Accent on background" : "Principal no fundo", contrast(a, p.bg), 3], [EN ? "Text on button" : "Texto no botão", contrast(on, a), 4.5]];
     $("#tcCheck").innerHTML = checks.map(([n, r, min]) => `<div class="${r >= min ? "ok" : "no"}"><i class="ph${r >= min ? "-fill ph-check-circle" : "-fill ph-x-circle"}" style="color:var(--${r >= min ? "ok" : "err"})"></i>${n}<b>${pct(r)}:1</b></div>`).join("");
-    ($("#tcExport") as HTMLAnchorElement).href = "/ferramentas/tokens/" + (state.p === "auto" ? "" : `#pal=${state.p}`);
+    ($("#tcExport") as HTMLAnchorElement).href = pre + "/ferramentas/tokens/" + (state.p === "auto" ? "" : `#pal=${state.p}`);
   }
   on("mk:theme", sync);
   sync();

@@ -1,0 +1,68 @@
+---
+title: Icon button
+section: Components
+lead: "A button with just an icon, for actions everyone recognizes. Always with a name for the screen reader and a tooltip on the mouse."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import CompWire from "../../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="gap:12px;padding-top:56px">
+  <button class="btn sec ico" aria-label="Copy" data-tip="Copy"><i data-ic="copy"></i></button>
+  <button class="btn gh ico" aria-label="Like" data-tip="Like"><i data-ic="heart"></i></button>
+  <button class="btn pri ico" aria-label="Add" data-tip="Add"><i data-ic="plus"></i></button>
+  <button class="btn dng ico" aria-label="Delete" data-tip="Delete"><i data-ic="trash"></i></button>
+  <button class="btn sec ico p" aria-label="Close" data-tip="Close"><i data-ic="x"></i></button>
+  <button class="btn gh ico" aria-label="Favorite" aria-pressed="true" data-tip="Remove from favorites"><i data-ic="star"></i></button>
+</div>
+</div>
+
+## When to use
+
+- Well-known actions: copy, close, delete, like, more options.
+- Toolbars, where space is tight.
+- If the icon is not obvious, use a button with text.
+
+## Anatomy and behavior
+
+- Same variants as the button: secondary, ghost, primary, danger and glass.
+- 36 px square, 30 for the small one. On touch, the area grows to 48 px without changing the look.
+- On (`aria-pressed`): the icon is filled, as the icon rule says.
+- The tooltip shows after 0.4 s with the mouse over it, or right away with keyboard focus.
+
+## Code
+
+<CodeTabs id="bi-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkIconButton(.copy, label: "Copy") { copiar() }
+MkIconButton(.star, label: "Favorite", isOn: $favorito)` },
+  { label: "Compose", lang: "kotlin", code: `MkIconButton(Ph.Copy, label = "Copy", onClick = ::copiar)
+MkIconToggle(Ph.Star, label = "Favorite", checked = favorito, onCheckedChange = { favorito = it })` },
+  { label: "Web Components", lang: "html", code: `<mk-button icon="copy" label="Copy"></mk-button>
+<mk-button icon="star" label="Favorite" toggle pressed></mk-button>` },
+  { label: "React", lang: "tsx", code: `<IconButton icon="copy" label="Copy" onClick={copiar} />` },
+  { label: "CSS", lang: "html", code: `<button class="btn sec ico" aria-label="Copy" data-tip="Copy"><i class="ph ph-copy"></i></button>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `icon` | Phosphor name | — | The icon |
+| `label` | text | — | Name for the screen reader and tooltip text; required |
+| `variant` | `sec` · `gh` · `pri` · `dng` · `glass` | `sec` | Look |
+| `pressed` | boolean | — | Turns it into an on/off button |
+
+## Accessibility
+
+- Without `label`, the button has no name: that is an error.
+- The tooltip repeats the name; don't put information in it that exists nowhere else.
+- On and off are announced through `aria-pressed`.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| An icon everyone knows | A made-up icon with no text |
+| A short tooltip, with a verb | A tooltip that explains the whole function |
+
+<CompWire />

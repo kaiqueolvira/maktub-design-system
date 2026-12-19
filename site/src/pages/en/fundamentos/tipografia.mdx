@@ -1,0 +1,49 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Typography
+section: Foundations
+lead: Ubuntu Sans for everything and Ubuntu Sans Mono for code or terminal. Seven sizes, three weights.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+## The scale
+
+<div class="tyscale">
+  <div><small>Display · 64 / 700</small><p style="font-size:clamp(40px,7vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.02em">Floating glass</p></div>
+  <div><small>Title 1 · 36 / 700</small><p style="font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-.01em">Recent projects</p></div>
+  <div><small>Title 2 · 28 / 700</small><p style="font-size:28px;font-weight:700;line-height:1.15">Window settings</p></div>
+  <div><small>Title 3 · 22 / 500</small><p style="font-size:22px;font-weight:500;line-height:1.2">Material and layers</p></div>
+  <div><small>Body · 16 / 400</small><p style="font-size:16px;line-height:1.5">Glass shows up only on what floats over the content. Everything meant for reading stays on a solid surface.</p></div>
+  <div><small>Caption · 13 / 400</small><p style="font-size:13px;color:var(--mute)">Updated 2 hours ago · 3 projects</p></div>
+  <div><small>Mono · 14 / 400</small><p style="font:14px/1.5 var(--mono);color:var(--accent-ink)">$ mk build --platform ios,android,windows</p></div>
+</div>
+
+<style>{`
+.tyscale{border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.tyscale>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 18px;border-top:1px solid var(--line)}
+.tyscale>div:first-child{border-top:0}
+.tyscale small{font:12px var(--mono);color:var(--mute)}
+.tyscale p{color:var(--ink)!important;overflow-wrap:anywhere}
+@media (max-width:640px){.tyscale>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+`}</style>
+
+## Rules
+
+- **Weights:** 400 for text, 500 for labels and buttons, 700 for titles. No 300 or 900.
+- **Line height:** body is 1.5. Titles are tighter, between 1.05 and 1.2.
+- **Width:** a paragraph does not go past about 70 characters per line.
+- **Mono:** only for code, commands, token values and the status bar.
+- **System size:** text follows the size the person chose on the device (Dynamic Type on iPhone, font scale on Android and Windows).
+- **Icons:** the icon stroke follows the size and weight of the text beside it, by the equation `t = s · (0.06 + 0.06·N) + 0.4`.
+
+## In code
+
+<CodeTabs id="type-code" items={[
+  { label: "CSS", lang: "css", code: `body { font: 16px/1.5 var(--sans); }
+h1 { font-size: 36px; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
+code { font-family: var(--mono); }` },
+  { label: "SwiftUI", lang: "swift", code: `Text("Recent projects").font(.maktub(.title1))
+Text("Updated 2 hours ago").font(.maktub(.caption)).foregroundStyle(.mkMute)` },
+  { label: "Compose", lang: "kotlin", code: `Text("Recent projects", style = MkType.title1)
+Text("Updated 2 hours ago", style = MkType.caption, color = Mk.colors.mute)` },
+]} />

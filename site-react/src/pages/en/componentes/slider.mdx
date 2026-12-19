@@ -1,0 +1,64 @@
+---
+title: Slider
+section: Components
+lead: "Picks a value in a range by dragging. Good when the exact value matters less than the feel: volume, brightness, radius."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import CompWire from "../../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:18px;width:min(380px,100%)">
+    <label style="display:grid;gap:4px"><span class="rng-h"><span>Glass blur</span><output for="sl1"></output></span><input type="range" class="rng" id="sl1" min="0" max="8" value="4" data-unit=" px" /></label>
+    <label style="display:grid;gap:4px"><span class="rng-h"><span>Volume</span><output for="sl2"></output></span><input type="range" class="rng" id="sl2" min="0" max="100" value="60" data-unit="%" /></label>
+  </div>
+</div>
+</div>
+
+## When to use
+
+- Continuous values that the person adjusts while watching the result.
+- Exact value (age, quantity): use a number field.
+- Few options (small, medium, large): use a button group.
+
+## Anatomy and behavior
+
+- **Thick blocks:** a 36 px track made of terminal blocks, filled with the accent color up to the value.
+- The handle is a thin 3 × 44 px bar, like the terminal cursor.
+- Tapping or dragging anywhere on the track changes the value: the touch area is 44 px, good for phones.
+- Label and value in Mono on top, outside the blocks: `› Name` on the left and the value in the accent color on the right.
+- Light vibration on each step, when there are steps.
+
+## Code
+
+<CodeTabs id="sl-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Slider(value: $blur, in: 0...8, step: 1) { Text("Glass blur") }
+  .tint(Mk.accent)` },
+  { label: "Compose", lang: "kotlin", code: `MkSlider(value = blur, onValueChange = { blur = it }, valueRange = 0f..8f, steps = 7, label = "Glass blur")` },
+  { label: "Web Components", lang: "html", code: `<mk-slider label="Glass blur" min="0" max="8" value="4" unit="px"></mk-slider>` },
+  { label: "CSS", lang: "html", code: `<label><span class="rng-h"><span>Glass blur</span><output>4 px</output></span>
+  <input type="range" class="rng" min="0" max="8" value="4"></label>
+<!-- JS updates --v with the percentage to paint the track -->` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `min`, `max` | number | `0`, `100` | Range |
+| `step` | number | `1` | Step |
+| `value` | number | — | Value |
+| `label` | text | — | Label; required |
+
+## Accessibility
+
+- Arrow keys change one step; Page Up and Page Down, ten; Home and End go to the ends.
+- The value is announced with its unit.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Show the value and the effect right away | A slider to pick between 3 options |
+
+<CompWire />

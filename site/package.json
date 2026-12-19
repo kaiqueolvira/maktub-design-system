@@ -6,9 +6,10 @@
   "scripts": {
     "tokens": "node scripts/tokens.mjs",
     "tokens:check": "node scripts/check-tokens.mjs",
-    "dev": "node scripts/tokens.mjs && astro dev",
-    "build": "node scripts/tokens.mjs && node scripts/check-tokens.mjs && astro build",
-    "preview": "astro preview"
+    "dev": "node scripts/tokens.mjs && node scripts/recursos.mjs && astro dev",
+    "build": "node scripts/tokens.mjs && node scripts/check-tokens.mjs && node scripts/recursos.mjs && astro build",
+    "preview": "astro preview",
+    "recursos": "node scripts/recursos.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",

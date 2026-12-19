@@ -1,0 +1,144 @@
+---
+layout: ../../../layouts/Docs.astro
+title: The reason behind every choice
+section: Foundations
+lead: Every number in Maktub has a reason. Here is the reason for each one, separating what comes from research and standards, what follows platform convention and what is taste, with the source for each.
+---
+
+## How to read this page
+
+Each choice carries a tag saying where the reason comes from:
+
+- **Evidence:** published research, a standard (WCAG) or a technical fact you can measure.
+- **Convention:** what platforms and the industry already do. Following it keeps people from being surprised.
+- **Taste:** a choice of identity. There is no study behind it, and that is fine. It just cannot break the other two.
+
+When taste and evidence clash, evidence wins. That is principle 2: legible before pretty.
+
+## Color
+
+| Choice | Why | Tag |
+|---|---|---|
+| Text at 4.5:1, icons and accent color at 3:1 | It is the WCAG AA minimum. The standard explains that 4.5:1 makes up for the loss of contrast of people with roughly 20/40 vision, common with age. 3:1 is the WCAG ruler for graphics and large text. [1] [2] | Evidence |
+| Checked pair by pair, in all 19 palettes | Contrast only exists between two colors. Text that passes against the background can fail against the card surface. That is how seven failing event colors showed up and were fixed. | Evidence |
+| Mocha in dark, Latte in light, following the system | Dark text on a light background is read with fewer errors in a lit environment (Piepenbrock et al., 2013). Dark is better at night and is the choice the person already made on the device. Following the system gets both cases right. [3] | Evidence |
+| Almost-black background (`#11111B`) and almost-white text (`#CDD6F4`) | Pure white on pure black "bleeds" and blurs for many people with astigmatism. Material's dark theme guide recommends a dark gray background and less saturated colors for the same reason. [4] | Convention |
+| Catppuccin as the official palette | Pastel tones already designed for dark and light, with four flavors and a huge community. People who code already know the palette from their editor and terminal. | Taste + Convention |
+| Sky as the default accent color | Blue is the color people already read as "you can click" (links). And the blue–yellow axis stays visible for people with red–green color blindness, which is about 8% of men. [5] | Evidence |
+| Latte's Sky darkened (`#006EAB`) | Latte's original Sky (`#04A5E5`) does not pass 4.5:1 against the light background. The rule (4.5) beat the original tone. | Evidence |
+| The system color becomes the accent color | The person already picked this color on the device. The app matches the rest of the system and respects a preference that already exists. | Convention |
+| System color adjusted until it passes 4.5:1 | A color chosen by the person is not a tested color. The adjustment keeps the hue and guarantees readability. | Evidence |
+| State always with icon and text, never color alone | WCAG forbids passing information through color alone (1.4.1). Green and red help, but do not carry the message on their own. [6] | Evidence |
+
+## Typography
+
+| Choice | Why | Tag |
+|---|---|---|
+| Ubuntu Sans | A humanist font with wide openings that holds up reading at small sizes and on low-density screens. It has a free license, a Mono in the same design and the Ubuntu heritage that is part of Maktub's origin. | Evidence + Taste |
+| Body 16/24 | 16 px is the browser default and Material's body size. A line height of 1.5 is the WCAG recommendation for blocks of text (1.4.8). [7] | Evidence |
+| Titles with 1.2 line height and −1% letter spacing | At large sizes, letters look looser than they are. Tightening makes up for that, as Apple's system fonts do with tracking by size. | Convention |
+| Small text on glass gets one more weight | Behind the glass something is always moving, and that noise drops the real contrast. A thicker stroke gives back what the background took. | Evidence |
+| Mono in the details | In Mono every character has the same width: numbers line up in a column, code stays legible and the terminal soul shows up where it makes sense. | Evidence + Taste |
+
+## Icons
+
+| Choice | Why | Tag |
+|---|---|---|
+| Phosphor | More than a thousand icons, each in six weights drawn on the same skeleton, plus the filled one. The equation only works with a library like this. | Evidence |
+| Weight calculated by the equation `t = s·(0.06 + 0.06·N) + 0.4` | The icon should have the same visual weight as the text beside it. A fixed weight is too heavy next to light titles and too thin next to small text. The equation ties the icon stroke to the letter stem. | Evidence |
+| Bold below 12 px | A stroke under 1 pixel turns gray in antialiasing and loses contrast. At small sizes, the heavier weight is the one that stays sharp. | Evidence |
+| Selected = filled | The selected state changes shape, not just color. That way it works for people who cannot tell colors apart (WCAG 1.4.1). [6] | Evidence |
+
+## Space and grid
+
+| Choice | Why | Tag |
+|---|---|---|
+| 4 px grid | Multiples of 4 give whole pixels at all common densities: 0.75×, 1.25×, 1.5×, 1.75×, 2×, 3× and 4× (4 × 1.25 = 5; 4 × 1.5 = 6). No half pixels, no blurry borders. | Evidence |
+| Breakpoints at 600, 840 and 1200 px | They are Material 3's window classes (compact, medium, expanded, large). The same numbers work on Android and everywhere else. [8] | Convention |
+| Minimum touch of 44 pt (iOS) and 48 dp (Android) | It is what each platform asks for. By Fitts's law, a bigger target is a faster target with fewer errors. 48 dp is about 9 mm, roughly a fingertip. [9] [10] | Evidence + Convention |
+
+## Corners
+
+| Choice | Why | Tag |
+|---|---|---|
+| Rounded corners (6, 8 and 12 px) | People prefer curved shapes to shapes with sharp corners, which are read as more aggressive (Bar and Neta, 2006). [11] | Evidence |
+| Bigger radius as size grows | A fixed radius disappears on a large panel and swallows a small button. The scale keeps the proportion. | Convention |
+| Corner inside corner: inner radius = outer radius − margin | It is geometry: only then are the two curves concentric and the distance between them equal all the way around. | Evidence |
+| Pill only on tags | A different shape for a different role: whoever sees a pill knows it is a tag, not a button. | Convention |
+
+## Glass and materials
+
+| Choice | Why | Tag |
+|---|---|---|
+| Glass only on what floats, solid on content | Glass shows layers: what is on top and temporary. Microsoft's Fluent uses the same rule for acrylic, which goes on temporary surfaces. Long text on glass tires the eyes. [12] | Convention |
+| Little blur (2 to 8 px) and background at 80–94% | Very transparent glass loses legibility. When Liquid Glass came out, the legibility complaints led Apple to create the more opaque "Tinted" option in iOS 26.1. Maktub was born on the opaque side. [13] | Evidence |
+| Border in the accent color | With the glass almost opaque, the colored border is what separates the piece from the background and keeps the element visible in any palette. | Taste + Evidence |
+| CRT lines at 4% | A terminal texture too faint to touch the text contrast. | Taste |
+| Grain on the background | A soft gradient on an 8-bit-per-channel screen shows bands. Fine noise breaks those bands (dithering). Besides being pretty, it fixes a defect. | Evidence |
+| Reduce transparency makes the glass solid; high contrast makes the border full and removes CRT and grain | People who turn these settings on in the system need them. The system tells the app, and Maktub obeys. | Evidence |
+
+## Motion
+
+| Choice | Why | Tag |
+|---|---|---|
+| Soft spring, 420 ms, with a slight overshoot | Physical things do not stop dead. A spring feels natural, and since iOS 17 SwiftUI animates with a spring by default. | Convention |
+| 150 ms for crisp responses | Below roughly 0.1 s a response feels instant (Nielsen). 150 ms is fast enough to feel like a reflex and still visible. [14] | Evidence |
+| Rises on hover, shrinks to 96% on click | Every gesture needs a response (Norman). Without it, the person clicks again. | Evidence |
+| Reduced motion becomes only a 150 ms fade | Large motion causes nausea and dizziness in people with vestibular disorders. WCAG (2.3.3) and the systems offer this setting. [15] | Evidence |
+| No shine following the cursor | An effect that chases the eye takes attention away from the content (principle 6). | Taste |
+
+## Components
+
+| Choice | Why | Tag |
+|---|---|---|
+| Primary button in light gel | The primary has to be the most different thing on the screen. An item that stands out is noticed first (isolation effect, von Restorff). Gel is Maktub's way to stand out, with half the shine of the 2000s so it does not overdo it. | Evidence + Taste |
+| One primary per area | If two shout, neither is heard. Hierarchy needs just one at the top. | Convention |
+| 2 px focus ring at 2 px distance | Visible on any background and within what WCAG 2.2 asks for focus appearance (2.4.13). [16] | Evidence |
+| Prompt with Ctrl K | Recognizing is easier than remembering (Nielsen's heuristic). Typing what you want and picking from the list is faster than hunting through a menu. Ctrl K is already the shortcut in Slack, Linear and GitHub. [17] | Evidence + Convention |
+| Vim-style status bar | Nielsen's first heuristic is to keep the system status always visible. The bar does that with a terminal look. [17] | Evidence + Taste |
+| The same look, each platform's behavior | People spend most of their time in other apps and expect back, menus and gestures to work as there (Jakob's law). | Evidence |
+
+## Live background
+
+| Choice | Why | Tag |
+|---|---|---|
+| Lava lamp as the default | It is the identity: calm interface, live background. At most three neighboring colors, covered by frosted glass, so the motion stays in the corner of the eye and not in front of the text. | Taste |
+| Events change the background color for 2.4 s | Peripheral vision is very sensitive to changes in color and light. You can notice the result without looking at it. But the event is never the only notice: it always comes with a toast (WCAG 1.4.1). [6] | Evidence |
+| Text directly on the live background gets a dark shadow | The background changes constantly, and the shadow guarantees 4.5:1 in any frame of the animation. | Evidence |
+| Automatic LCD at 20% battery when unplugged | WebGL uses the GPU and drains the battery. 20% is the same point where the iPhone offers low power mode and where Windows battery saver turns on by default. | Convention |
+| Lava at 30 frames, pausing offscreen | A background does not need 60 frames. Half the frames is half the GPU work, and nobody sees the difference in slow motion. | Evidence |
+
+## Sound and vibration
+
+| Choice | Why | Tag |
+|---|---|---|
+| Sound off by default (except notification) | Sound nobody asked for is annoying and is the first thing people turn off. Notification is the exception because it needs to reach people who are not looking. | Convention |
+| Light vibration only on the switch, on success and on error | Vibration on everything becomes noise. At confirmation moments, it informs without the person having to look. | Convention |
+
+## Tokens
+
+| Choice | Why | Tag |
+|---|---|---|
+| One JSON in the W3C Design Tokens format generates CSS, Tailwind, Swift, Kotlin, Rust and FigCraft | A single source keeps platforms from drifting apart. The file follows the stable 2025.10 version of the W3C Design Tokens Community Group format, and the build checks it every time (`npm run tokens:check`). It is the "it is written" of [the name](/en/fundamentos/nome/). [18] | Evidence |
+| Semantic versioning | People who use it know from the number whether the new version breaks anything. | Convention |
+
+## Sources
+
+1. [WCAG 2.2: Understanding 1.4.3 (Contrast Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+2. [WCAG 2.2: Understanding 1.4.11 (Non-text Contrast)](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+3. Piepenbrock, C., Mayr, S., Mund, I. and Buchner, A. (2013). *Positive display polarity is advantageous for both younger and older adults.* Ergonomics, 56(7).
+4. [Material Design: dark theme](https://m2.material.io/design/color/dark-theme.html)
+5. [Colour Blind Awareness: types of color blindness](https://www.colourblindawareness.org/colour-blindness/)
+6. [WCAG 2.2: Understanding 1.4.1 (Use of Color)](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
+7. [WCAG 2.2: Understanding 1.4.8 (Visual Presentation)](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)
+8. [Material 3: window size classes](https://m3.material.io/foundations/layout/applying-layout/window-size-classes)
+9. [Apple Human Interface Guidelines: accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)
+10. Fitts, P. M. (1954). *The information capacity of the human motor system in controlling the amplitude of movement.* Journal of Experimental Psychology, 47(6).
+11. Bar, M. and Neta, M. (2006). *Humans prefer curved visual objects.* Psychological Science, 17(8).
+12. [Microsoft Fluent: acrylic material](https://learn.microsoft.com/windows/apps/design/style/acrylic)
+13. [9to5Mac: the new Liquid Glass option in iOS 26.1](https://9to5mac.com/2025/10/21/ios-26-1s-new-liquid-glass-setting-is-a-win-for-apple-and-users-alike/)
+14. [Nielsen Norman Group: the three important response-time limits](https://www.nngroup.com/articles/response-times-3-important-limits/)
+15. [WCAG 2.2: Understanding 2.3.3 (Animation from Interactions)](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
+16. [WCAG 2.2: Understanding 2.4.13 (Focus Appearance)](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)
+17. [Nielsen Norman Group: the 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)
+18. [W3C Design Tokens Community Group: 2025.10 format](https://www.designtokens.org/tr/2025.10/format/)

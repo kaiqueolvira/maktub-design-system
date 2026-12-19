@@ -1,0 +1,64 @@
+---
+title: Loading
+section: Components
+lead: "Shows that something is on its way. The spinner is a braille character spinning, like in a terminal; the skeleton draws the shape of what will show up."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import CompWire from "../../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage">
+  <div style="display:grid;gap:22px;width:min(420px,100%)">
+    <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+      <span style="display:inline-flex;gap:8px;align-items:center" role="status"><span class="braille" aria-hidden="true"></span>Loading projects</span>
+      <button class="btn pri" disabled><span class="braille" style="color:inherit" aria-hidden="true"></span>Publishing</button>
+    </div>
+    <div class="card" aria-busy="true" aria-label="Loading card">
+      <span class="skel" style="width:40px;height:40px"></span>
+      <span class="skel" style="width:60%;height:18px"></span>
+      <span class="skel" style="width:90%;height:12px"></span>
+      <span class="skel" style="width:40%;height:12px"></span>
+    </div>
+  </div>
+</div>
+</div>
+
+## When to use
+
+- **Braille spinner:** a short wait with no known shape: sending, publishing, searching.
+- **Skeleton:** loading a screen or list whose shape is already known.
+- A long wait you can measure: use [progress](/en/componentes/progresso/).
+
+## Anatomy and behavior
+
+- The braille spins through 10 frames (⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏) in 0.8 s, in the accent color.
+- Inside a button, the braille takes the place of the icon and the text becomes the -ing form ("Publishing").
+- The skeleton repeats the shape of the content with blocks at 8% of the text and a shimmer that passes in 1.6 s.
+- Nothing shows before 300 ms: fast loading doesn't flicker.
+
+## Code
+
+<CodeTabs id="ca-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkSpinner()              // braille
+CardView().mkSkeleton(loading)` },
+  { label: "Compose", lang: "kotlin", code: `MkSpinner()
+MkSkeleton(Modifier.size(40.dp))` },
+  { label: "Web Components", lang: "html", code: `<mk-spinner label="Loading projects"></mk-spinner>
+<mk-skeleton shape="card"></mk-skeleton>` },
+  { label: "CSS", lang: "html", code: `<span role="status"><span class="braille" aria-hidden="true"></span>Loading projects</span>
+<span class="skel" style="width:60%;height:18px"></span>` }
+]} />
+
+## Accessibility
+
+- The spinner has text or a name ("Loading projects") in a `role="status"`.
+- The area that is loading keeps `aria-busy="true"` until it finishes.
+- With reduced motion, the skeleton stops shimmering and the braille spins more slowly.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| A skeleton with the real shape | A spinner in the middle of an empty screen for 5 seconds |
+
+<CompWire />

@@ -1,0 +1,111 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Button
+section: Components
+lead: Triggers an action. The primary has the light gel of the 2000s in the accent color; the others stay quieter.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import { BUTTON_EN as BUTTON } from "../../../data/samples.js";
+
+<div class="preview">
+  <div class="stage">
+    <button class="btn pri"><i data-ic="paper-plane-tilt"></i>Publish</button>
+    <button class="btn pri">Save</button>
+    <button class="btn pri ico" aria-label="Add"><i data-ic="plus"></i></button>
+  </div>
+  <div class="bar">
+    <label>Variant <select data-set aria-label="Variant"><option value="pri">Primary</option><option value="sec">Secondary</option><option value="gh">Ghost</option><option value="dng">Danger</option><option value="glass">Glass</option></select></label>
+    <label>Size <select data-set aria-label="Size"><option value="p">Small</option><option value="" selected>Medium</option><option value="gg">Large</option></select></label>
+  </div>
+</div>
+
+## When to use
+
+- **Primary:** the main action of the screen. One per area, at most.
+- **Secondary:** common actions next to the primary, like Cancel.
+- **Ghost:** low-weight actions, in bars and lists.
+- **Danger:** delete, leave without saving, anything that can't be undone.
+- **Glass:** over the live background, where a solid button would feel heavy.
+
+## When not to use
+
+- To navigate between pages: use a link.
+- To turn something on and off: use a switch.
+- Two primaries side by side: pick which one is the main one.
+
+## Variants
+
+<div class="preview">
+  <div class="stage">
+    <button class="btn pri"><i data-ic="check"></i>Primary</button>
+    <button class="btn sec">Secondary</button>
+    <button class="btn gh">Ghost</button>
+    <button class="btn dng"><i data-ic="trash"></i>Danger</button>
+  </div>
+</div>
+
+<div class="preview wall" data-bubbles="8">
+  <div class="stage">
+    <button class="btn glass g fino"><i data-ic="sparkle"></i>Glass</button>
+    <button class="btn pri">Primary on the live background</button>
+  </div>
+</div>
+
+## Sizes
+
+| Size | Height | Font | Corner | Use |
+|---|---|---|---|---|
+| Small | 30 px | 14 px | 6 px | Bars and dense tables |
+| Medium | 36 px | 15 px | 8 px | The default |
+| Large | 44 px | 16 px | 8 px | Emphasis and touch screens |
+
+On touch, the clickable area is always at least 48 × 48 px, even in the small size. The look doesn't change.
+
+## States
+
+<div class="preview">
+  <div class="stage">
+    <button class="btn pri">Normal</button>
+    <button class="btn pri" style="outline-color:var(--accent);box-shadow:var(--sh),var(--ring-glow)">Hover or focus</button>
+    <button class="btn pri" style="transform:scale(.96);filter:brightness(.95)">Pressed</button>
+    <button class="btn pri" disabled>Disabled</button>
+    <button class="btn pri" aria-busy="true"><span class="spin-b" aria-hidden="true">⠋</span>Loading</button>
+  </div>
+</div>
+
+- **Hover and focus (glass ring):** the button doesn't move. It gets a 2 px ring, 2 px away, and the 28 px glow of Terminal glass, **in the button's own color**: primary in the accent color, danger in red, secondary in the text color. It is the same ring with the mouse and with Tab, so keyboard users see exactly what mouse users see.
+- **Pressed:** shrinks to 96% with the soft spring.
+- **Loading:** the icon becomes the braille spinner and the text stays.
+
+## Code
+
+<CodeTabs items={BUTTON} id="btn-code" />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `variant` | `primary` · `secondary` · `ghost` · `danger` · `glass` | `secondary` | The style |
+| `size` | `small` · `medium` · `large` | `medium` | Height, font and corner |
+| `icon` | Phosphor name | — | Icon before the text; the weight comes from the equation |
+| `loading` | boolean | `false` | Shows the braille spinner and blocks the click |
+| `disabled` | boolean | `false` | Disables it |
+
+## Tokens used
+
+`--accent`, `--on-accent`, `--ink`, `--err`, `--r`, `--rs`, `--dur`, `--spring`.
+
+## Accessibility
+
+- Works with Enter and Space, and focus is always visible.
+- An icon-only button needs a name: `aria-label` on the web, `accessibilityLabel` on iOS, `contentDescription` on Android.
+- Text on top of the accent color passes 4.5:1 in any palette and with the system color.
+- Loading: tells the screen reader with `aria-busy`.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| A short verb: Publish, Save | Sentences: Click here to publish |
+| One primary per area | Several primaries competing |
+| Danger for actions that can't be undone | Red just to get attention |

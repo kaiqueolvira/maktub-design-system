@@ -1,11 +1,13 @@
 ---
+import { langOf } from "../i18n.js";
+const EN = langOf(Astro.url.pathname) === "en";
 ---
 <div class="ilab preview">
-  <div class="stage"><span class="ilab-s" id="ilS"><i data-ic="folder-simple"></i>Projetos</span></div>
+  <div class="stage"><span class="ilab-s" id="ilS"><i data-ic="folder-simple"></i>{EN ? "Projects" : "Projetos"}</span></div>
   <div class="bar">
-    <label>Tamanho <input type="range" id="ilSize" min="10" max="72" value="16" aria-label="Tamanho da fonte" /> <output id="ilOut">16 px</output></label>
-    <label><input type="checkbox" class="ck" id="ilBold" />Negrito</label>
-    <label><input type="checkbox" class="ck" id="ilSel" />Selecionado</label>
+    <label>{EN ? "Size" : "Tamanho"} <input type="range" id="ilSize" min="10" max="72" value="16" aria-label={EN ? "Font size" : "Tamanho da fonte"} /> <output id="ilOut">16 px</output></label>
+    <label><input type="checkbox" class="ck" id="ilBold" />{EN ? "Bold" : "Negrito"}</label>
+    <label><input type="checkbox" class="ck" id="ilSel" />{EN ? "Selected" : "Selecionado"}</label>
     <span id="ilRes" style="margin-left:auto;font-family:var(--mono)"></span>
   </div>
 </div>
@@ -17,7 +19,8 @@
 </style>
 <script>
   import { stroke, weight } from "../scripts/icons.js";
-  const NAME: Record<string, string> = { "ph-thin": "fino", "ph-light": "leve", ph: "regular", "ph-bold": "negrito" };
+  const EN = document.documentElement.lang === "en";
+  const NAME: Record<string, string> = EN ? { "ph-thin": "thin", "ph-light": "light", ph: "regular", "ph-bold": "bold" } : { "ph-thin": "fino", "ph-light": "leve", ph: "regular", "ph-bold": "negrito" };
   const s = document.getElementById("ilSize") as HTMLInputElement, b = document.getElementById("ilBold") as HTMLInputElement, sel = document.getElementById("ilSel") as HTMLInputElement;
   const el = document.getElementById("ilS")!;
   const up = () => {
@@ -25,7 +28,7 @@
     el.style.fontSize = z + "px"; el.style.fontWeight = N ? "700" : "400";
     el.classList.toggle("on", sel.checked);
     document.getElementById("ilOut")!.textContent = z + " px";
-    document.getElementById("ilRes")!.textContent = `t = ${stroke(z, N).toFixed(2).replace(".", ",")} px → ${sel.checked ? "preenchido" : NAME[weight(z, N, z * 1.25)]}`;
+    document.getElementById("ilRes")!.textContent = `t = ${EN ? stroke(z, N).toFixed(2) : stroke(z, N).toFixed(2).replace(".", ",")} px → ${sel.checked ? (EN ? "filled" : "preenchido") : NAME[weight(z, N, z * 1.25)]}`;
   };
   [s, b, sel].forEach((x) => x.addEventListener("input", up));
   up();

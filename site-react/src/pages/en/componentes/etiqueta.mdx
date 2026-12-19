@@ -1,0 +1,66 @@
+---
+title: Tag
+section: Components
+lead: "One or two words that classify something: platform, status, category. Uppercase Mono with a 4 px corner, like in the terminal."
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import CompWire from "../../../components/CompWire.jsx";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="gap:8px;flex-wrap:wrap">
+  <span class="tag">iOS</span>
+  <span class="tag acc">New</span>
+  <span class="tag ok"><i data-ic="check-circle"></i>Published</span>
+  <span class="tag err"><i data-ic="x-circle"></i>Failed</span>
+  <span class="tag warn"><i data-ic="warning"></i>Late</span>
+  <span class="tag sq">v0.2.0</span>
+  <span class="tag">Filter: web<button class="x" aria-label="Remove web filter"><i data-ic="x"></i></button></span>
+</div>
+</div>
+
+## When to use
+
+- Classifying an item or marking its status.
+- Active filters that can be removed.
+- For actions, use buttons; a tag is not clickable (except the X).
+
+## Anatomy and behavior
+
+- 22 px tall, 4 px continuous corner (G2), never a round pill. Uppercase Mono, 11 px, weight 600, 0.06 em spacing.
+- Status: background in the state color at 12%; text and icon in the same color, pulled toward the text color (72%) so it reads well.
+- All tags are Mono, including the platform ones and the card chips.
+- With an X: removes the tag (a filter or a marker).
+
+## Code
+
+<CodeTabs id="et-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkTag("Published", kind: .success)
+MkTag("v0.2.0", style: .mono)` },
+  { label: "Compose", lang: "kotlin", code: `MkTag("Published", kind = MkTagKind.Success)
+MkTag("Filter: web", onRemove = { tirar("web") })` },
+  { label: "Web Components", lang: "html", code: `<mk-tag kind="ok">Published</mk-tag>
+<mk-tag mono>v0.2.0</mk-tag>
+<mk-tag removable>Filter: web</mk-tag>` },
+  { label: "CSS", lang: "html", code: `<span class="tag ok"><i class="ph ph-check-circle"></i>Published</span>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `kind` | `ok` · `err` · `warn` · `acc` | — | Status color |
+| `mono` | boolean | `false` | Square, in Mono |
+| `removable` | boolean | `false` | Shows the X |
+
+## Accessibility
+
+- Status is never color alone: it has an icon and text.
+- The X has a name ("Remove web filter").
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| One or two words | Sentences inside a tag |
+
+<CompWire />

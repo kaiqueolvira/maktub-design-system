@@ -11,6 +11,7 @@ function mount() {
 
   const $ = (s: string) => document.querySelector(s) as HTMLElement;
   const $$ = (s: string) => [...document.querySelectorAll(s)] as HTMLElement[];
+  const EN = document.documentElement.lang === "en";
   let fmt = localStorage.getItem("mk-export-fmt") || "css";
   let acc = "site";
   const boxes = () => $$("#txPals input") as HTMLInputElement[];
@@ -37,7 +38,7 @@ function mount() {
       palettes[b.value] = p;
     }
     const ids = Object.keys(palettes);
-    const name = ids.length === 2 && ids.includes("mocha") && ids.includes("latte") ? "Automático" : ids.length === 1 ? palettes[ids[0]].n : `${ids.length} paletas`;
+    const name = ids.length === 2 && ids.includes("mocha") && ids.includes("latte") ? (EN ? "Automatic" : "Automático") : ids.length === 1 ? palettes[ids[0]].n : `${ids.length} ${EN ? "palettes" : "paletas"}`;
     return { palettes, name };
   }
   let out = "";
@@ -46,20 +47,24 @@ function mount() {
     const f = FORMATS.find((x) => x.id === fmt)!;
     $$("#txFmt [role=tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.f === fmt)));
     $("#txName").textContent = `maktub.${f.ext}`;
-    if (!n) { out = ""; $("#txOut").textContent = "Escolha pelo menos uma paleta."; ($("#txDl") as HTMLButtonElement).disabled = true; $("#txInfo").textContent = ""; return; }
+    if (!n) { out = ""; $("#txOut").textContent = EN ? "Pick at least one palette." : "Escolha pelo menos uma paleta."; ($("#txDl") as HTMLButtonElement).disabled = true; $("#txInfo").textContent = ""; return; }
     ($("#txDl") as HTMLButtonElement).disabled = false;
     out = generate(fmt, T, sel);
     $("#txOut").textContent = out;
-    $("#txInfo").textContent = `${n} ${n === 1 ? "paleta" : "paletas"} · ${out.split("\n").length} linhas · ${(new Blob([out]).size / 1024).toFixed(1).replace(".", ",")} KB`;
+    $("#txInfo").textContent = EN
+      ? `${n} ${n === 1 ? "palette" : "palettes"} · ${out.split("\n").length} lines · ${(new Blob([out]).size / 1024).toFixed(1)} KB`
+      : `${n} ${n === 1 ? "paleta" : "paletas"} · ${out.split("\n").length} linhas · ${(new Blob([out]).size / 1024).toFixed(1).replace(".", ",")} KB`;
     $("#txAccNote").textContent = acc === "site"
-      ? (state.acc ? "Usa a cor que você escolheu no painel de tema." : state.accN ? "Usa o tom do Catppuccin que você escolheu (a versão Latte no claro)." : "Usa a cor do sistema, ou o Sky quando não tem.")
-      : "Usa a cor que vem em cada paleta.";
+      ? (EN
+        ? (state.acc ? "Uses the color you picked in the theme panel." : state.accN ? "Uses the Catppuccin hue you picked (the Latte version in light mode)." : "Uses the system color, or Sky when there isn't one.")
+        : (state.acc ? "Usa a cor que você escolheu no painel de tema." : state.accN ? "Usa o tom do Catppuccin que você escolheu (a versão Latte no claro)." : "Usa a cor do sistema, ou o Sky quando não tem."))
+      : (EN ? "Uses the color that comes with each palette." : "Usa a cor que vem em cada paleta.");
   }
   $("#txPreset").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("button"); if (b) preset(b.dataset.preset!); });
   $("#txPals").addEventListener("change", () => { $$("#txPreset button").forEach((b) => b.setAttribute("aria-pressed", "false")); render(); });
   $("#txAcc").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("button"); if (!b) return; acc = b.dataset.acc!; $$("#txAcc button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); render(); });
   $("#txFmt").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("[role=tab]") as HTMLElement; if (!b) return; fmt = b.dataset.f!; localStorage.setItem("mk-export-fmt", fmt); render(); });
-  $("#txCopy").addEventListener("click", async () => { await navigator.clipboard.writeText(out); $("#txCopy").lastChild!.textContent = "Copiado"; setTimeout(() => ($("#txCopy").lastChild!.textContent = "Copiar"), 1500); });
+  $("#txCopy").addEventListener("click", async () => { await navigator.clipboard.writeText(out); $("#txCopy").lastChild!.textContent = EN ? "Copied" : "Copiado"; setTimeout(() => ($("#txCopy").lastChild!.textContent = EN ? "Copy" : "Copiar"), 1500); });
   $("#txDl").addEventListener("click", () => {
     const f = FORMATS.find((x) => x.id === fmt)!;
     const a = document.createElement("a");

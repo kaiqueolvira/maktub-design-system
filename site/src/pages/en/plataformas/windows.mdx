@@ -1,0 +1,72 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Windows
+section: Platforms
+lead: Native apps in Rust, with Slint. Mica underneath, Maktub glass on top, and the Windows accent color as the accent color.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+## Install
+
+<CodeTabs id="win-install" items={[
+  { label: "Cargo", lang: "bash", code: `cargo add maktub maktub-slint` },
+]} />
+
+Works on Windows 10 and 11. The `maktub` crate has the tokens and the system reading; `maktub-slint` has the components.
+
+## What changes in behavior
+
+| Topic | On Windows |
+|---|---|
+| Window | Custom title bar, with the system buttons and Snap Layouts on maximize |
+| Navigation | Sidebar, with the list collapsing in narrow windows |
+| Prompt | Ctrl K anywhere in the window |
+| Keyboard | Tab and arrows on everything; Alt shows the menu access keys |
+| Size | 32 px controls with a mouse; with touch, a **44 px** area (the minimum with a mouse is 40) |
+| Font | Ubuntu Sans built in; the text follows the Windows text scale |
+
+## Glass
+
+- On **Windows 11**, the window background uses the system's **Mica**; Maktub Terminal glass sits on top, with the border and the CRT lines.
+- On **Windows 10**, no Mica: the background is the solid surface of the palette.
+- With **Transparency effects** off in Personalization, the glass becomes solid and the live background stops.
+- With a **contrast theme** on, Maktub uses the system colors and removes CRT, grain and the live background.
+
+## System color
+
+The Windows accent color becomes the accent color and the default background color.
+
+- It comes from `UISettings::new()?.GetColorValue(UIColorType::Accent)` in the `windows` crate.
+- It changes on its own: Maktub listens to the `ColorValuesChanged` event.
+- It's adjusted to pass 4.5:1, the same as on the other platforms.
+
+## Live background and battery
+
+- Lava and bubbles run on the GPU; they pause when the window is minimized or hidden.
+- **Energy saver** on (or battery at 20% or less, unplugged): the background becomes the LCD.
+- **Show animations in Windows** off: the background stays still.
+
+## In code
+
+<CodeTabs id="win-code" items={[
+  { label: "Rust", lang: "rust", code: `use windows::UI::ViewManagement::{UISettings, UIColorType};
+
+fn cor_do_sistema() -> windows::core::Result<[u8; 3]> {
+    let ui = UISettings::new()?;
+    let c = ui.GetColorValue(UIColorType::Accent)?;
+    Ok([c.R, c.G, c.B])
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let app = App::new()?;              // window built in Slint with Maktub components
+    maktub::follow_system(&app)?;       // theme, accent color, transparency and energy saver
+    app.run()?;
+    Ok(())
+}` },
+  { label: "Slint", lang: "rust", code: `import { MkWindow, MkButton, MkList } from "@maktub/slint.slint";
+
+export component App inherits MkWindow {
+    title: "Projects";
+    MkButton { text: "New project"; primary: true; }
+}` },
+]} />

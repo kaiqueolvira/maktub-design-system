@@ -1,0 +1,74 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Tabs
+section: Components
+lead: "Switch between views of the same content without leaving the screen. The active tab gets a line in the accent color."
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import CompWire from "../../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="display:block">
+  <div style="width:min(520px,100%)">
+    <div class="mtabs" role="tablist" aria-label="Project">
+      <button role="tab" aria-selected="true" aria-controls="ab1" id="tab-ab1"><i data-ic="info"></i>Summary</button>
+      <button role="tab" aria-selected="false" aria-controls="ab2" id="tab-ab2" tabindex="-1"><i data-ic="list-checks"></i>Tasks</button>
+      <button role="tab" aria-selected="false" aria-controls="ab3" id="tab-ab3" tabindex="-1"><i data-ic="clock"></i>History</button>
+    </div>
+    <div role="tabpanel" id="ab1" aria-labelledby="tab-ab1" style="padding:16px 4px">72% done, 3 people, due in 12 days.</div>
+    <div role="tabpanel" id="ab2" aria-labelledby="tab-ab2" style="padding:16px 4px" hidden>8 open tasks, 21 done.</div>
+    <div role="tabpanel" id="ab3" aria-labelledby="tab-ab3" style="padding:16px 4px" hidden>Last change 2 hours ago.</div>
+  </div>
+</div>
+</div>
+
+## When to use
+
+- Two to five views of the same subject: summary, tasks, history.
+- To move between sections of the app, use the sidebar or the tab bar.
+- To filter a list, a button group is usually better.
+
+## Anatomy and behavior
+
+- Text at 15 px, weight 500, with an optional icon.
+- The 2 px line marks the active tab and slides with the soft spring.
+- Many tabs on a phone: the row scrolls sideways.
+
+## Code
+
+<CodeTabs id="ab-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkTabs(selection: $aba) {
+  Text("Summary").tag(Aba.resumo)
+  Text("Tasks").tag(Aba.tarefas)
+}` },
+  { label: "Compose", lang: "kotlin", code: `MkTabRow(selected = aba.ordinal) { Aba.entries.forEach { MkTab(it.nome, selected = it == aba, onClick = { aba = it }) } }` },
+  { label: "Web Components", lang: "html", code: `<mk-tabs>
+  <mk-tab panel="resumo" selected>Summary</mk-tab>
+  <mk-tab panel="tarefas">Tasks</mk-tab>
+  <mk-tab-panel id="resumo">...</mk-tab-panel>
+</mk-tabs>` },
+  { label: "CSS", lang: "html", code: `<div class="mtabs" role="tablist">
+  <button role="tab" aria-selected="true" aria-controls="p1">Summary</button>
+</div>
+<div role="tabpanel" id="p1">...</div>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `selected` | text | the first one | Active tab |
+| `tabs` | list | — | Label, icon and panel of each one |
+
+## Accessibility
+
+- `tablist`, `tab` and `tabpanel` roles, linked by `aria-controls`.
+- Arrow keys switch tabs; Tab moves to the content.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Labels of one or two words | Tabs inside tabs |
+
+<CompWire />

@@ -16,13 +16,16 @@ import "../styles/site.css";
 import TopBar from "../components/TopBar.astro";
 import Prompt from "../components/Prompt.astro";
 import StatusBar from "../components/StatusBar.astro";
+import { langOf, t, toPt, toEn } from "../i18n.js";
 
 interface Props { title: string; description?: string; section?: string }
-const { title, description = "Maktub: design system autoral pra iPhone, iPad, Mac, Android, Windows e web.", section } = Astro.props;
-const full = title === "Maktub" ? "Maktub: sóbrio na interface, vivo no fundo" : `${title} · Maktub`;
+const lang = langOf(Astro.url.pathname);
+const L = t(lang);
+const { title, description = L.desc, section } = Astro.props;
+const full = title === "Maktub" ? L.tagline : `${title} · Maktub`;
 ---
 <!doctype html>
-<html lang="pt-BR" class="w-lava">
+<html lang={L.htmlLang} class="w-lava">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,6 +34,8 @@ const full = title === "Maktub" ? "Maktub: sóbrio na interface, vivo no fundo" 
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" hreflang="pt-BR" href={toPt(Astro.url.pathname)} />
+  <link rel="alternate" hreflang="en" href={toEn(Astro.url.pathname)} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <!-- aplica o último tema antes de desenhar, pra não piscar -->
   <script is:inline>
@@ -48,7 +53,7 @@ const full = title === "Maktub" ? "Maktub: sóbrio na interface, vivo no fundo" 
   </script>
 </head>
 <body>
-  <a class="skip" href="#conteudo">Pular pro conteúdo</a>
+  <a class="skip" href="#conteudo">{L.skip}</a>
   <TopBar section={section} />
   <main id="conteudo">
     <slot />
@@ -62,6 +67,7 @@ const full = title === "Maktub" ? "Maktub: sóbrio na interface, vivo no fundo" 
     import "../scripts/ui.js";
     import "../scripts/motion.js";
     import "../scripts/diagram.js";
+    import "../scripts/g2.js";
     import "../scripts/toc.js";
     import "../scripts/logo.js";
   </script>

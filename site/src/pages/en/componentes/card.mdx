@@ -1,0 +1,70 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Card
+section: Components
+lead: "Groups a single thing: a project, a file, a person. It sits on a solid surface and rises a little when it can be clicked."
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+<div class="preview"><div class="stage" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:stretch">
+  <a class="card" href="#"><div class="ic"><i data-ic="wallet"></i></div><h3>Finance App</h3><div class="chips"><span class="chip">iOS</span><span class="chip">Android</span></div><div class="pbar"><b style="width:72%"></b></div><div class="meta"><span>72% done</span><span>2 h ago</span></div></a>
+  <a class="card" href="#"><div class="ic"><i data-ic="globe"></i></div><h3>Maktub Site</h3><div class="chips"><span class="chip">Web</span></div><div class="pbar"><b style="width:45%"></b></div><div class="meta"><span>45% done</span><span>yesterday</span></div></a>
+  <div class="card"><h3>Still card</h3><p>No link, so it doesn't rise on hover. Use it to show information.</p></div>
+</div></div>
+
+## When to use
+
+- Items in a collection that people will compare or choose from.
+- A summary that leads to a page with more detail.
+- For a long list of similar things, a list is lighter.
+
+## Anatomy
+
+1. **Icon**, optional, 40 px, 6 px corner, with the light gel.
+2. **Title** at 18 px, weight 500.
+3. **Content:** tags, text, progress.
+4. **Footer** with metadata at 13 px.
+
+- **Icon on the title line:** no box. The icon sits to the left of the title, the same size as it (22 px) and the same color. No little plate and no loose icon above the title.
+- Background: surface 2, solid. 8 px corner. 16 px of inner padding and 10 px between the parts.
+- **Clickable:** the whole card is the link. On hover or Tab, it gets the glass ring, without moving.
+
+## Code
+
+<CodeTabs id="card-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkCard(action: { open(project) }) {
+  MkCardIcon(.wallet)
+  Text(project.name).font(.maktub(.headline))
+  MkProgress(value: 0.72)
+}` },
+  { label: "Compose", lang: "kotlin", code: `MkCard(onClick = { open(project) }) {
+    MkCardIcon(Ph.Wallet)
+    Text(project.name, style = MkType.headline)
+    MkProgress(0.72f)
+}` },
+  { label: "Web Components", lang: "html", code: `<mk-card href="/projetos/financeiro" icon="wallet">
+  <h3 slot="title">Finance App</h3>
+  <mk-progress value="72"></mk-progress>
+</mk-card>` },
+  { label: "React", lang: "tsx", code: `<Card href="/projetos/financeiro" icon="wallet" title="Finance App">
+  <Progress value={72} />
+</Card>` },
+  { label: "CSS", lang: "html", code: `<a class="card" href="/projetos/financeiro">
+  <h3>Finance App</h3>
+  <div class="pbar"><b style="width:72%"></b></div>
+</a>` },
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `href` or `onClick` | link or function | — | Makes the card clickable |
+| `icon` | Phosphor name | — | Icon at the top |
+| `title` | text | — | Title |
+
+## Accessibility
+
+- A clickable card has a single link (the whole card). No buttons inside a card that is already a link.
+- The link name is the card title.
+- Don't use a card just to decorate running text.

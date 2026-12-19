@@ -223,3 +223,6 @@ html[data-vt=tema]::view-transition-new(root) { animation: mk-fade-in .3s var(--
 .prose blockquote::before { content: "›"; position: absolute; left: 16px; top: 12px; color: var(--accent); font-weight: 700 }
 .prose blockquote p { color: var(--ink) }
 @media (max-width: 640px) { .prose table { display: block; overflow-x: auto } }
+
+/* troca de idioma na barra de cima */
+.topbar .lang { flex: none; height: 36px; padding: 0 10px; font: 600 13px var(--mono); letter-spacing: .04em; text-decoration: none }

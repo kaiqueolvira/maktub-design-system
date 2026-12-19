@@ -9,6 +9,8 @@ function mount() {
 
   const $ = (s: string) => document.querySelector(s) as HTMLElement;
   const $$ = (s: string) => [...document.querySelectorAll(s)] as HTMLElement[];
+  const EN = document.documentElement.lang === "en";
+  const num = (n: number) => (EN ? n.toFixed(1) : n.toFixed(1).replace(".", ","));
   const KEYS = ["bg", "surf", "surf2", "ink", "mute", "accent", "on", "acc2", "acc3", "base", "line", "ok", "err", "warn"];
 
   /* ---------- cor ---------- */
@@ -52,13 +54,15 @@ function mount() {
       const em = r.querySelector(".pm-r") as HTMLElement;
       if (!vs) { em.textContent = ""; return; }
       const c = contrast(P[k], vs), min = ["acc2", "acc3", "warn", "ok", "err", "accent"].includes(k) ? 3 : 4.5;
-      em.textContent = c.toFixed(1).replace(".", ",") + ":1"; em.classList.toggle("no", c < min); em.title = `contra ${k === "on" ? "a principal" : k === "mute" ? "a superfície 2" : "o fundo"}, mínimo ${min}:1`;
+      em.textContent = num(c) + ":1"; em.classList.toggle("no", c < min); em.title = EN ? `against ${k === "on" ? "the accent" : k === "mute" ? "surface 2" : "the background"}, minimum ${min}:1` : `contra ${k === "on" ? "a principal" : k === "mute" ? "a superfície 2" : "o fundo"}, mínimo ${min}:1`;
     });
-    const checks: [string, number, number][] = [["Texto no fundo", contrast(P.ink, P.bg), 4.5], ["Texto suave", contrast(P.mute, P.surf2), 4.5], ["Principal no fundo", contrast(P.accent, P.bg), 3], ["Texto no botão", contrast(P.on, P.accent), 4.5]];
-    $("#pmCheck").innerHTML = checks.map(([n, r, m]) => `<div><i class="ph-fill ph-${r >= m ? "check" : "x"}-circle" style="color:var(--${r >= m ? "ok" : "err"})"></i>${n}<b>${r.toFixed(1).replace(".", ",")}:1</b></div>`).join("");
+    const checks: [string, number, number][] = [[EN ? "Text on background" : "Texto no fundo", contrast(P.ink, P.bg), 4.5], [EN ? "Muted text" : "Texto suave", contrast(P.mute, P.surf2), 4.5], [EN ? "Accent on background" : "Principal no fundo", contrast(P.accent, P.bg), 3], [EN ? "Text on button" : "Texto no botão", contrast(P.on, P.accent), 4.5]];
+    $("#pmCheck").innerHTML = checks.map(([n, r, m]) => `<div><i class="ph-fill ph-${r >= m ? "check" : "x"}-circle" style="color:var(--${r >= m ? "ok" : "err"})"></i>${n}<b>${num(r)}:1</b></div>`).join("");
     const bad = checks.filter(([, r, m]) => r < m).length;
     ($("#pmSave") as HTMLButtonElement).disabled = bad > 0;
-    $("#pmMsg").textContent = bad ? "Alguma cor não passa do mínimo (texto 4,5:1, principal 3:1). Ajuste as cores em vermelho pra poder salvar." : editing ? "Editando uma paleta sua: salvar troca a versão antiga." : "";
+    $("#pmMsg").textContent = bad
+      ? (EN ? "A color fails the minimum (text 4.5:1, accent 3:1). Adjust the colors in red to be able to save." : "Alguma cor não passa do mínimo (texto 4,5:1, principal 3:1). Ajuste as cores em vermelho pra poder salvar.")
+      : editing ? (EN ? "Editing one of your palettes: saving replaces the old version." : "Editando uma paleta sua: salvar troca a versão antiga.") : "";
   }
   function three() { P = fromThree(($("#pmBg") as HTMLInputElement).value.toUpperCase(), ($("#pmInk") as HTMLInputElement).value.toUpperCase(), ($("#pmAcc") as HTMLInputElement).value.toUpperCase()); paint(); }
   function copy(id: string) { const s = PALS[id]; P = { ...s }; delete P.grp; delete P.n; paint(); }
@@ -81,25 +85,25 @@ function mount() {
 
   const slug = (n: string) => "meu-" + (n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "paleta");
   $("#pmSave").addEventListener("click", () => {
-    const name = ($("#pmName") as HTMLInputElement).value.trim() || "Minha paleta";
+    const name = ($("#pmName") as HTMLInputElement).value.trim() || (EN ? "My palette" : "Minha paleta");
     const id = editing && minePals()[editing]?.n === name ? editing : slug(name);
     savePalette(id, { ...P, n: name });
     set({ p: id, acc: null, accN: null });
     editing = id;
-    const ex = $("#pmExport") as HTMLAnchorElement; ex.hidden = false; ex.href = `/ferramentas/tokens/#pal=${id}`;
-    $("#pmMsg").textContent = `Salva como "${name}" e já está em uso no site. Ela aparece no painel de tema, no escolhedor e no exportador.`;
+    const ex = $("#pmExport") as HTMLAnchorElement; ex.hidden = false; ex.href = `${EN ? "/en" : ""}/ferramentas/tokens/#pal=${id}`;
+    $("#pmMsg").textContent = EN ? `Saved as "${name}" and already in use on the site. It shows up in the theme panel, the theme chooser and the exporter.` : `Salva como "${name}" e já está em uso no site. Ela aparece no painel de tema, no escolhedor e no exportador.`;
     listMine();
   });
 
   function listMine() {
     const m = Object.entries(minePals());
     $("#pmMineBox").hidden = !m.length;
-    $("#pmMine").innerHTML = m.map(([id, p]: any) => `<li><div class="li"><span class="sw" style="width:18px;height:18px;border-radius: calc(5px * var(--g2));background:linear-gradient(135deg in oklch,${p.bg} 50%,${p.accent} 50%);box-shadow:inset 0 0 0 1px var(--line)"></span><span class="tx">${p.n.replace(/[<>&]/g, "")}${state.p === id ? "<small>Em uso</small>" : ""}</span><span class="end"><button class="btn gh p" data-edit="${id}">Editar</button><button class="btn gh p" data-del="${id}" aria-label="Apagar ${p.n.replace(/[<>&"]/g, "")}">Apagar</button></span></div></li>`).join("");
+    $("#pmMine").innerHTML = m.map(([id, p]: any) => `<li><div class="li"><span class="sw" style="width:18px;height:18px;border-radius: calc(5px * var(--g2));background:linear-gradient(135deg in oklch,${p.bg} 50%,${p.accent} 50%);box-shadow:inset 0 0 0 1px var(--line)"></span><span class="tx">${p.n.replace(/[<>&]/g, "")}${state.p === id ? `<small>${EN ? "In use" : "Em uso"}</small>` : ""}</span><span class="end"><button class="btn gh p" data-edit="${id}">${EN ? "Edit" : "Editar"}</button><button class="btn gh p" data-del="${id}" aria-label="${EN ? "Delete" : "Apagar"} ${p.n.replace(/[<>&"]/g, "")}">${EN ? "Delete" : "Apagar"}</button></span></div></li>`).join("");
   }
   $("#pmMine").addEventListener("click", (e) => {
     const t = e.target as HTMLElement, ed = t.closest("[data-edit]") as HTMLElement, del = t.closest("[data-del]") as HTMLElement;
     if (ed) { const id = ed.dataset.edit!, p: any = minePals()[id]; editing = id; P = { ...p }; delete P.grp; delete P.n; ($("#pmName") as HTMLInputElement).value = p.n; paint(); }
-    if (del) { const id = del.dataset.del!; if (!confirm(`Apagar a paleta "${minePals()[id].n}" deste navegador?`)) return; removePalette(id); if (editing === id) editing = null; listMine(); paint(); }
+    if (del) { const id = del.dataset.del!; if (!confirm(EN ? `Delete the palette "${minePals()[id].n}" from this browser?` : `Apagar a paleta "${minePals()[id].n}" deste navegador?`)) return; removePalette(id); if (editing === id) editing = null; listMine(); paint(); }
   });
 
   three();

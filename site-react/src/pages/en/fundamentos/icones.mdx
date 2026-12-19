@@ -1,0 +1,61 @@
+---
+title: Icons
+section: Foundations
+lead: Phosphor, with the weight picked by an equation. The icon stroke follows the size and weight of the text beside it, and selected means filled.
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+import IconLab from "../../../components/IconLab.jsx";
+
+## The equation
+
+> `t = s · (0.06 + 0.06 · N) + 0.4`
+
+- `s` is the font size of the text beside it, in px.
+- `N` is 1 if the text is bold and 0 if not.
+- `t` is the ideal stroke, in px.
+
+The Phosphor weight used is the one whose stroke is closest to `t`. The stroke of each weight is `icon size × k / 256`, with k = 8 (thin), 12 (light), 16 (regular) and 24 (bold). The icon is 1.25 times the font size.
+
+## Lab
+
+Change the size and the bold setting and see the weight the equation picks.
+
+<IconLab />
+
+## In practice
+
+- **Normal text:** bold up to 11 px, regular from 12 to 52 px and light above that.
+- **Bold text:** always bold.
+- **Icon and text go together:** the icon always has the color of the text beside it, and the text the color of the icon. If the icon needs a color (success, error), the text goes along.
+- **Selected is a filled icon + bold text, both or neither.** There is no selected with normal text. It applies to tabs, list items, toggled buttons and the current page.
+
+<div class="demo-row">
+  <button class="btn sec"><i data-ic="house"></i>Home</button>
+  <button class="btn sec" aria-pressed="true"><i data-ic="heart"></i>Selected</button>
+  <button class="btn sec"><i data-ic="gear"></i>Settings</button>
+</div>
+
+## Rules
+
+- An icon on its own needs a name for the screen reader.
+- An icon beside text takes the text color; a state icon uses the state color (green, red, yellow), always above 3:1.
+- Do not mix libraries. If Phosphor does not have it, draw it on the same 256 grid and in the same weights.
+
+## In code
+
+<CodeTabs id="ic-code" items={[
+  { label: "Web", lang: "js", code: `// the equation, the same on every platform
+const traco = (s, N) => s * (0.06 + 0.06 * N) + 0.4;
+const K = { thin: 8, light: 12, regular: 16, bold: 24 };
+function peso(s, N, I = s * 1.25) {
+  const t = traco(s, N);
+  return Object.entries(K).sort(([, a], [, b]) =>
+    Math.abs(Math.log(I * a / 256 / t)) - Math.abs(Math.log(I * b / 256 / t)))[0][0];
+}` },
+  { label: "SwiftUI", lang: "swift", code: `Label {
+  Text("Home")
+} icon: {
+  MkIcon(.house, selected: aba == .inicio)  // weight from the Label's font; selected = filled
+}` },
+  { label: "Compose", lang: "kotlin", code: `MkIcon(Ph.House, selected = aba == Aba.Inicio)  // weight from the LocalTextStyle font` },
+]} />

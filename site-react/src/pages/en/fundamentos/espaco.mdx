@@ -1,0 +1,50 @@
+---
+title: Space and grid
+section: Foundations
+lead: Everything moves in steps of 4 px. Thirteen spaces and four breakpoints cover everything from the watch to the big monitor.
+---
+import THEME from "../../../generated/theme.json";
+
+## The scale
+
+<div class="spscale">
+  {[2,4,8,12,16,20,24,32,40,48,64,80].map((n) => (
+    <div><code>space.{n}</code><span style={`width:${n * 3}px`}></span><small>{n} px</small></div>
+  ))}
+</div>
+
+<style>{`
+.spscale{border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);padding:8px 16px}
+.spscale>div{display:grid;grid-template-columns:90px minmax(0,1fr) 56px;gap:12px;align-items:center;padding:6px 0}
+.spscale span{display:block;height:14px;border-radius: calc(3px * var(--g2));background:color-mix(in oklch,var(--accent) 55%,transparent);max-width:100%}
+.spscale small{font:12px var(--mono);color:var(--mute);text-align:right}
+`}</style>
+
+## How to use it
+
+| Space | Where |
+|---|---|
+| 2 and 4 | Between icon and text, inside tags |
+| 8 | Between buttons side by side, between list items |
+| 12 and 16 | Inside cards and fields, between a label and its field |
+| 20 and 24 | Between groups inside a panel |
+| 32 to 48 | Between sections of a screen |
+| 64 and 80 | Page breathing room, top and bottom |
+
+- The space inside a component is never smaller than the space between it and its neighbor. That makes the eye group things right.
+- No values outside the scale. If 12 is too little and 16 is too much, pick one and adjust the rest.
+
+## Breakpoints
+
+| Name | From | What it is | Layout |
+|---|---|---|---|
+| Compact | 0 | Phone | One column, navigation at the bottom |
+| Medium | 600 px | Large phone, tablet in portrait | Two columns, sidebar collapsed |
+| Expanded | 840 px | Tablet in landscape, medium window | Sidebar open |
+| Large | 1200 px | Computer | Content with a max width, up to three columns |
+
+The breakpoints are the same as Material 3 and Apple's size classes, so the layout matches what each system already expects.
+
+## Touch target
+
+On touch, every control is at least **48 × 48 px** (44 on iPhone and iPad). When the drawing is smaller, the target grows invisibly, without changing how it looks.

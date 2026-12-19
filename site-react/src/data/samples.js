@@ -85,3 +85,7 @@ let sistema: Color? = nil
   :root { --mk-system: AccentColor; } /* o JS do Maktub ajusta o contraste */
 }` },
 ];
+
+// o mesmo botão pra página inicial em inglês
+const EN_WORDS = [["Publicar", "Publish"], ["publicar", "publish"], ["Cancelar", "Cancel"], ["fechar", "close"], ["gel leve na cor principal", "light gel in the accent color"], ["Windows nativo com Slint + maktub", "Native Windows with Slint + maktub"]];
+export const BUTTON_EN = BUTTON.map((s) => ({ ...s, code: EN_WORDS.reduce((c, [a, b]) => c.replaceAll(a, b), s.code) }));

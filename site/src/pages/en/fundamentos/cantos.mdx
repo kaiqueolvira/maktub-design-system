@@ -1,0 +1,106 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Corners
+section: Foundations
+lead: Soft, continuous corners (G2), like Apple's hardware. Three radii and a rule for when one corner sits inside another.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import { cornerPath } from "../../../lib/exporters.js";
+export const W = 260, H = 200, R = 56;
+export const g1 = `M ${W - R} 0 A ${R} ${R} 0 0 1 ${W} ${R} L ${W} ${H - R} A ${R} ${R} 0 0 1 ${W - R} ${H} L ${R} ${H} A ${R} ${R} 0 0 1 0 ${H - R} L 0 ${R} A ${R} ${R} 0 0 1 ${R} 0 Z`;
+export const g2p = cornerPath(W, H, R, 0.6);
+
+## The three radii
+
+<div class="corners">
+  <div><span style="border-radius:var(--rs)"></span><b>6 px</b><small>Details: square tags, kbd, card icon, small button</small></div>
+  <div><span style="border-radius:var(--r)"></span><b>8 px</b><small>The default: buttons, cards, fields, toasts</small></div>
+  <div><span style="border-radius:var(--rb)"></span><b>12 px</b><small>Windows, panels, dialogs, the top bar</small></div>
+  <div><span class="round" style="border-radius:999px;height:40px;margin-block:30px"></span><b>Pill</b><small>Only on tags and the switch</small></div>
+</div>
+
+<style>{`
+.corners{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.corners>div{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line)}
+.corners span{display:block;height:100px;margin-bottom:10px;background:color-mix(in oklch,var(--accent) 22%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.corners small{color:var(--mute);font-size:13px;line-height:1.4}
+.nest{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.nest .o{padding:12px;border-radius: calc(20px * var(--g2));background:color-mix(in oklch,var(--accent) 18%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.nest .i{width:140px;height:80px;background:var(--surf2);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-size:13px;color:var(--mute)}
+`}</style>
+
+## Corner inside corner
+
+> inner radius = outer radius − gap
+
+When a rounded element sits inside another one, the inner one uses a smaller radius. Otherwise the curve looks thick at the corners and thin on the sides.
+
+<div class="nest">
+  <div class="o"><div class="i" style="border-radius: calc(8px * var(--g2))">20 − 12 = 8 ✓</div></div>
+  <div class="o"><div class="i" style="border-radius: calc(20px * var(--g2))">20 inside 20 ✗</div></div>
+</div>
+
+## Continuous corner (G2)
+
+Every Maktub corner is **G2**. In a regular corner (G1), a straight line meets a quarter circle: the direction carries on, but the curvature jumps from zero to full at once, and the light "breaks" at the edge. In G2 the curvature grows gradually from the straight line, up to a smaller arc in the middle of the corner. It is the corner of the iPhone, the Mac and Apple's icons, which is why it feels softer with the same radius.
+
+<div class="g1g2">
+  <figure>
+    <svg viewBox={`-8 -8 ${W + 16} ${H + 16}`} aria-hidden="true"><path d={g1} class="sh" /></svg>
+    <figcaption><b>G1</b> · quarter circle</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox={`-8 -8 ${W + 16} ${H + 16}`} aria-hidden="true"><path d={g2p} class="sh" /></svg>
+    <figcaption><b>G2</b> · continuous, smoothing 0.6</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox={`-8 -8 ${W + 16} ${H + 16}`} aria-hidden="true"><path d={g1} class="ln a" /><path d={g2p} class="ln b" /></svg>
+    <figcaption>Both together: <span class="ka">G1</span> and <span class="kb">G2</span></figcaption>
+  </figure>
+</div>
+
+<style>{`
+.g1g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.g1g2 figure{margin:0;padding:16px;border-radius:var(--rb);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px}
+.g1g2 svg{width:100%;height:auto;overflow:visible}
+.g1g2 .sh{fill:color-mix(in oklch,var(--accent) 22%,transparent);stroke:var(--accent);stroke-width:2}
+.g1g2 .ln{fill:none;stroke-width:2}.g1g2 .a{stroke:var(--mute);stroke-dasharray:5 4}.g1g2 .b{stroke:var(--accent)}
+.g1g2 figcaption{font-size:13px;color:var(--mute)}.g1g2 figcaption b{color:var(--ink);font-weight:500}
+.g1g2 .ka{border-bottom:2px dashed var(--mute)}.g1g2 .kb{border-bottom:2px solid var(--accent)}
+`}</style>
+
+**How it works:** the radius (6, 8 or 12) is that of the arc in the middle of the corner, just like Apple's `cornerRadius`. With a smoothing of 0.6 (the one iOS uses), the curve starts 1.6 × radius before the edge and joins the straight line with no step.
+
+| Where | How G2 looks |
+|---|---|
+| iPhone, iPad and Mac | `RoundedRectangle(cornerRadius:style: .continuous)`, or `Mk.shape(Mk.radius.m)` |
+| Android | `MkCornerShape(Mk.radiusM)` instead of `RoundedCornerShape` (it comes in the Kotlin tokens file) |
+| Windows (Slint) | a `Path` with `maktub::corner_path(w, h, radius::M)` (it comes in the Rust tokens file) |
+| Web | `corner-shape: var(--corner)` next to the radius. In browsers that already have `corner-shape`, the radius grows 1.6 × and the corner becomes a superellipse (`superellipse(1.78)`), which goes through the same point as the circle on the diagonal. In the others, you get the plain circle corner with the normal radius |
+| FigCraft | "Corner smoothing" of 60% on every corner |
+
+**Everything with a radius is G2, no exception:** buttons, cards, fields, tags, chips, pills (switch, progress, slider) and even circles (avatar, dots, radio, the switch knob). The pill becomes the continuous capsule, like iOS, and the circle becomes the squircle, like the app icon.
+
+**Inner corner = outer corner − gap.** When one piece sits inside another, its radius is the outer radius minus the space between the two edges, with G2 already applied. That way the two curves stay parallel. A button in a 3 px track uses `calc(var(--r) - 3px)`, not a smaller fixed token.
+
+## In code
+
+<CodeTabs id="rad-code" items={[
+  { label: "CSS", lang: "css", code: `/* always put the radius next to corner-shape: G2 where the browser supports it */
+.botao { border-radius: var(--r); corner-shape: var(--corner); }    /* 8 */
+.painel { border-radius: var(--rb); corner-shape: var(--corner); }  /* 12 */
+.etiqueta { border-radius: var(--rs); corner-shape: var(--corner); } /* 6 */
+.avatar { border-radius: 50%; corner-shape: var(--corner); }  /* circles too: they become a squircle */` },
+  { label: "SwiftUI", lang: "swift", code: `Mk.shape(Mk.radius.m)  // RoundedRectangle(cornerRadius: 8, style: .continuous)
+
+Text("Save")
+    .padding(.horizontal, 12).frame(height: 36)
+    .background(Mk.mocha.accent, in: Mk.shape())` },
+  { label: "Compose", lang: "kotlin", code: `val forma = MkCornerShape(Mk.radiusM)  // G2, instead of RoundedCornerShape
+
+Box(Modifier.clip(forma).background(Mk.Mocha.surf, forma))` },
+  { label: "Rust (Slint)", lang: "rust", code: `// the G2 path becomes the commands of a Slint Path
+let d = maktub::corner_path(320.0, 200.0, maktub::radius::L);
+// Path { commands: d; fill: surf; }` },
+  { label: "Tailwind", lang: "html", code: `<button class="rounded-mk corner-mk">Save</button>` },
+]} />

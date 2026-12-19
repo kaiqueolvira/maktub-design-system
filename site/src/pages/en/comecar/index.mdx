@@ -1,0 +1,34 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Install
+section: Get started
+lead: Maktub has one package per platform, all built from the same tokens. Pick your tab and the whole site remembers it.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import { INSTALL, BUTTON_EN as BUTTON } from "../../../data/samples.js";
+
+> The packages are not published yet. The names below are the ones planned for version 0.1. You can already download the tokens as [JSON](/tokens/maktub.tokens.json) and [CSS](/tokens/maktub.css).
+
+## Pick your platform
+
+<CodeTabs items={INSTALL} id="install" />
+
+## What comes in each package
+
+| Package | What's inside |
+|---|---|
+| Tokens | Colors for the 19 palettes, the 14 Catppuccin tones, space, corners, typography, motion and glass |
+| Components | Button, field, switch, checkbox, card, list, toast and Prompt, with the same names on every platform |
+| Live background | Lava lamp, bubbles and LCD, with events and saver mode |
+| Icons | Phosphor, with the weight picked by the stroke equation |
+
+## What is already turned on
+
+- **Theme:** Mocha when the system is dark, Latte when it is light. It switches on its own.
+- **Accent color:** the system accent color, when the device has one. Without it, Sky.
+- **Background:** lava lamp. On low battery it becomes the LCD, which does not animate.
+- **Contrast:** text always above 4.5:1 and icons above 3:1, in any palette.
+
+## A button to check
+
+<CodeTabs items={BUTTON} id="install-btn" />

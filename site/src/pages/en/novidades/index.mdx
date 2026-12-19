@@ -1,0 +1,53 @@
+---
+layout: ../../../layouts/Docs.astro
+title: What's new
+section: About
+lead: What changed in each version of Maktub and what comes next. The current version is 0.2.
+---
+
+## 0.2: the complete system
+
+December 2026. Version 0.2 closes everything 0.1 left as "soon" and runs the small details through the chooser, one by one.
+
+### Pages and tools
+- **All pages are done:** the 31 components, the 6 patterns and the 5 platforms, each with a live preview, code for the four platforms, properties and accessibility.
+- **New component: Diagram.** Drag to move, Ctrl + mouse wheel to zoom, arrows and + and − work from the keyboard, and the glass minimap shows where you are.
+- **New foundations:** "The name" (what *maktub* means and why the system is called that) and "The why" (the reason behind each choice, with sources).
+- **Theme chooser and palette maker**, and export to JSON, CSS, Tailwind, Swift, Kotlin and Rust.
+- **Tokens in the stable W3C Design Tokens 2025.10 format.**
+- **Design kit in FigCraft**, with 30 components tied to variables and a 0 to 100 gauge of how Maktub a screen is.
+- **New logo:** the gel drop, with favicon, app icon and manifest.
+- **The site also in React**, next to the Astro site.
+- **The site in English:** the same address with `/en` in front. The EN/PT button in the top bar switches language on the same page.
+
+### New rules
+- **Continuous corner (G2) on everything with a radius, no exceptions.** Pills become capsules and circles become squircles. Where the browser does not have `corner-shape` yet (Firefox and Safari), the corner is calculated by hand by a script with no dependencies.
+- **Inner corner = outer corner − gap.** A piece inside another has parallel curves.
+- **Avatar is always a squircle**, for a person and for a team.
+- **Every gradient and every color mix in OKLCH**, so the middle of two colors does not turn gray.
+- **Glass ring on every control**, on mouse hover and on Tab, in the control's own color. Nothing moves on hover. Only the press shrinks.
+- **Selected = filled icon + bold text.** The icon always has the same color as the text next to it.
+- **Note in a Terminal box** (dashed border, title in Mono, starting with "›"), **alert with a light strip on top** and **tag in Mono**.
+- **Card icon on the title line.**
+- **Text over the live background with a gradient at the side**, instead of a dark smudge behind the text.
+- **Terminal cursor as a thin 2 px bar**, never a block.
+- **Thin glass scrollbar**, 6 px.
+- **Slider with thick blocks**, with a 44 px touch size, made for the phone.
+
+### Fixes
+- The page title and text no longer leak into the demos (the dialog and the cards had a giant title).
+- The real dialog opens in the middle of the screen, no longer stuck to the top.
+- Seven event colors that did not reach 3:1 against the surfaces were adjusted.
+
+## 0.1: the start
+
+The first skeleton: tokens, the Catppuccin Mocha and Latte themes, Terminal glass, the lava lamp background, the soft spring and the first components. The other pages showed as "soon".
+
+## What comes next
+
+In 0.3:
+
+- Contrast checker with the Maktub ruler (text 4.5:1, icon 3:1).
+- Wallpapers in the colors of each palette, for desktop and phone.
+- Maktub themes for VS Code and for terminals.
+- App icon lab.

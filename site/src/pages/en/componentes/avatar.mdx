@@ -1,0 +1,63 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Avatar
+section: Components
+lead: "The face of a person or a team: a photo, or initials on a color taken from the name."
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+import CompWire from "../../../components/CompWire.astro";
+
+<div class="preview" data-bubbles="8">
+<div class="stage" style="gap:16px;flex-wrap:wrap">
+  <span class="av s" style="--c:var(--acc2)">AL</span>
+  <span class="av" style="--c:var(--acc3)">MR</span>
+  <span class="av l" style="--c:var(--accent)">KS<i class="on" aria-label="Online"></i></span>
+  <span class="av" style="--c:var(--warn)">FT</span>
+  <span class="avs"><span class="av s" style="--c:var(--acc2)">AL</span><span class="av s" style="--c:var(--acc3)">MR</span><span class="av s" style="--c:var(--accent)">KS</span><span class="av s" style="--c:var(--surf2);color:var(--ink)">+4</span></span>
+</div>
+</div>
+
+## When to use
+
+- Show who did it, who is here, who takes part.
+- Teams and organizations too: the same shape, no square avatar.
+
+## Anatomy and behavior
+
+- 28, 40 or 56 px. Always the squircle (the G2 circle), for people and teams. There is no square avatar.
+- Without a photo: two initials on one of the palette colors, picked from the name (the same person always gets the same color).
+- Green online dot in the corner, with a border in the surface color.
+- Stack: avatars overlap by 10 px and the last one says how many are left.
+
+## Code
+
+<CodeTabs id="av-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `MkAvatar(name: "Kai Silva", image: foto, size: .large, online: true)
+MkAvatarStack(pessoas, max: 3)` },
+  { label: "Compose", lang: "kotlin", code: `MkAvatar(name = "Kai Silva", image = foto, size = MkAvatarSize.Large, online = true)` },
+  { label: "Web Components", lang: "html", code: `<mk-avatar name="Kai Silva" src="kai.jpg" size="l" online></mk-avatar>
+<mk-avatar-stack max="3">...</mk-avatar-stack>` },
+  { label: "CSS", lang: "html", code: `<span class="av" style="--c:var(--acc2)">KS</span>` }
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `name` | text | — | Name; gives the initials, the color and the alt text |
+| `src` | image | — | Photo |
+| `size` | `s` · `m` · `l` | `m` | Size |
+| `online` | boolean | `false` | Online dot |
+
+## Accessibility
+
+- The avatar has the person's name as alt text; next to the written name, it is decorative.
+- "Online" is announced, not only shown in green.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| A fixed color per person | A random color on every visit |
+
+<CompWire />

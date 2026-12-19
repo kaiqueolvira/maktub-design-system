@@ -1,0 +1,37 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Export tokens
+section: Tools
+lead: Pick the palettes and the format, then download a file ready for web, Tailwind, SwiftUI, Compose or Rust. Everything is generated here in your browser, from the same tokens file.
+---
+import TokenExport from "../../../components/TokenExport.astro";
+
+<TokenExport />
+
+## What goes in each file
+
+| Format | What it is for | What it has |
+|---|---|---|
+| JSON | Single source, Figma, Style Dictionary | Everything, in the W3C design tokens format |
+| CSS | Any website | Variables like `--bg`, `--accent`, `--space-16`, `--r`... |
+| Tailwind | Tailwind 4 | One `@theme` block: `bg-mk-bg`, `text-mk-ink`, `rounded-mk` |
+| Swift | SwiftUI (iPhone, iPad, Mac) | `Mk.mocha`, `Mk.palette(for:)`, `Mk.space`, `Mk.radius`, `Mk.spring` |
+| Kotlin | Jetpack Compose (Android) | `Mk.Mocha`, `Mk.palette(dark)`, `Mk.space16`, `Mk.spring` |
+| Rust | Windows with Slint or egui | `MOCHA`, `palette(dark)`, `space::S16`, `radius::M` |
+
+- **Automatic** generates the Mocha and Latte pair, with the switch by system theme already built in.
+- **The one I picked** uses the accent color from the theme panel. With the system color, the file carries the version adjusted to pass 4.5:1 on this screen. In an app, the right way is to read the system color at runtime (see [Color](/en/fundamentos/cor/)).
+- The palettes you made in the [Palette maker](/en/ferramentas/paleta/) show up here too.
+
+## Without picking anything
+
+The files for the automatic pair with Sky also live at a fixed address, which is handy for scripts:
+
+| File | Address |
+|---|---|
+| JSON | [/tokens/maktub.tokens.json](/tokens/maktub.tokens.json) |
+| CSS | [/tokens/maktub.css](/tokens/maktub.css) |
+| Tailwind | [/tokens/maktub.tailwind.css](/tokens/maktub.tailwind.css) |
+| Swift | [/tokens/maktub.swift](/tokens/maktub.swift) |
+| Kotlin | [/tokens/maktub.kt](/tokens/maktub.kt) |
+| Rust | [/tokens/maktub.rs](/tokens/maktub.rs) |

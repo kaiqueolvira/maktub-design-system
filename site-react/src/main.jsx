@@ -16,6 +16,7 @@ import "./scripts/walls.js";
 import "./scripts/icons.js";
 import "./scripts/motion.js";
 import "./scripts/diagram.js";
+import "./scripts/g2.js";
 import "./scripts/toc.js";
 import "./scripts/logo.js";
 import App from "./App.jsx";

@@ -1,0 +1,72 @@
+---
+title: Checkbox
+section: Components
+lead: Checks one or several options. The radio is its sibling for when only one option counts.
+---
+import CodeTabs from "../../../components/CodeTabs.jsx";
+
+<div class="preview"><div class="stage" style="gap:40px;align-items:flex-start">
+  <div style="display:grid;gap:4px" role="group" aria-label="Platforms">
+    <label class="cr"><input type="checkbox" class="ck" checked />iPhone and iPad</label>
+    <label class="cr"><input type="checkbox" class="ck" checked />Android</label>
+    <label class="cr"><input type="checkbox" class="ck" />Windows</label>
+    <label class="cr"><input type="checkbox" class="ck" disabled />Watch (coming soon)</label>
+  </div>
+  <div style="display:grid;gap:4px" role="radiogroup" aria-label="Theme">
+    <label class="cr"><input type="radio" name="rt" class="ck rd" checked />Automatic</label>
+    <label class="cr"><input type="radio" name="rt" class="ck rd" />Mocha</label>
+    <label class="cr"><input type="radio" name="rt" class="ck rd" />Latte</label>
+  </div>
+</div></div>
+
+## When to use
+
+- **Checkbox:** several independent options, or a lone "I agree".
+- **Radio:** one option among a few (up to about 5). More than that, use a select.
+- For something that takes effect right away, use a switch.
+
+## States
+
+<div class="preview"><div class="stage" style="gap:24px">
+  <label class="cr"><input type="checkbox" class="ck" />Unchecked</label>
+  <label class="cr"><input type="checkbox" class="ck" checked />Checked</label>
+  <label class="cr"><input type="checkbox" class="ck" id="indet" />Partial</label>
+  <label class="cr"><input type="checkbox" class="ck" disabled />Disabled</label>
+  <label class="cr err"><input type="checkbox" class="ck" aria-invalid="true" />With error</label>
+</div></div>
+
+- **Partial:** when a parent item has only some of its children checked.
+- When you check it, the box shrinks to 90% and comes back with the spring.
+- The unchecked border passes 3:1 against the background.
+
+## Code
+
+<CodeTabs id="ck-code" items={[
+  { label: "SwiftUI", lang: "swift", code: `Toggle("Android", isOn: $android).toggleStyle(.mkCheckbox)
+Picker("Theme", selection: $theme) { ... }.pickerStyle(.mkRadio)` },
+  { label: "Compose", lang: "kotlin", code: `MkCheckbox(checked = android, onCheckedChange = { android = it }, label = "Android")
+MkRadio(selected = theme == Theme.Auto, onClick = { theme = Theme.Auto }, label = "Automatic")` },
+  { label: "Web Components", lang: "html", code: `<mk-checkbox checked>Android</mk-checkbox>
+<mk-radio-group name="tema"><mk-radio value="auto" checked>Automatic</mk-radio></mk-radio-group>` },
+  { label: "React", lang: "tsx", code: `<Checkbox checked={android} onChange={setAndroid}>Android</Checkbox>
+<RadioGroup value={theme} onChange={setTheme}><Radio value="auto">Automatic</Radio></RadioGroup>` },
+  { label: "CSS", lang: "html", code: `<label class="cr"><input type="checkbox" class="ck">Android</label>
+<label class="cr"><input type="radio" name="tema" class="ck rd">Automatic</label>` },
+]} />
+
+## Properties
+
+| Name | Type | Default | What it does |
+|---|---|---|---|
+| `checked` | boolean | `false` | Checked |
+| `indeterminate` | boolean | `false` | Partial (checkbox only) |
+| `label` | text | — | Label; required |
+| `disabled` | boolean | `false` | Disables it |
+
+## Accessibility
+
+- Group them with a title (`fieldset` and `legend`, or `role="group"`).
+- Space toggles; on a radio, the arrow keys change the option.
+- The whole label is clickable and, on touch, is 48 px tall.
+
+<script>{`document.getElementById("indet").indeterminate=true;`}</script>

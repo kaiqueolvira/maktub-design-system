@@ -1,0 +1,82 @@
+---
+layout: ../../../layouts/Docs.astro
+title: Android
+section: Platforms
+lead: Jetpack Compose underneath. Back, gestures and Material You belong to Android; the glass, the lava and the colors belong to Maktub.
+---
+import CodeTabs from "../../../components/CodeTabs.astro";
+
+## Install
+
+<CodeTabs id="and-install" items={[
+  { label: "Gradle", lang: "kotlin", code: `// build.gradle.kts
+dependencies {
+    implementation("dev.maktub:ui-compose:0.1.0")
+}` },
+]} />
+
+Works from Android 8 (API 26). Some parts get better on Android 12 or newer.
+
+## What changes in behavior
+
+| Topic | On Android |
+|---|---|
+| Back | The system back gesture and button (`BackHandler`), with the predictive back preview |
+| Navigation | Tab bar at the bottom on the phone; navigation rail on tablets and open foldables |
+| Menus | `DropdownMenu` with Maktub glass |
+| Prompt | Ctrl K with a physical keyboard; without a keyboard, through the search button, full screen |
+| Minimum touch target | **48 × 48 dp** |
+| Vibration | Light `HapticFeedbackConstants` on the switch, on success and on error |
+
+## Native components underneath
+
+The components are Compose with the Maktub look, so TalkBack, focus and font size work out of the box.
+
+| Maktub | Compose |
+|---|---|
+| Button | `MkButton`, built on `Button` |
+| Switch | `MkSwitch`, on `Switch` |
+| Text field | `MkTextField`, on `TextField` |
+| List | `LazyColumn` with `MkRow` |
+
+## Glass
+
+- On **Android 12 or newer**, the glass blur uses `RenderEffect`.
+- **Before 12**, there is no blur: the glass becomes a solid surface at 94%, with the border and the CRT lines.
+- With **Remove animations** on, or **High contrast text**, the glass becomes solid and the background stops.
+
+## System color
+
+On **Android 12 or newer**, the Material You color becomes the accent color and the default background color.
+
+- It comes from `dynamicDarkColorScheme(context).primary` in the dark theme and `dynamicLightColorScheme(context).primary` in the light one.
+- It changes on its own when the person changes the wallpaper or the color.
+- It's adjusted to pass 4.5:1 against the background and the surfaces.
+- **Android 11 or older:** Sky.
+
+## Live background and battery
+
+- The lava and bubbles run with shaders (`RuntimeShader` on Android 13 or newer; before that, a simpler version).
+- Pauses when the app goes to the background (`ON_STOP` lifecycle).
+- **Battery Saver** (`PowerManager.isPowerSaveMode`): the background becomes the LCD, which doesn't animate.
+
+## In code
+
+<CodeTabs id="and-code" items={[
+  { label: "Compose", lang: "kotlin", code: `@Composable
+fun App() {
+    val ctx = LocalContext.current
+    val escuro = isSystemInDarkTheme()
+    // system color on Android 12+; before that, null = Sky
+    val sistema = if (Build.VERSION.SDK_INT >= 31)
+        (if (escuro) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)).primary
+    else null
+
+    val power = ctx.getSystemService(PowerManager::class.java)
+    MaktubTheme(systemAccent = sistema, saver = power.isPowerSaveMode) {
+        MkWall { Telas() }
+    }
+}` },
+]} />
+
+To follow Battery Saver changing while the app is open, listen for `PowerManager.ACTION_POWER_SAVE_MODE_CHANGED`. `MaktubTheme` already does this.

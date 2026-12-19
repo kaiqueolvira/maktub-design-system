@@ -86,8 +86,11 @@ export const NAV = [
     ],
   },
   {
-    t: "Agradecimentos", ic: "heart", items: [
+    t: "Sobre", ic: "info", items: [
+      { t: "Novidades", href: "/novidades/", pronto: true, d: "O que mudou em cada versão e o que vem por aí" },
+      { t: "Recursos", href: "/recursos/", pronto: true, d: "Kit de design, marca e ícone de app pra baixar" },
       { t: "Agradecimentos", href: "/agradecimentos/", pronto: true, d: "Os projetos abertos e as ideias que o Maktub usa" },
+      { t: "Privacidade", href: "/privacidade/", pronto: true, d: "O que o site guarda: só as suas escolhas, no seu navegador" },
     ],
   },
 ];

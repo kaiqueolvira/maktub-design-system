@@ -1,6 +1,8 @@
 ---
 /* Contraste das 19 paletas, par a par, calculado no build. Texto 4,5:1; principal e ícones de evento 3:1. */
 import THEME from "../generated/theme.json";
+import { langOf } from "../i18n.js";
+const EN = langOf(Astro.url.pathname) === "en";
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
 const lum = (h) => { const c = rgb(h); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -11,12 +13,14 @@ const rows = Object.entries(THEME.palettes).map(([id, p]) => {
   const min = (c) => Math.min(...bgs.map((b) => cr(c, b)));
   return { id, n: p.n, ink: min(p.ink), mute: min(p.mute), acc: min(acc), ev: Math.min(...["ok", "err", "warn"].map((k) => min(p[k]))) };
 });
-const f = (n) => n.toFixed(1).replace(".", ",");
+const f = (n) => (EN ? n.toFixed(1) : n.toFixed(1).replace(".", ","));
 const cell = (n, lim) => ({ t: f(n), ok: n >= lim });
 ---
 <div class="ctab">
   <table>
-    <thead><tr><th>Paleta</th><th>Texto <small>4,5</small></th><th>Texto suave <small>4,5</small></th><th>Principal <small>3</small></th><th>Eventos <small>3</small></th></tr></thead>
+    {EN
+      ? <thead><tr><th>Palette</th><th>Text <small>4.5</small></th><th>Muted text <small>4.5</small></th><th>Accent <small>3</small></th><th>Events <small>3</small></th></tr></thead>
+      : <thead><tr><th>Paleta</th><th>Texto <small>4,5</small></th><th>Texto suave <small>4,5</small></th><th>Principal <small>3</small></th><th>Eventos <small>3</small></th></tr></thead>}
     <tbody>
       {rows.map((r) => (
         <tr><td>{r.n}</td>{[cell(r.ink, 4.5), cell(r.mute, 4.5), cell(r.acc, 3), cell(r.ev, 3)].map((c) => <td class:list={["n", { no: !c.ok }]}>{c.t}{c.ok ? "" : " ✗"}</td>)}</tr>
@@ -24,7 +28,9 @@ const cell = (n, lim) => ({ t: f(n), ok: n >= lim });
     </tbody>
   </table>
 </div>
-<p class="ctab-note">O menor contraste de cada cor contra o fundo e as duas superfícies. A principal é o Sky nas paletas Catppuccin e a cor da própria paleta nas outras.</p>
+{EN
+  ? <p class="ctab-note">The lowest contrast of each color against the background and the two surfaces. The accent is Sky in the Catppuccin palettes and the palette's own color in the others.</p>
+  : <p class="ctab-note">O menor contraste de cada cor contra o fundo e as duas superfícies. A principal é o Sky nas paletas Catppuccin e a cor da própria paleta nas outras.</p>}
 <style>
   .ctab td.n { font-family: var(--mono); font-size: 14px }
   .ctab td.no { color: var(--err) }
